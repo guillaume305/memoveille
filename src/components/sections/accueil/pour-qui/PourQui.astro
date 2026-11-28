@@ -1,0 +1,90 @@
+---
+import Photo from '@/components/ui/photo/Photo.astro';
+import { links } from '../links';
+import './pour-qui.css';
+
+const audiences = [
+  {
+    title: 'Résidences pour aînés',
+    text: 'Un suivi clair pour le personnel.',
+    icon: 'icone-maison',
+    tint: 'olive',
+    href: links.pages.residences,
+  },
+  {
+    title: 'CLSC et soutien à domicile',
+    text: 'Plusieurs intervenants, un seul compte.',
+    icon: 'icone-calendrier',
+    tint: 'rose',
+    href: links.pages.organismes,
+  },
+  {
+    title: 'Pharmacies',
+    text: 'Le pharmacien recommande, MemoVeille appelle.',
+    icon: 'icone-pilulier',
+    tint: 'sky',
+    href: links.pages.pharmacies,
+  },
+  {
+    title: 'Employeurs',
+    text: 'Un avantage concret pour vos employés proches aidants.',
+    icon: 'icone-cellulaire',
+    tint: 'sand',
+    href: links.pages.employeurs,
+  },
+];
+---
+
+<section
+  id="pour-qui"
+  class="section pour-qui"
+  aria-labelledby="pour-qui-titre"
+>
+  <div class="section-head">
+    <p class="eyebrow">Pour qui</p>
+    <h2 id="pour-qui-titre">
+      D’abord pour les familles. Aussi pour les équipes qui les accompagnent.
+    </h2>
+  </div>
+
+  <div class="pour-qui__grid">
+    <a class="tile tile--photo pour-qui__families" href={links.pages.aidants}>
+      <Photo
+        name="homme-cellulaire"
+        alt="Un homme âgé lit un texto sur son cellulaire, assis dans son salon."
+        width={594}
+        widths={[400, 594, 900, 1188]}
+        sizes="(min-width: 64rem) 594px, 100vw"
+      />
+      <span class="pour-qui__glass glass-card">
+        <span class="eyebrow">Familles et proches aidants</span>
+        <span class="pour-qui__glass-title">
+          Gardez un œil sur l’essentiel, même à distance.
+        </span>
+      </span>
+    </a>
+
+    <ul class="pour-qui__small" role="list">
+      {audiences.map((audience) => (
+        <li>
+          <a
+            class="tile pour-qui__tile"
+            data-tint={audience.tint}
+            href={audience.href}
+          >
+            <Photo
+              name={audience.icon}
+              alt=""
+              width={86}
+              class="pour-qui__icon photo--cutout"
+            />
+            <span class="pour-qui__text">
+              <span class="pour-qui__title">{audience.title}</span>
+              <span class="pour-qui__desc">{audience.text}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

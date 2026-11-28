@@ -1,0 +1,33 @@
+---
+import Photo from '@/components/ui/photo/Photo.astro';
+import './phrase-vignettes.css';
+
+// Phrase à empattements ponctuée de vignettes photo (inspirée de Casa).
+const parts: Array<string | { photo: string }> = [
+  'MemoVeille connaît ses',
+  { photo: 'pilulier-mains' },
+  'habitudes mieux qu’un agenda, et prévient',
+  { photo: 'homme-cellulaire' },
+  'la bonne personne au bon moment.',
+  { photo: 'repas-mere-fils' },
+];
+---
+
+<section class="section section--surface phrase-vignettes">
+  <p class="phrase-vignettes__text">
+    {parts.map((part) =>
+      typeof part === 'string' ? (
+        <>{part} </>
+      ) : (
+        <>
+          <Photo
+            name={part.photo}
+            alt=""
+            width={92}
+            class="phrase-vignettes__pill"
+          />{' '}
+        </>
+      ),
+    )}
+  </p>
+</section>

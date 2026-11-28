@@ -1,0 +1,149 @@
+---
+import LinkButton from '@/components/ui/button/LinkButton.astro';
+import Check from '@/assets/icons/check.svg';
+import Gift from '@/assets/icons/gift.svg';
+import Phone from '@/assets/icons/phone.svg';
+import Undo from '@/assets/icons/arrow-counter-clockwise.svg';
+import Heart from '@/assets/icons/heart.svg';
+import { links } from '../links';
+import './tarifs.css';
+
+const plans = [
+  {
+    id: 'famille',
+    name: 'Famille',
+    price: '10 $',
+    period: '/ mois',
+    tax: 'Taxes incluses · 8,70 $ + taxes',
+    audience: 'Pour une personne aidée, gérée par sa famille.',
+    highlight: '15 jours gratuits, jusqu’à 20 rappels',
+    perks: [
+      '1 personne aidée',
+      'Jusqu’à 60 rappels par mois',
+      'Appel ou texto, au choix',
+    ],
+    cta: {
+      label: 'Essayer 15 jours gratuits',
+      href: links.signupFamily,
+      variant: 'outline' as const,
+    },
+    note: 'Sans engagement · annulez en tout temps',
+  },
+  {
+    id: 'residence',
+    name: 'Résidence',
+    badge: 'Pour les équipes',
+    price: '99 $',
+    period: '/ mois',
+    tax: 'Taxes en sus',
+    audience: 'Pour les résidences pour aînés et les organismes.',
+    highlight: 'Jusqu’à 25 résidents',
+    intro: 'Tout le forfait Famille, et aussi :',
+    perks: [
+      'Jusqu’à 1 500 rappels par mois',
+      'Comptes pour le personnel',
+      'Numéro d’appelant dédié',
+    ],
+    cta: {
+      label: 'Essayer 15 jours gratuits',
+      href: links.signupResidence,
+      variant: 'light' as const,
+    },
+    note: 'Sans engagement · annulez en tout temps',
+  },
+  {
+    id: 'etablissement',
+    name: 'Établissement',
+    price: 'Sur mesure',
+    tax: 'Selon le volume et le nombre d’usagers',
+    audience: 'CLSC, CISSS, CIUSSS et grands établissements.',
+    highlight: 'Accompagnement au démarrage',
+    perks: [
+      'Volume adapté',
+      'Plusieurs intervenants, un seul compte',
+      'Consentement et règles du CRTC',
+    ],
+    cta: {
+      label: 'Nous écrire',
+      href: links.email,
+      variant: 'outline' as const,
+    },
+    note: 'Devis selon vos besoins',
+  },
+];
+
+const reassurances = [
+  { icon: Phone, text: 'Rien à installer : son téléphone suffit' },
+  { icon: Undo, text: 'Sans engagement, annulez en tout temps' },
+  { icon: Heart, text: 'Consentement signé en ligne, en français' },
+];
+---
+
+<section id="tarifs" class="section tarifs" aria-labelledby="tarifs-titre">
+  <div class="section-head tarifs__head">
+    <p class="eyebrow">Forfaits</p>
+    <h2 id="tarifs-titre" class="tarifs__title">
+      On s’occupe du rappel.
+      <br /> Vous gardez le lien.
+    </h2>
+    <p class="tarifs__sub">
+      15 jours gratuits, jusqu’à 20 rappels. Pas sûr du bon forfait ?
+      <a href="#questions">Comparer les forfaits</a>
+    </p>
+  </div>
+
+  <ul class="tarifs__plans" role="list" tabindex="0" aria-label="Forfaits">
+    {plans.map((plan) => (
+      <li class="plan" data-plan={plan.id}>
+        <article class="plan__card" aria-labelledby={`plan-${plan.id}`}>
+          <div class="plan__top">
+            <h3 id={`plan-${plan.id}`} class="plan__name">
+              {plan.name}
+            </h3>
+            {plan.badge && <span class="plan__badge">{plan.badge}</span>}
+          </div>
+          <div class="plan__price">
+            <p>
+              <span class="plan__amount">{plan.price}</span>
+              {plan.period && <span class="plan__period"> {plan.period}</span>}
+            </p>
+            <p class="plan__tax">{plan.tax}</p>
+          </div>
+          <p class="plan__audience">{plan.audience}</p>
+          <p class="plan__highlight">
+            <Gift width={16} height={16} aria-hidden="true" />
+            {plan.highlight}
+          </p>
+          {plan.intro && <p class="plan__intro">{plan.intro}</p>}
+          <ul class="plan__perks" role="list">
+            {plan.perks.map((perk) => (
+              <li>
+                <Check width={16} height={16} aria-hidden="true" />
+                {perk}
+              </li>
+            ))}
+          </ul>
+          <div class="plan__bottom">
+            <LinkButton
+              href={plan.cta.href}
+              variant={plan.cta.variant}
+              width="full"
+            >
+              {plan.cta.label}
+            </LinkButton>
+            <p class="plan__note">{plan.note}</p>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  <ul class="tarifs__reassurances" role="list">
+    {reassurances.map(({ icon: Icon, text }) => (
+      <li>
+        <Icon width={18} height={18} aria-hidden="true" />
+        {text}
+      </li>
+    ))}
+  </ul>
+</section>

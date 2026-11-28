@@ -1,0 +1,70 @@
+---
+import * as Accordion from '@/components/ui/accordion';
+import Plus from '@/assets/icons/plus.svg';
+import Minus from '@/assets/icons/minus.svg';
+import './questions.css';
+
+const faq = [
+  {
+    question: 'Mon proche doit-il avoir un appareil spécial ?',
+    answer:
+      'Non. MemoVeille appelle n’importe quel téléphone au Canada, fixe ou cellulaire. Votre proche n’a rien à installer.',
+  },
+  {
+    question: 'Que se passe-t-il s’il ne répond pas ?',
+    answer:
+      'Si le répondeur s’active, le message y est laissé après le bip. Si personne ne répond, MemoVeille rappelle quelques minutes plus tard. Si le rappel n’est toujours pas confirmé, la personne que vous avez désignée reçoit un texto ou un courriel.',
+  },
+  {
+    question: 'Peut-on choisir la voix et la langue ?',
+    answer:
+      'Oui. Des voix naturelles en français canadien, en anglais et en espagnol (féminines ou masculines) sont offertes. Vous écrivez vous-même le message, avec vos mots.',
+  },
+  {
+    question: 'Est-ce un service de surveillance médicale ?',
+    answer:
+      'Non. MemoVeille est un outil de rappel et de tranquillité d’esprit. Il ne remplace ni les soins, ni la surveillance d’un professionnel de la santé, ni un service d’urgence. En cas d’urgence, composez le 911.',
+  },
+  {
+    question: 'Puis-je annuler en tout temps ?',
+    answer:
+      'Oui. Les forfaits sont mensuels et sans engagement. Vous annulez vous-même en ligne, dans la page Facturation de votre compte.',
+  },
+];
+---
+
+<section
+  id="questions"
+  class="section questions"
+  aria-labelledby="questions-titre"
+>
+  <div class="questions__layout">
+    <h2 id="questions-titre" class="questions__title">
+      Questions fréquentes
+    </h2>
+    <Accordion.Root class="questions__list">
+      {faq.map((item, index) => (
+        <Accordion.Item open={index === 0}>
+          <Accordion.Trigger class="questions__trigger">
+            <span>{item.question}</span>
+            <Plus
+              class="questions__icon questions__icon--plus"
+              width={20}
+              height={20}
+              aria-hidden="true"
+            />
+            <Minus
+              class="questions__icon questions__icon--minus"
+              width={20}
+              height={20}
+              aria-hidden="true"
+            />
+          </Accordion.Trigger>
+          <Accordion.Content>
+            <p>{item.answer}</p>
+          </Accordion.Content>
+        </Accordion.Item>
+      ))}
+    </Accordion.Root>
+  </div>
+</section>

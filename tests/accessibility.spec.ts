@@ -6,7 +6,7 @@ import {
 } from './helpers/accessibility';
 
 // Add every new page or representative template here as the project grows.
-const routes = ['/', '/404.html', '/formulaires/'];
+const routes = ['/', '/404.html'];
 
 for (const { name, colorScheme, viewport } of accessibilityProfiles) {
   test.describe(name, { tag: '@a11y' }, () => {

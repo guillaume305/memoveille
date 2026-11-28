@@ -1,0 +1,126 @@
+---
+import { getImage } from 'astro:assets';
+import LinkButton from '@/components/ui/button/LinkButton.astro';
+import PostIt from '@/components/ui/post-it/PostIt.astro';
+import Pastille from '@/components/ui/pastille/Pastille.astro';
+import posterSource from '@/assets/brand/header-poster.jpg';
+import Pause from '@/assets/icons/pause.svg';
+import Play from '@/assets/icons/play.svg';
+import { links } from '../links';
+import './hero.css';
+
+const poster = await getImage({
+  src: posterSource,
+  width: 1920,
+  format: 'webp',
+  quality: 70,
+});
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="hero" aria-labelledby="hero-titre" data-hero>
+  <div class="hero__media" aria-hidden="true">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={poster.src}
+      data-hero-video
+    >
+      <source
+        src={`${base}video/header-1080p.mp4`}
+        type="video/mp4"
+        media="(min-width: 64rem)"
+      />
+      <source src={`${base}video/header-720p.mp4`} type="video/mp4" />
+    </video>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">Rappels par appel ou par texto</p>
+    <h1 id="hero-titre" class="hero__title">
+      Pour les petites choses qui comptent, vous avez du relais.
+    </h1>
+    <p class="hero__lede">
+      Un appel ou un texto pour rappeler à votre proche ses médicaments, avec
+      les mots que vous avez choisis. Et si le rappel reste sans confirmation,
+      vous êtes averti.
+    </p>
+    <div class="hero__actions">
+      <LinkButton href="#ecouter" variant="glass">
+        Écouter un rappel
+      </LinkButton>
+      <LinkButton href={links.signup} class="hero__primary">
+        Essayer gratuitement
+      </LinkButton>
+    </div>
+  </div>
+
+  <div class="hero__floating" aria-hidden="true">
+    <PostIt
+      class="hero__note"
+      meta="8 h 00 · Appel"
+      message="Maman, tes pilules du matin, dans le pilulier bleu."
+      status="Confirmé par Gisèle"
+      tilt={-3}
+    />
+    <Pastille
+      class="hero__pastille"
+      title="Pilules du matin"
+      detail="Gisèle a dit « oui » à 8 h 02"
+    />
+  </div>
+
+  <button
+    type="button"
+    class="hero__toggle"
+    data-hero-toggle
+    hidden
+    aria-pressed="false"
+  >
+    <Pause
+      class="hero__toggle-pause"
+      width={18}
+      height={18}
+      aria-hidden="true"
+    />
+    <Play class="hero__toggle-play" width={18} height={18} aria-hidden="true" />
+    <span class="visually-hidden">Mettre la vidéo en pause</span>
+  </button>
+</section>
+
+<script>
+  // La vidéo d'ambiance respecte « réduire les animations » et peut être mise
+  // en pause (WCAG 2.2.2).
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const toggle =
+    document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+  if (video && toggle) {
+    const label = toggle.querySelector('.visually-hidden');
+    const sync = () => {
+      const paused = video.paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.dataset['paused'] = paused ? 'true' : 'false';
+      if (label)
+        label.textContent = paused
+          ? 'Relancer la vidéo'
+          : 'Mettre la vidéo en pause';
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (video.paused) void video.play();
+      else video.pause();
+    });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
+  }
+</script>

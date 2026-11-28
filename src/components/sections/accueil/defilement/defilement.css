@@ -1,0 +1,108 @@
+@layer blocks {
+  .defilement {
+    --p: 1;
+    position: relative;
+    background: var(--color-canvas);
+
+    & .defilement__stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      block-size: clamp(40rem, 100svh, 56.25rem);
+      overflow: hidden;
+      padding-inline: var(--space-gutter);
+    }
+
+    & .defilement__objects {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    & .defilement__object {
+      position: absolute;
+      inset-block-start: calc(var(--y) * 1%);
+      inset-inline-start: calc(var(--x) * 1%);
+      inline-size: calc(var(--w) * 1%);
+      aspect-ratio: 3 / 2;
+      opacity: calc(0.25 + 0.75 * var(--p));
+      translate: calc((1 - var(--p)) * var(--fx) * 1vw)
+        calc((1 - var(--p)) * var(--fy) * 1vh);
+      rotate: calc((var(--r) + (1 - var(--p)) * var(--fr)) * 1deg);
+      will-change: translate, rotate, opacity;
+
+      & .photo {
+        object-fit: contain;
+      }
+    }
+
+    & .defilement__object--note {
+      inline-size: auto;
+      aspect-ratio: auto;
+    }
+
+    & .defilement__phrase {
+      position: relative;
+      max-inline-size: 47rem;
+      font-size: var(--text-h2);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    & .defilement__line {
+      display: block;
+
+      & + .defilement__line {
+        margin-block-start: var(--space-m);
+      }
+    }
+
+    /* Plancher à 0,5 : le mot le plus pâle garde un contraste de 3:1 (grand texte, WCAG AA). */
+    & .defilement__word {
+      opacity: clamp(0.5, var(--p) * var(--n) * 1.4 - var(--i), 1);
+    }
+  }
+
+  /* Avec JavaScript : la scène reste collée pendant environ 150 vh. */
+  .defilement[data-animated] {
+    block-size: 160svh;
+
+    & .defilement__stage {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100svh;
+      max-block-size: none;
+    }
+  }
+
+  @media (width < 48rem) {
+    .defilement {
+      & .defilement__stage {
+        block-size: 48.75rem;
+      }
+
+      & .defilement__object {
+        inset-block-start: calc(var(--my) * 1%);
+        inset-inline-start: calc(var(--mx) * 1%);
+        inline-size: calc(var(--mw) * 1%);
+        translate: calc((1 - var(--p)) * var(--fx) * 1vw)
+          calc((1 - var(--p)) * var(--fy) * 0.5vh);
+      }
+
+      & .defilement__object--note {
+        inline-size: auto;
+        scale: 0.55;
+        transform-origin: top left;
+      }
+
+      & .defilement__phrase {
+        font-size: 2rem;
+        line-height: 1.12;
+      }
+    }
+
+    .defilement[data-animated] .defilement__stage {
+      block-size: 100svh;
+    }
+  }
+}

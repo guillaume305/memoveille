@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Check from '@/assets/icons/check.svg';
+import Exclamation from '@/assets/icons/exclamation-mark.svg';
+import './pastille.css';
+
+/** Pastille en verre qui résume l'état d'un rappel, posée sur une photo. */
+type Props = HTMLAttributes<'div'> & {
+  title: string;
+  detail: string;
+  status?: 'confirme' | 'alerte';
+};
+
+const {
+  title,
+  detail,
+  status = 'confirme',
+  class: className,
+  ...attributes
+} = Astro.props;
+const Icon = status === 'alerte' ? Exclamation : Check;
+---
+
+<div {...attributes} class:list={['pastille', className]} data-status={status}>
+  <span class="pastille__icon">
+    <Icon width={16} height={16} aria-hidden="true" />
+    <span class="visually-hidden">
+      {status === 'alerte' ? 'Alerte :' : 'Confirmé :'}
+    </span>
+  </span>
+  <span class="pastille__text">
+    <span class="pastille__title">{title}</span>
+    <span class="pastille__detail">{detail}</span>
+  </span>
+</div>

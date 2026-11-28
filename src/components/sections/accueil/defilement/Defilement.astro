@@ -1,0 +1,208 @@
+---
+import Photo from '@/components/ui/photo/Photo.astro';
+import PostIt from '@/components/ui/post-it/PostIt.astro';
+import './defilement.css';
+
+/*
+ * Positions finales tirées du cadre Figma « Défilement — tout ce qu'il faut
+ * penser » (1440 × 900) : x, y et largeur en % de la scène, rotation finale.
+ * fx / fy : point de départ hors champ ; fr : rotation de départ.
+ * m* : disposition mobile (quatre objets au-dessus, quatre en dessous).
+ */
+const objects = [
+  {
+    name: 'objet-pilulier',
+    x: 6.7,
+    y: 1.4,
+    w: 22.6,
+    r: 4,
+    fx: -40,
+    fy: -30,
+    fr: 16,
+    mx: 0,
+    my: 2,
+    mw: 42,
+  },
+  {
+    name: 'objet-pots-pilules',
+    x: 29.9,
+    y: -8,
+    w: 20,
+    r: -3,
+    fx: -10,
+    fy: -50,
+    fr: -12,
+    mx: 40,
+    my: 0,
+    mw: 28,
+  },
+  {
+    name: 'objet-recu-pharmacie',
+    x: 58,
+    y: -3.1,
+    w: 27.7,
+    r: 5,
+    fx: 20,
+    fy: -45,
+    fr: 20,
+    mx: 66,
+    my: 4,
+    mw: 36,
+  },
+  {
+    name: 'objet-cellulaire',
+    x: 79.2,
+    y: 6.3,
+    w: 19.9,
+    r: -4,
+    fx: 40,
+    fy: -20,
+    fr: -16,
+    mx: 52,
+    my: 15,
+    mw: 30,
+  },
+  {
+    name: 'objet-plaquette',
+    x: 8.7,
+    y: 32.8,
+    w: 20.5,
+    r: -6,
+    fx: -45,
+    fy: 0,
+    fr: -24,
+    mx: 6,
+    my: 16,
+    mw: 34,
+  },
+  {
+    name: 'objet-dossier-medical',
+    x: 6,
+    y: 50,
+    w: 24.2,
+    r: -3,
+    fx: -40,
+    fy: 30,
+    fr: -10,
+    mx: -2,
+    my: 70,
+    mw: 40,
+  },
+  {
+    name: 'objet-carte-rendez-vous',
+    x: 37.2,
+    y: 68.9,
+    w: 21.8,
+    r: 2,
+    fx: 0,
+    fy: 45,
+    fr: 8,
+    mx: 30,
+    my: 84,
+    mw: 34,
+  },
+  {
+    name: 'objet-enveloppe',
+    x: 64.9,
+    y: 61.8,
+    w: 27.6,
+    r: 3,
+    fx: 30,
+    fy: 40,
+    fr: 12,
+    mx: 60,
+    my: 72,
+    mw: 42,
+  },
+];
+const note = {
+  x: 79.9,
+  y: 62.2,
+  r: -2,
+  fx: 45,
+  fy: 30,
+  fr: -8,
+  mx: 64,
+  my: 86,
+};
+
+const lines = [
+  'Il y a toujours quelque chose à ne pas oublier.',
+  'Et votre proche n’a pas à tout retenir.',
+];
+const words = lines.map((line) => line.split(' '));
+const total = words.flat().length;
+let index = 0;
+
+const vars = (o: Record<string, number>) =>
+  Object.entries(o)
+    .map(([key, value]) => `--${key}: ${value}`)
+    .join('; ');
+---
+
+<section class="defilement" aria-labelledby="defilement-titre" data-defilement>
+  <div class="defilement__stage">
+    <div class="defilement__objects" aria-hidden="true">
+      {objects.map(({ name, ...position }) => (
+        <div class="defilement__object" style={vars(position)}>
+          <Photo name={name} alt="" width={400} class="photo--cutout" />
+        </div>
+      ))}
+      <div
+        class="defilement__object defilement__object--note"
+        style={vars(note)}
+      >
+        <PostIt
+          meta="Jeudi"
+          message="Rdv Dr Roy à 10 h. Apporter la liste des pilules !"
+        />
+      </div>
+    </div>
+
+    <h2
+      id="defilement-titre"
+      class="defilement__phrase"
+      style={`--n: ${total}`}
+    >
+      {words.map((line) => (
+        <span class="defilement__line">
+          {line.map((word) => (
+            <>
+              <span class="defilement__word" style={`--i: ${index++}`}>
+                {word}
+              </span>{' '}
+            </>
+          ))}
+        </span>
+      ))}
+    </h2>
+  </div>
+</section>
+
+<script>
+  // Section collante : le défilement fait entrer les objets et dévoile la
+  // phrase mot par mot. Sans JavaScript ou avec « réduire les animations »,
+  // l'état final s'affiche directement.
+  const section = document.querySelector<HTMLElement>('[data-defilement]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (section && !reduce.matches) {
+    section.dataset['animated'] = '';
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      const progress = range > 0 ? -rect.top / (range * 0.8) : 1;
+      section.style.setProperty(
+        '--p',
+        Math.min(1, Math.max(0, progress)).toFixed(3),
+      );
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+</script>

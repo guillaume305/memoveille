@@ -4,7 +4,6 @@ import { Stack } from '@/components/compositions';
 import * as Tabs from '@/components/ui/tabs';
 import * as Dialog from '@/components/ui/dialog';
 import * as Accordion from '@/components/ui/accordion';
-import ThemeSelect from '@/components/ui/theme/ThemeSelect.astro';
 ---
 
 <BaseLayout title="Composants interactifs">
@@ -13,7 +12,6 @@ import ThemeSelect from '@/components/ui/theme/ThemeSelect.astro';
     style="padding-block: var(--space-2xl); --stack-space: var(--space-2xl)"
   >
     <h1>Composants interactifs</h1>
-    <ThemeSelect />
 
     <Tabs.Root id="component-examples" defaultPanel="preview-panel">
       <Tabs.List label="Exemples de composants">

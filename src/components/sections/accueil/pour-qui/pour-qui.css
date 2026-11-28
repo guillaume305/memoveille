@@ -1,0 +1,107 @@
+@layer blocks {
+  .pour-qui {
+    & .pour-qui__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: var(--space-s);
+    }
+
+    & a.tile {
+      color: var(--color-text);
+      text-decoration: none;
+      transition: translate var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        translate: 0 -2px;
+      }
+    }
+
+    & .pour-qui__families {
+      justify-content: flex-end;
+      min-block-size: clamp(28rem, 22rem + 15vi, 38.25rem);
+      padding: clamp(1.25rem, 0.8rem + 1.5vi, 2rem);
+    }
+
+    & .pour-qui__glass {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-l) 1.75rem;
+      border-radius: 1.25rem;
+
+      & .eyebrow {
+        color: var(--color-text-on-tint);
+      }
+    }
+
+    & .pour-qui__glass-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-h4);
+      line-height: 1.24;
+    }
+
+    & .pour-qui__small {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-s);
+    }
+
+    & .pour-qui__tile {
+      --tile-padding: 1.75rem;
+      block-size: 100%;
+      min-block-size: clamp(14rem, 12rem + 6vi, 18.75rem);
+    }
+
+    & .pour-qui__tile[data-tint='olive'] {
+      --tile-background: var(--color-tint-olive);
+    }
+
+    & .pour-qui__tile[data-tint='rose'] {
+      --tile-background: var(--color-tint-rose);
+    }
+
+    & .pour-qui__tile[data-tint='sky'] {
+      --tile-background: var(--color-tint-sky);
+    }
+
+    & .pour-qui__tile[data-tint='sand'] {
+      --tile-background: var(--color-tint-sand);
+    }
+
+    & .pour-qui__icon {
+      inline-size: 5.4rem;
+      block-size: 5.4rem;
+      object-fit: contain;
+    }
+
+    & .pour-qui__text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    & .pour-qui__title {
+      font-family: var(--font-heading);
+      font-size: var(--text-h4);
+      line-height: 1.24;
+    }
+
+    & .pour-qui__desc {
+      color: var(--color-text-on-tint);
+      font-size: var(--text-s);
+      line-height: 1.45;
+    }
+  }
+
+  @media (width < 30rem) {
+    .pour-qui .pour-qui__tile {
+      --tile-padding: 1.25rem;
+    }
+
+    .pour-qui .pour-qui__icon {
+      inline-size: 4rem;
+      block-size: 4rem;
+    }
+  }
+}

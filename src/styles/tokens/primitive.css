@@ -1,29 +1,63 @@
-/* Raw values. Only semantic tokens should consume these primitives. */
+/* Raw values. Only semantic tokens should consume these primitives.
+   Source: Figma MemoVeille, collection « Thème », mode Noir & blanc + couleur/casa/*. */
 :root {
-  --color-paper: oklch(98% 0.006 85deg);
-  --color-white: oklch(100% 0 0deg);
-  --color-stone-100: oklch(94% 0.009 85deg);
-  --color-stone-300: oklch(84% 0.012 85deg);
-  --color-stone-500: oklch(52% 0.015 85deg);
-  --color-stone-700: oklch(36% 0.012 85deg);
-  --color-stone-850: oklch(25% 0.008 85deg);
-  --color-stone-900: oklch(20% 0.008 85deg);
-  --color-ink: oklch(16% 0.012 85deg);
-  --color-lime-200: oklch(92% 0.16 118deg);
-  --color-green-700: oklch(38% 0.09 145deg);
-  --color-red-300: oklch(82% 0.1 25deg);
-  --color-red-700: oklch(44% 0.16 25deg);
+  /* Neutres (base noir et blanc) */
+  --color-white: #fff;
+  --color-paper: #f3f3ef;
+  --color-hollow: #ededea;
+  --color-line: #e2e2de;
+  --color-stone: #8a8a84;
+  --color-grey: #6b6b68;
+  --color-ink-soft: #2f2f2b;
+  --color-ink: #121212;
+  --color-night: #111;
+
+  /* Palette Casa */
+  --color-casa-terracotta: #d35a3a;
+  --color-casa-jaune: #ffe39c;
+  --color-casa-jaune-pale: #fff3cf;
+  --color-casa-brun: #c08a68;
+  --color-casa-olive: #aec066;
+  --color-casa-olive-fonce: #36352a;
+  --color-casa-ciel: #bae0f8;
+  --color-casa-ciel-pale: #e6f3fc;
+  --color-casa-ardoise: #4e6075;
+  --color-casa-pierre: #8e8e85;
+  --color-casa-sable: #f2ecdf;
+  --color-casa-rose-terre: #f7ded5;
+
+  /* Verre dépoli */
+  --color-glass-light: rgb(255 255 255 / 72%);
+  --color-glass-border: rgb(255 255 255 / 60%);
+  --color-glass-dark: rgb(18 18 18 / 55%);
+  --color-glass-dark-border: rgb(255 255 255 / 35%);
+
+  /* Espacement (Figma « espace/1 » à « espace/10 ») */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-14: 3.5rem;
   --space-16: 4rem;
-  --font-sans: var(--font-inter);
+  --space-20: 5rem;
+  --space-30: 7.5rem;
+  --space-35: 8.75rem;
+
+  /* Polices (servies par Astro depuis src/assets/fonts) */
+  --font-sans: var(--font-xmind);
+  --font-serif: var(--font-newsreader);
+  --font-hand: var(--font-caveat);
   --font-mono: 'SFMono-Regular', consolas, monospace;
-  --radius-1: 0.25rem;
-  --radius-2: 0.75rem;
-  --radius-3: 100vmax;
+
+  /* Rayons */
+  --radius-1: 0.375rem;
+  --radius-2: 1rem;
+  --radius-3: 1.5rem;
+  --radius-4: 1.75rem;
+  --radius-pill: 100vmax;
 }
