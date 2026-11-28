@@ -27,7 +27,7 @@ const today = [
 const progress = [
   'Appel à Mme Tremblay…',
   'Rappel écouté en entier',
-  'Julie avisée par texto',
+  'Julie prévenue par texto',
 ];
 
 const cards = [
@@ -41,7 +41,11 @@ const cards = [
     title: 'Pilules du matin',
     when: 'Chaque jour · 8 h',
   },
-  { photo: 'repas-mere-fils', title: 'Un verre d’eau', when: 'Toutes les 2 h' },
+  {
+    photo: 'repas-mere-fils',
+    title: 'Un verre d’eau',
+    when: 'Chaque jour · 15 h',
+  },
   {
     photo: 'homme-cellulaire',
     title: 'Appeler Julie',
@@ -67,9 +71,9 @@ const cards = [
         Chaque rappel est suivi jusqu’au bout.
       </h2>
       <p class="lede">
-        MemoVeille appelle, attend la confirmation et vous dit ce qui s’est
-        passé. Si personne ne répond, votre proche est averti. Vous n’avez plus
-        à vérifier.
+        MémoVeille appelle, attend la confirmation et vous dit ce qui s’est
+        passé. Si personne ne répond, on réessaie, puis on vous prévient par
+        texto. Vous n’avez pas à appeler pour vérifier.
       </p>
       <ul class="quotidien__list" role="list" aria-label="Rappels du jour">
         {today.map((item) => (
@@ -128,7 +132,7 @@ const cards = [
           </span>
         </span>
         <span class="quotidien__person-name">Julie (fille)</span>
-        <span class="quotidien__person-status">Avisée par texto</span>
+        <span class="quotidien__person-status">Prévenue par texto</span>
       </div>
     </div>
   </div>

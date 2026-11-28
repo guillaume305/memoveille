@@ -41,14 +41,13 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="hero__content">
-    <p class="hero__eyebrow">Rappels par appel ou par texto</p>
+    <p class="hero__eyebrow">Rappels de médicaments par appel ou texto</p>
     <h1 id="hero-titre" class="hero__title" data-reveal-lines>
       Pour les petites choses qui comptent, vous avez du relais.
     </h1>
     <p class="hero__lede" data-reveal>
-      Un appel ou un texto pour rappeler à votre proche ses médicaments, avec
-      les mots que vous avez choisis. Et si le rappel reste sans confirmation,
-      vous êtes averti.
+      Un appel ou un texto rappelle à votre proche ses médicaments, avec vos
+      mots à vous. S’il ne confirme pas, on vous prévient par texto.
     </p>
     <div class="hero__actions" data-reveal>
       <LinkButton href="#ecouter" variant="glass">
@@ -58,6 +57,9 @@ const base = import.meta.env.BASE_URL;
         Essayer gratuitement
       </LinkButton>
     </div>
+    <p class="hero__reassure" data-reveal>
+      15 jours gratuits · Sans engagement · Rien à installer
+    </p>
   </div>
 
   <div class="hero__floating" aria-hidden="true">
@@ -66,14 +68,14 @@ const base = import.meta.env.BASE_URL;
       data-drop
       meta="8 h 00 · Appel"
       message="Maman, tes pilules du matin, dans le pilulier bleu."
-      status="Confirmé par Gisèle"
+      status="Confirmé par Mme Tremblay"
       tilt={-3}
     />
     <Pastille
       class="hero__pastille"
       data-reveal
       title="Pilules du matin"
-      detail="Gisèle a dit « oui » à 8 h 02"
+      detail="Mme Tremblay a dit « oui » à 8 h 02"
     />
   </div>
 

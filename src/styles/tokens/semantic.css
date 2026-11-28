@@ -1,5 +1,5 @@
 /* Intent. Component tokens are defined on their block to retain local inheritance.
-   MemoVeille is designed for a light page only (mode Noir & blanc in Figma). */
+   MémoVeille is designed for a light page only (mode Noir & blanc in Figma). */
 :root {
   color-scheme: light;
   --color-canvas: var(--color-paper);

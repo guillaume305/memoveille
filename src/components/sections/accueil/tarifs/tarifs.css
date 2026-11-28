@@ -186,7 +186,7 @@
     }
   }
 
-  .plan[data-plan='residence'] {
+  .plan[data-plan='famille'] {
     --plan-background: var(--color-tint-olive-deep);
     --plan-text: var(--color-text-inverse);
     --plan-muted: var(--color-casa-sable);
