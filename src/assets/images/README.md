@@ -1,8 +1,8 @@
 # Images de l’accueil
 
-Le composant `Photo` (`src/components/ui/photo/Photo.astro`) cherche ici un fichier nommé d’après sa prop `name` (`.png`, `.jpg`, `.webp` ou `.avif`). Tant qu’un fichier manque, un aplat neutre occupe sa place : la mise en page et le build restent valides.
+Le composant `Photo` (`src/components/ui/photo/Photo.astro`) cherche ici un fichier nommé d’après sa prop `name` (`.png`, `.jpg`, `.webp` ou `.avif`). Les 22 images ont été exportées de Figma le 28 novembre 2026 (l’avatar de Julie est un recadrage de `residence-preposee`). Si un fichier manque, un aplat neutre occupe sa place : la mise en page et le build restent valides.
 
-Exportez chaque image depuis le fichier Figma MemoVeille, déposez-la ici sous le nom indiqué, puis relancez `npm run build`. Astro génère lui-même les tailles et le WebP.
+Pour remplacer une image, déposez-la ici sous le même nom, puis relancez `npm run build`. Astro génère lui-même les tailles et le WebP.
 
 ## Photos (format JPG, 2× la taille affichée)
 

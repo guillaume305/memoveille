@@ -69,7 +69,7 @@
     border-radius: var(--radius-card);
     background: var(--tile-background);
 
-    & > .photo:first-child {
+    & > .photo:first-child:not(.photo--cutout) {
       position: absolute;
       inset: 0;
     }
