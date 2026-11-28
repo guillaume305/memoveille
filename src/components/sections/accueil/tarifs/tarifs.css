@@ -48,6 +48,7 @@
     --plan-text: var(--color-text);
     --plan-muted: var(--color-text-on-tint);
     --plan-accent: var(--color-alert);
+    --plan-spot: rgb(255 255 255 / 55%);
     display: flex;
 
     & .plan__card {
@@ -57,9 +58,32 @@
       gap: 1.375rem;
       min-block-size: 39.375rem;
       padding: var(--space-xl) var(--space-xl) 1.75rem;
+      position: relative;
+      isolation: isolate;
       border-radius: var(--radius-plan);
       background: var(--plan-background);
       color: var(--plan-text);
+      box-shadow: 0 0 0 transparent;
+      transition:
+        translate var(--duration-slow) var(--ease-spring),
+        box-shadow var(--duration-slow) var(--ease-out);
+
+      /* Light that follows the pointer (motion.ts sets --spot-x/--spot-y). */
+      &::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          24rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+          var(--plan-spot),
+          transparent 70%
+        );
+        opacity: 0;
+        content: '';
+        pointer-events: none;
+        transition: opacity var(--duration-slow) var(--ease-out);
+      }
     }
 
     & .plan__top {
@@ -167,6 +191,7 @@
     --plan-text: var(--color-text-inverse);
     --plan-muted: var(--color-casa-sable);
     --plan-accent: var(--color-tint-yellow);
+    --plan-spot: rgb(255 255 255 / 14%);
     --color-focus: var(--color-text-inverse);
 
     & .plan__highlight {
@@ -181,6 +206,72 @@
   .plan[data-plan='etablissement'] {
     --plan-background: var(--color-tint-sky-pale);
     --plan-accent: var(--color-tint-slate);
+  }
+
+  /* Survol (et focus clavier) : la carte se soulève, une lumière suit le
+     pointeur, le cadeau et les coches s'animent. Sans mouvement si
+     l'utilisateur en demande moins : seules l'ombre et la lumière changent. */
+  @media (hover: hover) {
+    .plan:is(:hover, :focus-within) {
+      & .plan__card {
+        box-shadow:
+          0 24px 48px -16px rgb(34 34 31 / 22%),
+          0 4px 12px rgb(34 34 31 / 8%);
+
+        &::after {
+          opacity: 1;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .plan:is(:hover, :focus-within) {
+        & .plan__card {
+          translate: 0 -0.5rem;
+        }
+
+        & .plan__highlight svg {
+          animation: plan-gift 0.7s var(--ease-out);
+        }
+
+        & .plan__perks svg {
+          animation: plan-check 0.5s var(--ease-spring) backwards;
+        }
+
+        & .plan__perks li:nth-child(2) svg {
+          animation-delay: 60ms;
+        }
+
+        & .plan__perks li:nth-child(3) svg {
+          animation-delay: 120ms;
+        }
+
+        & .plan__perks li:nth-child(4) svg {
+          animation-delay: 180ms;
+        }
+
+        & .plan__perks li:nth-child(n + 5) svg {
+          animation-delay: 240ms;
+        }
+      }
+    }
+  }
+
+  @keyframes plan-gift {
+    30% {
+      rotate: -12deg;
+      scale: 1.15;
+    }
+
+    60% {
+      rotate: 8deg;
+    }
+  }
+
+  @keyframes plan-check {
+    from {
+      scale: 0.4;
+    }
   }
 
   /* Mobile : carrousel horizontal, aperçu de la carte suivante. */

@@ -95,7 +95,11 @@ const reassurances = [
   <ul class="tarifs__plans" role="list" tabindex="0" aria-label="Forfaits">
     {plans.map((plan) => (
       <li class="plan" data-plan={plan.id} data-reveal>
-        <article class="plan__card" aria-labelledby={`plan-${plan.id}`}>
+        <article
+          class="plan__card"
+          aria-labelledby={`plan-${plan.id}`}
+          data-spotlight
+        >
           <div class="plan__top">
             <h3 id={`plan-${plan.id}`} class="plan__name">
               {plan.name}

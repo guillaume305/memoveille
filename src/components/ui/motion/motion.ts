@@ -186,6 +186,27 @@ function magnetic(): () => void {
   };
 }
 
+function spotlight(): () => void {
+  // data-spotlight: exposes the pointer position as --spot-x/--spot-y so CSS
+  // can paint a light that follows it. Fine pointers only.
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+    return () => {};
+  const controller = new AbortController();
+  const { signal } = controller;
+  gsap.utils.toArray<HTMLElement>('[data-spotlight]').forEach((element) => {
+    element.addEventListener(
+      'pointermove',
+      (event) => {
+        const box = element.getBoundingClientRect();
+        element.style.setProperty('--spot-x', `${event.clientX - box.left}px`);
+        element.style.setProperty('--spot-y', `${event.clientY - box.top}px`);
+      },
+      { signal },
+    );
+  });
+  return () => controller.abort();
+}
+
 function parallax() {
   gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((element) => {
     const distance = () => parallaxSpeed(element) * window.innerHeight * 0.5;
@@ -221,11 +242,13 @@ gsap.matchMedia().add(MOTION_QUERY, () => {
   }
   parallax();
   const stopMagnetic = magnetic();
+  const stopSpotlight = spotlight();
 
   // matchMedia reverts the tweens, ScrollTriggers and splits created above.
   return () => {
     stopSmoothScroll();
     stopMagnetic();
+    stopSpotlight();
     delete root.dataset['motion'];
   };
 });

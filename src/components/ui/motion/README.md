@@ -25,6 +25,7 @@ import { Motion } from '@/components/ui/motion';
 | `data-drop`              | Falls into place like a note: short slide, a tilt that settles, a spring. Combines with `data-parallax`. Runs once.        |
 | `data-pop="<selector>"`  | The children matching the selector (photo pills in a sentence) pop in one after another. Runs once.                        |
 | `data-magnetic`          | The element leans toward a fine pointer and springs back on leave. Ignored on touch screens and for keyboard use.          |
+| `data-spotlight`         | Sets `--spot-x` / `--spot-y` (px) to the pointer position so CSS can paint a light that follows it. Fine pointers only.    |
 | `data-parallax="<0..1>"` | Moves the element against the scroll, scrubbed. The value is the speed, clamped to −1…1; default `0.2`.                    |
 
 Animate only `transform` and `opacity`. Put `data-parallax` on a decorative wrapper rather than on text that must stay aligned.
