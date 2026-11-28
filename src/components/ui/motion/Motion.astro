@@ -1,0 +1,21 @@
+---
+import './motion.css';
+---
+
+<!--
+  Runs before the first paint so entrance states never flash. If the module
+  has not taken over within the delay, content stays visible without motion.
+  Keep the attribute values in sync with motion.ts.
+-->
+<script is:inline>
+  {
+    const root = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      root.dataset.motion = 'pending';
+      setTimeout(() => {
+        if (root.dataset.motion === 'pending') delete root.dataset.motion;
+      }, 3000);
+    }
+  }
+</script>
+<script src="./motion.ts"></script>

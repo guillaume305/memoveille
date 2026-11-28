@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/base/BaseLayout.astro';
+import { Stack } from '@/components/compositions';
+import { Motion } from '@/components/ui/motion';
+---
+
+<BaseLayout title="Animations au défilement">
+  <Motion slot="head" />
+  <Stack
+    class="center"
+    style="padding-block: var(--space-2xl); --stack-space: 40vh"
+  >
+    <h1 data-reveal-lines>Animations au défilement</h1>
+    <p data-reveal>Paragraphe visible dès le chargement.</p>
+    <p data-parallax="0.3">Élément en parallaxe.</p>
+    <h2 data-reveal-lines>Un titre révélé ligne par ligne</h2>
+    <p data-reveal id="far">
+      Paragraphe plus bas, avec <a href="#top-link">un lien</a> qui reste
+      focalisable.
+    </p>
+    <p id="top-link">Fin de la page.</p>
+  </Stack>
+</BaseLayout>

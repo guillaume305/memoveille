@@ -1,0 +1,10 @@
+@import url('lenis/dist/lenis.css') layer(vendor);
+
+@layer blocks {
+  /* Hidden only while motion.ts is about to animate them. Never hide with
+     visibility or display: links inside must stay focusable. */
+  :root:is([data-motion='pending'], [data-motion='entrances'])
+    :is([data-reveal], [data-reveal-lines]) {
+    opacity: 0;
+  }
+}
