@@ -28,12 +28,12 @@ const steps = [
   <div class="fonctionnement__layout">
     <div class="fonctionnement__steps">
       <p class="eyebrow">Comment ça marche</p>
-      <h2 id="fonctionnement-titre">
+      <h2 id="fonctionnement-titre" data-reveal-lines>
         Trois gestes, puis vous n’y pensez plus.
       </h2>
       <ol class="fonctionnement__list" role="list">
         {steps.map((step, index) => (
-          <li class="fonctionnement__step">
+          <li class="fonctionnement__step" data-reveal>
             <span class="fonctionnement__number" aria-hidden="true">
               {index + 1}
             </span>
@@ -46,7 +46,7 @@ const steps = [
       </ol>
     </div>
 
-    <div class="tile tile--photo fonctionnement__media">
+    <div class="tile tile--photo fonctionnement__media" data-reveal>
       <Photo
         name="pilulier-mains"
         alt="Gros plan sur des mains qui ouvrent le compartiment du matin d’un pilulier."
@@ -56,6 +56,7 @@ const steps = [
       />
       <PostIt
         class="fonctionnement__note"
+        data-parallax="0.05"
         meta="8 h 00 · Appel"
         message="« Pour réécouter, dites répéter. »"
         status="Message répété une fois"

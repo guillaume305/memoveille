@@ -42,15 +42,15 @@ const base = import.meta.env.BASE_URL;
 
   <div class="hero__content">
     <p class="hero__eyebrow">Rappels par appel ou par texto</p>
-    <h1 id="hero-titre" class="hero__title">
+    <h1 id="hero-titre" class="hero__title" data-reveal-lines>
       Pour les petites choses qui comptent, vous avez du relais.
     </h1>
-    <p class="hero__lede">
+    <p class="hero__lede" data-reveal>
       Un appel ou un texto pour rappeler à votre proche ses médicaments, avec
       les mots que vous avez choisis. Et si le rappel reste sans confirmation,
       vous êtes averti.
     </p>
-    <div class="hero__actions">
+    <div class="hero__actions" data-reveal>
       <LinkButton href="#ecouter" variant="glass">
         Écouter un rappel
       </LinkButton>
@@ -60,7 +60,7 @@ const base = import.meta.env.BASE_URL;
     </div>
   </div>
 
-  <div class="hero__floating" aria-hidden="true">
+  <div class="hero__floating" aria-hidden="true" data-reveal>
     <PostIt
       class="hero__note"
       meta="8 h 00 · Appel"

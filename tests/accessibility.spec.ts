@@ -10,7 +10,9 @@ const routes = ['/', '/404.html'];
 
 for (const { name, colorScheme, viewport } of accessibilityProfiles) {
   test.describe(name, { tag: '@a11y' }, () => {
-    test.use({ colorScheme, viewport });
+    // Scroll entrances fade from opacity 0, which axe would audit mid-fade.
+    // Audit the final, static state; motion.spec.ts covers the animations.
+    test.use({ colorScheme, viewport, reducedMotion: 'reduce' });
 
     for (const route of routes) {
       test(`WCAG 2.2 AA on ${route}`, async ({ page }) => {
