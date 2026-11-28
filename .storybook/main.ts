@@ -6,7 +6,8 @@ const config = {
   staticDirs: ['../public'],
   framework: {
     name: '@storybook-astro/framework',
-    options: { renderMode: 'static' },
+    // Polices locales chargées par fonts.css : le framework ne résout pas fontProviders.local().
+    options: { renderMode: 'static', fonts: [] },
   },
   addons: [
     '@storybook/addon-docs',
