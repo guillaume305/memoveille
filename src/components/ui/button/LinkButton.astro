@@ -1,13 +1,25 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import './button.css';
+import type { ButtonVariant } from './types';
 type Props = HTMLAttributes<'a'> & {
   href: string;
-  variant?: 'primary' | 'secondary' | 'quiet';
+  variant?: ButtonVariant;
+  width?: 'auto' | 'full';
 };
-const { variant = 'primary', class: className, ...attributes } = Astro.props;
+const {
+  variant = 'primary',
+  width = 'auto',
+  class: className,
+  ...attributes
+} = Astro.props;
 ---
 
-<a {...attributes} class:list={['button', className]} data-variant={variant}>
+<a
+  {...attributes}
+  class:list={['button', className]}
+  data-variant={variant}
+  data-width={width === 'full' ? 'full' : undefined}
+>
   <slot />
 </a>

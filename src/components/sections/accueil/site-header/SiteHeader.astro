@@ -1,0 +1,228 @@
+---
+import * as Dialog from '@/components/ui/dialog';
+import LinkButton from '@/components/ui/button/LinkButton.astro';
+import Photo from '@/components/ui/photo/Photo.astro';
+import Logo from '@/assets/brand/logo.svg';
+import CaretDown from '@/assets/icons/caret-down.svg';
+import CaretRight from '@/assets/icons/caret-right.svg';
+import List from '@/assets/icons/list.svg';
+import X from '@/assets/icons/x.svg';
+import { links } from '../links';
+import './site-header.css';
+
+const solutions = [
+  {
+    label: 'Pour votre proche',
+    items: [
+      {
+        label: 'Rappels de médicaments',
+        icon: 'icone-pilulier',
+        href: '#fonctionnement',
+      },
+      { label: 'Appel ou texto', icon: 'icone-telephone', href: '#piliers' },
+      { label: 'Repas et routines', icon: 'icone-tasse', href: '#ecouter' },
+    ],
+  },
+  {
+    label: 'Pour vous',
+    items: [
+      { label: 'Alertes', icon: 'icone-cellulaire', href: '#quotidien' },
+      { label: 'Rendez-vous', icon: 'icone-calendrier', href: '#quotidien' },
+      { label: 'Vos mots', icon: 'icone-post-it', href: '#piliers' },
+    ],
+  },
+  {
+    label: 'Pour les organisations',
+    items: [
+      {
+        label: 'Résidences pour aînés',
+        icon: 'icone-maison',
+        href: '#pour-qui',
+      },
+      { label: 'Soutien à domicile', icon: 'icone-horloge', href: '#pour-qui' },
+    ],
+  },
+];
+
+const primary = [
+  { label: 'Écouter un rappel', href: '#ecouter' },
+  { label: 'Tarifs', href: '#tarifs' },
+  { label: 'Questions', href: '#questions' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="site-header__bar">
+    <a href={import.meta.env.BASE_URL} class="site-header__logo">
+      <Logo aria-hidden="true" width={140} height={21} />
+      <span class="visually-hidden">MemoVeille, accueil</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <ul class="site-header__links" role="list">
+        <li>
+          <details class="site-header__menu" data-site-menu>
+            <summary class="site-header__link">
+              Comment ça marche
+              <CaretDown width={14} height={14} aria-hidden="true" />
+            </summary>
+            <div class="site-header__panel">
+              {solutions.map((group) => (
+                <div class="site-header__group">
+                  <p class="site-header__group-label">{group.label}</p>
+                  <ul role="list">
+                    {group.items.map((item) => (
+                      <li>
+                        <a class="site-header__item" href={item.href}>
+                          <Photo
+                            name={item.icon}
+                            alt=""
+                            width={36}
+                            class="site-header__icon photo--cutout"
+                          />
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </li>
+        {primary.map((link) => (
+          <li>
+            <a class="site-header__link" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <span class="site-header__lang" lang="fr">
+        <span class="visually-hidden">Langue : </span>FR
+      </span>
+      <LinkButton href={links.login} variant="glass" class="site-header__login">
+        Connexion
+      </LinkButton>
+      <LinkButton href={links.signup} class="site-header__try">
+        <span class="site-header__try-long">Essayer gratuitement</span>
+        <span class="site-header__try-short">Essayer</span>
+      </LinkButton>
+
+      <Dialog.Root class="site-header__mobile">
+        <a
+          href="#menu-mobile"
+          class="site-header__burger"
+          data-dialog-trigger
+          aria-label="Ouvrir le menu"
+        >
+          <List width={24} height={24} aria-hidden="true" />
+        </a>
+        <Dialog.Content
+          id="menu-mobile"
+          labelledby="menu-mobile-titre"
+          class="mobile-menu"
+        >
+          <div class="mobile-menu__top">
+            <Logo aria-hidden="true" width={116} height={17} />
+            <h2 id="menu-mobile-titre" class="visually-hidden">
+              Menu
+            </h2>
+            <button
+              type="button"
+              class="mobile-menu__close"
+              data-dialog-close
+              hidden
+            >
+              <X width={24} height={24} aria-hidden="true" />
+              <span class="visually-hidden">Fermer le menu</span>
+            </button>
+          </div>
+
+          <nav class="mobile-menu__links" aria-label="Menu mobile">
+            <details class="mobile-menu__solutions" open>
+              <summary class="mobile-menu__link">
+                Solutions
+                <CaretDown width={24} height={24} aria-hidden="true" />
+              </summary>
+              <div class="mobile-menu__groups">
+                {solutions.map((group) => (
+                  <div>
+                    <p class="mobile-menu__group-label">{group.label}</p>
+                    <ul role="list">
+                      {group.items.map((item) => (
+                        <li>
+                          <a
+                            class="mobile-menu__item"
+                            href={item.href}
+                            data-dialog-close
+                          >
+                            <Photo
+                              name={item.icon}
+                              alt=""
+                              width={36}
+                              class="mobile-menu__icon photo--cutout"
+                            />
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <ul role="list">
+              {[
+                { label: 'Comment ça marche', href: '#fonctionnement' },
+                ...primary,
+              ].map((link) => (
+                <li>
+                  <a
+                    class="mobile-menu__link"
+                    href={link.href}
+                    data-dialog-close
+                  >
+                    {link.label}
+                    <CaretRight width={24} height={24} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="mobile-menu__actions">
+            <ul class="mobile-menu__langs" role="list" aria-label="Langue">
+              <li>
+                <a href={links.fr} aria-current="page" lang="fr">
+                  FR
+                </a>
+              </li>
+              <li>
+                <a href={links.en} lang="en" hreflang="en">
+                  EN
+                </a>
+              </li>
+              <li>
+                <a href={links.es} lang="es" hreflang="es">
+                  ES
+                </a>
+              </li>
+            </ul>
+            <div class="mobile-menu__buttons">
+              <LinkButton href={links.login} variant="outline">
+                Connexion
+              </LinkButton>
+              <LinkButton href={links.signup}>Essayer</LinkButton>
+            </div>
+          </div>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
+  </div>
+</header>
+
+<script src="./site-header.ts"></script>

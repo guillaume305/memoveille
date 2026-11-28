@@ -3,22 +3,27 @@
     --button-background: var(--color-accent);
     --button-color: var(--color-on-accent);
     --button-border: transparent;
-    --button-radius: var(--radius-s);
+    --button-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    min-block-size: 2.75rem;
-    padding: var(--space-s) var(--space-l);
-    border: var(--border-width) solid var(--button-border);
+    min-block-size: 3.4375rem;
+    padding: var(--space-4) 1.75rem;
+    border: 1.5px solid var(--button-border);
     border-radius: var(--button-radius);
     background: var(--button-background);
     color: var(--button-color);
-    font-size: var(--text-s);
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: var(--text-button);
+    font-weight: 400;
     line-height: 1.2;
+    text-align: center;
     text-decoration: none;
-    transition: background var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) {
@@ -26,21 +31,48 @@
       background: color-mix(
         in oklch,
         var(--button-background),
-        var(--button-color) 10%
+        var(--button-color) 12%
       );
     }
   }
 }
 
 @layer exceptions {
-  .button[data-variant='secondary'] {
-    --button-background: var(--color-surface);
+  /* Contour : action tertiaire sur fond clair. */
+  .button[data-variant='secondary'],
+  .button[data-variant='outline'] {
+    --button-background: transparent;
     --button-color: var(--color-text);
     --button-border: var(--color-border);
+  }
+
+  /* Verre : action secondaire posée sur une photo ou une vidéo. */
+  .button[data-variant='glass'] {
+    --button-background: var(--color-glass-light);
+    --button-color: var(--color-text);
+    --button-border: var(--color-glass-border);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  /* Contour sur fond foncé. */
+  .button[data-variant='outline-inverse'] {
+    --button-background: transparent;
+    --button-color: var(--color-text-inverse);
+    --button-border: var(--color-glass-border);
+  }
+
+  /* Plein blanc : action principale sur fond foncé. */
+  .button[data-variant='light'] {
+    --button-background: var(--color-surface);
+    --button-color: var(--color-text);
   }
 
   .button[data-variant='quiet'] {
     --button-background: transparent;
     --button-color: var(--color-text);
+  }
+
+  .button[data-width='full'] {
+    inline-size: 100%;
   }
 }

@@ -4,7 +4,6 @@ import '@/styles/global.css';
 import { Font } from 'astro:assets';
 import { site } from '@/config/site';
 import Metadata, { type Props } from '@/components/seo/metadata/Metadata.astro';
-import ThemeInit from '@/components/ui/theme/ThemeInit.astro';
 import CookieConsent from '@/components/ui/cookie-consent/CookieConsent.astro';
 import GoogleTagManager from '@/components/integrations/google-tag-manager/GoogleTagManager.astro';
 import './base-layout.css';
@@ -18,19 +17,17 @@ const { lang = site.language } = Astro.props;
     <meta charset="UTF-8" />
     <GoogleTagManager />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Font
-      cssVariable="--font-inter"
-      preload={[{ style: 'normal', subset: 'latin' }]}
-    />
+    <Font cssVariable="--font-xmind" preload />
+    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-caveat" />
     <Metadata {...Astro.props} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="generator" content={Astro.generator} />
     <link
       rel="icon"
       type="image/svg+xml"
       href={`${import.meta.env.BASE_URL}favicon.svg`}
     />
-    <ThemeInit />
     <slot name="head" />
   </head>
   <body>

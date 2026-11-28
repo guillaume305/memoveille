@@ -1,0 +1,30 @@
+// Liens réels du site actuel (memoveille.ca) et de l'application.
+export const links = {
+  login: 'https://app.memoveille.ca/login',
+  signup: 'https://app.memoveille.ca/inscription',
+  signupFamily: 'https://app.memoveille.ca/inscription?forfait=famille',
+  signupResidence: 'https://app.memoveille.ca/inscription?forfait=residence',
+  fr: '/',
+  en: 'https://memoveille.ca/en/',
+  es: 'https://memoveille.ca/es/',
+  phone: 'tel:+14388156279',
+  email: 'mailto:bonjour@memoveille.ca',
+  audio: {
+    medicaments: 'https://memoveille.ca/medias/audio/medicaments.mp3',
+    repas: 'https://memoveille.ca/medias/audio/repas.mp3',
+  },
+  pages: {
+    medicaments: 'https://memoveille.ca/rappel-medicaments',
+    memoire: 'https://memoveille.ca/perte-de-memoire',
+    aidants: 'https://memoveille.ca/proches-aidants',
+    residences: 'https://memoveille.ca/residences-pour-aines',
+    pharmacies: 'https://memoveille.ca/pharmacies',
+    organismes: 'https://memoveille.ca/organismes-soutien-a-domicile',
+    employeurs: 'https://memoveille.ca/employeurs',
+    donnees: 'https://memoveille.ca/protection-des-donnees',
+    loi25: 'https://memoveille.ca/protection-des-donnees#loi-25',
+    hebergement: 'https://memoveille.ca/protection-des-donnees#hebergement',
+    confidentialite: 'https://memoveille.ca/confidentialite',
+    conditions: 'https://memoveille.ca/conditions',
+  },
+} as const;

@@ -1,0 +1,49 @@
+@layer blocks {
+  .pastille {
+    --pastille-icon-background: var(--color-text);
+    display: inline-flex;
+    gap: var(--space-s);
+    align-items: center;
+    padding: 0.625rem 1.25rem 0.625rem 0.625rem;
+    border: var(--border-width) solid var(--color-glass-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-glass-light);
+    color: var(--color-text);
+    backdrop-filter: blur(var(--blur-glass));
+    box-shadow: var(--shadow-float);
+
+    & .pastille__icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 50%;
+      background: var(--pastille-icon-background);
+      color: var(--color-text-inverse);
+    }
+
+    & .pastille__text {
+      display: flex;
+      flex-direction: column;
+      white-space: nowrap;
+    }
+
+    & .pastille__title {
+      font-size: var(--text-m);
+      line-height: 1.4;
+    }
+
+    & .pastille__detail {
+      color: var(--color-text-on-tint);
+      font-size: var(--text-s);
+      line-height: 1.45;
+    }
+  }
+}
+
+@layer exceptions {
+  .pastille[data-status='alerte'] {
+    --pastille-icon-background: var(--color-alert);
+  }
+}

@@ -8,9 +8,9 @@ interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'Atelier',
+  name: 'MemoVeille',
   description:
-    'Une base Astro pour composer des sites durables avec les standards du Web.',
+    'Rappels automatiques par appel ou par texto pour aînés et personnes en perte de mémoire : médicaments, repas, rendez-vous. Alerte à un proche. 15 jours gratuits.',
   language: 'fr-CA',
   // Add socialImage with a real asset and its alt text before publishing.
 };

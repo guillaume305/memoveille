@@ -1,0 +1,9 @@
+@layer blocks {
+  .respiration {
+    padding-block: clamp(5rem, 2.4rem + 10.6vi, 12.5rem);
+
+    & .respiration__text {
+      max-inline-size: 56rem;
+    }
+  }
+}

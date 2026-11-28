@@ -1,0 +1,36 @@
+@layer blocks {
+  .appel-action {
+    & .appel-action__inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-l);
+      align-items: center;
+      padding-block: var(--space-xl);
+      text-align: center;
+    }
+
+    & .appel-action__sub {
+      color: var(--color-casa-sable);
+      font-size: var(--text-l);
+    }
+
+    & .appel-action__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-s);
+      justify-content: center;
+      margin-block-start: var(--space-s);
+    }
+  }
+
+  @media (width < 40rem) {
+    .appel-action .appel-action__actions {
+      flex-direction: column-reverse;
+      align-self: stretch;
+
+      & > * {
+        inline-size: 100%;
+      }
+    }
+  }
+}
