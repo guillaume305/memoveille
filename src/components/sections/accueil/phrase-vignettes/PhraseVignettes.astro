@@ -14,7 +14,11 @@ const parts: Array<string | { photo: string }> = [
 ---
 
 <section class="section section--surface phrase-vignettes">
-  <p class="phrase-vignettes__text" data-reveal>
+  <p
+    class="phrase-vignettes__text"
+    data-reveal
+    data-pop=".phrase-vignettes__pill"
+  >
     {parts.map((part) =>
       typeof part === 'string' ? (
         <>{part} </>

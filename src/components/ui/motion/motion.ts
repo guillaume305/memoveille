@@ -32,6 +32,24 @@ function smoothScroll(): () => void {
   };
 }
 
+// After a jump (anchor link, restored scroll), every element scrolled past
+// enters in the same batch. Settle those at once so the stagger only plays
+// for what is actually on screen.
+function splitOnScreen(batch: Element[]): {
+  onScreen: Element[];
+  passed: Element[];
+} {
+  const onScreen: Element[] = [];
+  const passed: Element[] = [];
+  for (const element of batch) {
+    const box = element.getBoundingClientRect();
+    (box.bottom > 0 && box.top < window.innerHeight ? onScreen : passed).push(
+      element,
+    );
+  }
+  return { onScreen, passed };
+}
+
 function reveals() {
   const elements = gsap.utils.toArray<HTMLElement>('[data-reveal]');
   if (elements.length === 0) return;
@@ -40,15 +58,18 @@ function reveals() {
   ScrollTrigger.batch(elements, {
     start: ENTRANCE_START,
     once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, {
+    onEnter: (batch) => {
+      const { onScreen, passed } = splitOnScreen(batch);
+      gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+      gsap.to(onScreen, {
         opacity: 1,
         y: 0,
         duration: 0.8,
         ease: EASE,
         stagger: 0.08,
         overwrite: true,
-      }),
+      });
+    },
   });
 }
 
@@ -84,6 +105,87 @@ function revealLines() {
   });
 }
 
+function drops() {
+  // Notes fall into place: a short slide, a tilt that settles and a spring.
+  // yPercent and rotation stay independent from data-parallax, which uses y.
+  const elements = gsap.utils.toArray<HTMLElement>('[data-drop]');
+  if (elements.length === 0) return;
+  gsap.set(elements, { opacity: 0, yPercent: -18, rotation: 7, scale: 0.96 });
+  ScrollTrigger.batch(elements, {
+    start: ENTRANCE_START,
+    once: true,
+    onEnter: (batch) => {
+      const settled = { opacity: 1, yPercent: 0, rotation: 0, scale: 1 };
+      const { onScreen, passed } = splitOnScreen(batch);
+      gsap.set(passed, { ...settled, overwrite: true });
+      gsap.to(onScreen, {
+        ...settled,
+        duration: 1.1,
+        ease: 'back.out(1.6)',
+        stagger: 0.12,
+        overwrite: true,
+      });
+    },
+  });
+}
+
+function pops() {
+  // data-pop="<selector>": the matching children pop in, one after another.
+  gsap.utils.toArray<HTMLElement>('[data-pop]').forEach((container) => {
+    const selector = container.dataset['pop'];
+    if (!selector) return;
+    const children = gsap.utils.toArray<HTMLElement>(selector, container);
+    if (children.length === 0) return;
+    gsap.from(children, {
+      scale: 0.4,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'back.out(2)',
+      stagger: 0.15,
+      scrollTrigger: { trigger: container, start: ENTRANCE_START, once: true },
+    });
+  });
+}
+
+function magnetic(): () => void {
+  // Buttons lean slightly toward a fine pointer. Touch and keyboard are left
+  // untouched, and the button always returns to its place.
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+    return () => {};
+  const controller = new AbortController();
+  const { signal } = controller;
+  gsap.utils.toArray<HTMLElement>('[data-magnetic]').forEach((element) => {
+    const strength = 0.25;
+    // CSS variables, not x/y: GSAP transforms would reset the button's own
+    // translate and scale (hover lift, press spring).
+    const options = { duration: 0.4, ease: 'power3' };
+    gsap.set(element, { '--magnet-x': 0, '--magnet-y': 0 });
+    const x = gsap.quickTo(element, '--magnet-x', options);
+    const y = gsap.quickTo(element, '--magnet-y', options);
+    element.addEventListener(
+      'pointermove',
+      (event) => {
+        const box = element.getBoundingClientRect();
+        x((event.clientX - box.left - box.width / 2) * strength);
+        y((event.clientY - box.top - box.height / 2) * strength);
+      },
+      { signal },
+    );
+    element.addEventListener(
+      'pointerleave',
+      () => {
+        x(0);
+        y(0);
+      },
+      { signal },
+    );
+  });
+  return () => {
+    controller.abort();
+    gsap.set('[data-magnetic]', { clearProps: '--magnet-x,--magnet-y' });
+  };
+}
+
 function parallax() {
   gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((element) => {
     const distance = () => parallaxSpeed(element) * window.innerHeight * 0.5;
@@ -114,12 +216,16 @@ gsap.matchMedia().add(MOTION_QUERY, () => {
   if (entrances) {
     reveals();
     revealLines();
+    drops();
+    pops();
   }
   parallax();
+  const stopMagnetic = magnetic();
 
   // matchMedia reverts the tweens, ScrollTriggers and splits created above.
   return () => {
     stopSmoothScroll();
+    stopMagnetic();
     delete root.dataset['motion'];
   };
 });

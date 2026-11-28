@@ -22,6 +22,9 @@ import { Motion } from '@/components/ui/motion';
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `data-reveal`            | Fades in and rises 24 px when it enters the viewport (top at 85 %). Neighbours entering together are staggered. Runs once. |
 | `data-reveal-lines`      | Splits the text into masked lines that slide up in turn. Re-splits on resize and after fonts load. Runs once.              |
+| `data-drop`              | Falls into place like a note: short slide, a tilt that settles, a spring. Combines with `data-parallax`. Runs once.        |
+| `data-pop="<selector>"`  | The children matching the selector (photo pills in a sentence) pop in one after another. Runs once.                        |
+| `data-magnetic`          | The element leans toward a fine pointer and springs back on leave. Ignored on touch screens and for keyboard use.          |
 | `data-parallax="<0..1>"` | Moves the element against the scroll, scrubbed. The value is the speed, clamped to −1…1; default `0.2`.                    |
 
 Animate only `transform` and `opacity`. Put `data-parallax` on a decorative wrapper rather than on text that must stay aligned.

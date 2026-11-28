@@ -4,7 +4,15 @@
   /* Hidden only while motion.ts is about to animate them. Never hide with
      visibility or display: links inside must stay focusable. */
   :root:is([data-motion='pending'], [data-motion='entrances'])
-    :is([data-reveal], [data-reveal-lines]) {
+    :is([data-reveal], [data-reveal-lines], [data-drop]) {
     opacity: 0;
+  }
+
+  /* Driven by motion.ts on fine pointers; 0 everywhere else. */
+  [data-magnetic] {
+    transform: translate(
+      calc(var(--magnet-x, 0) * 1px),
+      calc(var(--magnet-y, 0) * 1px)
+    );
   }
 }

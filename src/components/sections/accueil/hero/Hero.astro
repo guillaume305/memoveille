@@ -54,15 +54,16 @@ const base = import.meta.env.BASE_URL;
       <LinkButton href="#ecouter" variant="glass">
         Écouter un rappel
       </LinkButton>
-      <LinkButton href={links.signup} class="hero__primary">
+      <LinkButton href={links.signup} class="hero__primary" data-magnetic>
         Essayer gratuitement
       </LinkButton>
     </div>
   </div>
 
-  <div class="hero__floating" aria-hidden="true" data-reveal>
+  <div class="hero__floating" aria-hidden="true">
     <PostIt
       class="hero__note"
+      data-drop
       meta="8 h 00 · Appel"
       message="Maman, tes pilules du matin, dans le pilulier bleu."
       status="Confirmé par Gisèle"
@@ -70,6 +71,7 @@ const base = import.meta.env.BASE_URL;
     />
     <Pastille
       class="hero__pastille"
+      data-reveal
       title="Pilules du matin"
       detail="Gisèle a dit « oui » à 8 h 02"
     />
