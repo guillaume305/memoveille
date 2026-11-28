@@ -58,7 +58,7 @@
     "astro": "^7.3.5",
     "gsap": "^3.15.1",
     "lenis": "^1.3.29",
-    "vanilla-cookieconsent": "^3.1.0"
+    "vanilla-cookieconsent": "^3.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
