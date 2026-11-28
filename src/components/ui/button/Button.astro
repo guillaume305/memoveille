@@ -18,7 +18,7 @@ const {
 <button
   {...attributes}
   type={type}
-  class:list={['button', className]}
+  class:list={['button', { glass: variant === 'glass' }, className]}
   data-variant={variant}
   data-width={width === 'full' ? 'full' : undefined}
 >

@@ -85,13 +85,6 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     gap: var(--space-s);
   }
-
-  .glass-card {
-    border: var(--border-width) solid var(--color-glass-border);
-    background: var(--color-glass-light);
-    color: var(--color-text);
-    backdrop-filter: blur(14px);
-  }
 }
 
 @layer exceptions {

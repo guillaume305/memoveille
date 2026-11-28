@@ -105,7 +105,7 @@ const cards = [
         sizes="(min-width: 64rem) 620px, 100vw"
       />
       <ol
-        class="quotidien__progress glass-card"
+        class="quotidien__progress glass"
         role="list"
         aria-label="Rappel en cours"
       >
@@ -149,7 +149,9 @@ const cards = [
             sizes="280px"
           />
           <span class="quotidien__card-title">{card.title}</span>
-          <span class="quotidien__card-when">{card.when}</span>
+          <span class="quotidien__card-when glass" data-tone="dark">
+            {card.when}
+          </span>
         </li>
       ))}
     </ul>

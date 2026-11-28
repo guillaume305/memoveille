@@ -6,4 +6,5 @@
 @import url('./tokens/semantic.css') layer(tokens);
 @import url('./base.css') layer(base);
 @import url('./compositions.css');
+@import url('../components/ui/glass/glass.css');
 @import url('./utilities.css') layer(utilities);

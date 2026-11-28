@@ -26,11 +26,13 @@
   --color-casa-sable: #f2ecdf;
   --color-casa-rose-terre: #f7ded5;
 
-  /* Verre dépoli */
+  /* Verre dépoli. Le foncé à 62 % garde le texte blanc à 4,5:1 même sur un fond blanc. */
   --color-glass-light: rgb(255 255 255 / 72%);
   --color-glass-border: rgb(255 255 255 / 60%);
-  --color-glass-dark: rgb(18 18 18 / 55%);
+  --color-glass-dark: rgb(18 18 18 / 62%);
   --color-glass-dark-border: rgb(255 255 255 / 35%);
+  --color-glass-light-solid: rgb(255 255 255 / 95%);
+  --color-glass-dark-solid: rgb(18 18 18 / 90%);
 
   /* Espacement (Figma « espace/1 » à « espace/10 ») */
   --space-1: 0.25rem;

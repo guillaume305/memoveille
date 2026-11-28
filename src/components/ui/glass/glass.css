@@ -1,0 +1,63 @@
+/* Frosted glass material shared by cards, pills and buttons laid over photos
+   or video. Loaded globally from global.css because sections apply the class
+   to their own elements. Text contrast assumes the worst backdrop: pure white
+   behind dark glass, pure black behind light glass. */
+@layer blocks {
+  .glass {
+    --glass-tint: var(--color-glass-light);
+    --glass-solid: var(--color-glass-light-solid);
+    --glass-background: var(--glass-tint);
+    --glass-border: var(--color-glass-border);
+    --glass-color: var(--color-text);
+    --glass-sheen: rgb(255 255 255 / 28%);
+    --glass-highlight: rgb(255 255 255 / 55%);
+    border: var(--border-width) solid var(--glass-border);
+    background:
+      linear-gradient(135deg, var(--glass-sheen), transparent 55%),
+      var(--glass-background);
+    color: var(--glass-color);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--shadow-row);
+    backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  }
+
+  /* Opaque fallbacks: no blur support, reduced transparency, more contrast. */
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      --glass-background: var(--glass-solid);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .glass {
+      --glass-background: var(--glass-solid);
+      --glass-sheen: transparent;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .glass {
+      --glass-border: currentcolor;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .glass {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@layer exceptions {
+  /* Dark glass: white text over photos and video. */
+  .glass[data-tone='dark'] {
+    --glass-tint: var(--color-glass-dark);
+    --glass-solid: var(--color-glass-dark-solid);
+    --glass-border: var(--color-glass-dark-border);
+    --glass-color: var(--color-text-inverse);
+    --glass-sheen: rgb(255 255 255 / 10%);
+    --glass-highlight: rgb(255 255 255 / 22%);
+  }
+}
