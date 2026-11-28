@@ -1,0 +1,30 @@
+---
+import Photo from '@/components/ui/photo/Photo.astro';
+import Pastille from '@/components/ui/pastille/Pastille.astro';
+import './bande-photo.css';
+---
+
+<section class="bande-photo" aria-labelledby="bande-photo-titre">
+  <Photo
+    name="repas-mere-fils"
+    alt="Une mère âgée et son fils rient ensemble autour d’un café, à la table de la cuisine."
+    width={1440}
+    widths={[640, 960, 1440, 2160, 2880]}
+    sizes="100vw"
+    class="bande-photo__image"
+  />
+  <Pastille
+    class="bande-photo__pastille"
+    title="Semaine complète"
+    detail="14 rappels confirmés sur 14"
+  />
+  <div class="bande-photo__card glass-card">
+    <h2 id="bande-photo-titre" class="bande-photo__title">
+      Vos appels à vous redeviennent des appels pour jaser.
+    </h2>
+    <p>
+      MemoVeille prend en charge les rappels répétitifs. Vous gardez le temps de
+      qualité.
+    </p>
+  </div>
+</section>

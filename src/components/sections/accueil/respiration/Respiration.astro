@@ -1,0 +1,14 @@
+---
+import './respiration.css';
+
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+
+<section class="section respiration" aria-labelledby={id}>
+  <h2 id={id} class="statement respiration__text">
+    <slot />
+  </h2>
+</section>

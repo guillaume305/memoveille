@@ -1,0 +1,42 @@
+@layer blocks {
+  .bande-photo {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-block-size: clamp(37.5rem, 30rem + 20vi, 47.5rem);
+    padding: var(--space-gutter);
+    padding-block-end: clamp(1.25rem, 0rem + 5vi, 4rem);
+    isolation: isolate;
+
+    & .bande-photo__image {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    & .bande-photo__pastille {
+      position: absolute;
+      inset-block-start: clamp(1.25rem, 0rem + 5vi, 6rem);
+      inset-inline-end: clamp(1.25rem, 0rem + 7vi, 8rem);
+    }
+
+    & .bande-photo__card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-inline-size: 32.5rem;
+      padding: clamp(1.5rem, 1rem + 2vi, 2.5rem);
+      border-radius: var(--radius-card);
+
+      & p {
+        color: var(--color-text-on-tint);
+        line-height: 1.55;
+      }
+    }
+
+    & .bande-photo__title {
+      font-size: var(--text-h3);
+      line-height: 1.18;
+    }
+  }
+}

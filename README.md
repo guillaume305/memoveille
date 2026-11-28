@@ -256,7 +256,7 @@ Tests protect behavior, not demo copy or page arrangement. See [Accessibility](d
 
 ### Storybook catalog
 
-Storybook uses the community [Storybook Astro](https://storybook-astro.org/) integration to render the actual `.astro` components. Stories live alongside components. The catalog covers the nine UI entries (`Button`, `LinkButton`, `Card`, `Accordion`, `Tabs`, `Dialog`, `ThemeSelect`, `CookieConsent`, and `Form`) and the eleven layout compositions: **49 stories in 21 files**. Files named `*Story.astro`, such as `DialogStory.astro`, assemble the actual components when an example needs several parts; they are not used by site pages.
+Storybook uses the community [Storybook Astro](https://storybook-astro.org/) integration to render the actual `.astro` components. Stories live alongside components. The catalog covers the eight UI entries (`Button`, `LinkButton`, `Card`, `Accordion`, `Tabs`, `Dialog`, `CookieConsent`, and `Form`) and the eleven layout compositions: **46 stories in 20 files**. Files named `*Story.astro`, such as `DialogStory.astro`, assemble the actual components when an example needs several parts; they are not used by site pages.
 
 ```sh
 npm run storybook                # catalog at http://127.0.0.1:6006
@@ -271,7 +271,7 @@ Each composition offers two examples to compare spacing, widths, or ratios. Redu
 
 The theme restores the previous preference when its story closes. CookieConsent uses a separate demo cookie per story, reset between examples. Its bot filtering is disabled for tests; script management and removal of other cookies are disabled in the catalog. Since modals are added outside the canvas, their accessibility audit covers the whole document. No GTM container is mounted in these examples.
 
-`GoogleTagManager`, `JsonLd`, and the `ThemeInit` script have no standalone visual example: their initialization, consent and persistence remain covered by focused Playwright tests, with Node unit tests for JSON-LD serialization.
+`GoogleTagManager` and `JsonLd` have no standalone visual example: their initialization, consent and persistence remain covered by focused Playwright tests, with Node unit tests for JSON-LD serialization.
 
 Global styles and tokens are shared with the site. The `.storybook/StoryFrame.astro` decorator loads Inter with the `Font` component and gives the examples a French-language context. The theme follows the browser's light/dark preference. The Storybook integration uses remote font provider URLs, so network access is required to display Inter in this catalog. The Astro site continues to serve its own font files.
 

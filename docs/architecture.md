@@ -62,7 +62,7 @@ Changing a primitive affects all its semantic uses. Changing a semantic token ad
 </Card.Root>
 ```
 
-Semantic colors use `light-dark()`. The system theme works without JavaScript; `data-theme="light|dark"` on `<html>` enforces a choice. `ThemeInit` restores the preference before rendering; `ui-theme` synchronizes selectors and storage across browser tabs. The `system` choice removes the override. Unavailable storage does not prevent changing the theme on the page.
+The MemoVeille site is light only (`color-scheme: light`): semantic colors are plain values, and there is no theme selector.
 
 Add tokens for real needs. Do not generate hundreds of speculative utilities. A new token level does not require a new stylesheet: component tokens sit alongside the rules that use them.
 
@@ -129,7 +129,7 @@ The [image and icon conventions](images-and-icons.md) define media organization,
 
 ## Compound components
 
-Import a namespace: `import * as Card from '@/components/ui/card'`. Each family has a local README: [Button](../src/components/ui/button/README.md), [Card](../src/components/ui/card/README.md), [Accordion](../src/components/ui/accordion/README.md), [Tabs](../src/components/ui/tabs/README.md), [Dialog](../src/components/ui/dialog/README.md), [Theme](../src/components/ui/theme/README.md), [CookieConsent](../src/components/ui/cookie-consent/README.md). Parts are composed through standard Astro slots. There is no React context or implicit provider. HTML attribute types are preserved. The author chooses heading levels to suit the page.
+Import a namespace: `import * as Card from '@/components/ui/card'`. Each family has a local README: [Button](../src/components/ui/button/README.md), [Card](../src/components/ui/card/README.md), [Accordion](../src/components/ui/accordion/README.md), [Tabs](../src/components/ui/tabs/README.md), [Dialog](../src/components/ui/dialog/README.md), [CookieConsent](../src/components/ui/cookie-consent/README.md). Parts are composed through standard Astro slots. There is no React context or implicit provider. HTML attribute types are preserved. The author chooses heading levels to suit the page.
 
 **Card**: `Root`, `Header`, `Body`, `Footer`. `Root` produces an `<article>` and accepts `variant="default|accent"`. An action button remains a `<Button>`; a navigation link uses `<LinkButton href="…">`.
 

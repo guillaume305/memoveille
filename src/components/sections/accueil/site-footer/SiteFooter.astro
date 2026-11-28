@@ -1,0 +1,66 @@
+---
+import Logo from '@/assets/brand/logo.svg';
+import { links } from '../links';
+import './site-footer.css';
+
+const columns = [
+  {
+    label: 'Le service',
+    items: [
+      { label: 'Rappel de médicaments', href: links.pages.medicaments },
+      { label: 'Perte de mémoire', href: links.pages.memoire },
+      { label: 'Proches aidants', href: links.pages.aidants },
+      { label: 'Résidences pour aînés', href: links.pages.residences },
+    ],
+  },
+  {
+    label: 'Organisations',
+    items: [
+      { label: 'Pharmacies', href: links.pages.pharmacies },
+      { label: 'Soutien à domicile', href: links.pages.organismes },
+      { label: 'Employeurs', href: links.pages.employeurs },
+    ],
+  },
+  {
+    label: 'Confiance',
+    items: [
+      { label: 'Hébergé au Québec', href: links.pages.hebergement },
+      { label: 'Loi 25', href: links.pages.loi25 },
+      { label: 'Confidentialité', href: links.pages.confidentialite },
+      { label: 'Conditions', href: links.pages.conditions },
+    ],
+  },
+  {
+    label: 'Nous joindre',
+    items: [
+      { label: '438 815-6279', href: links.phone },
+      { label: 'bonjour@memoveille.ca', href: links.email },
+      { label: 'Connexion', href: links.login },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__logo" href="/" aria-label="MemoVeille, accueil">
+      <Logo aria-hidden="true" />
+    </a>
+    <nav class="site-footer__nav" aria-label="Pied de page">
+      {columns.map((column) => (
+        <div class="site-footer__column">
+          <h2 class="site-footer__label">{column.label}</h2>
+          <ul role="list">
+            {column.items.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <p class="site-footer__legal">© {year} MemoVeille. Fait au Québec.</p>
+  </div>
+</footer>

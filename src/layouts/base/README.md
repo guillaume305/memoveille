@@ -1,6 +1,6 @@
 # BaseLayout
 
-The site's shared HTML document. It loads `global.css`, the local skip-link styles in [`base-layout.css`](base-layout.css) and the `ThemeInit` script in the `<head>`. It also includes [CookieConsent](../../components/ui/cookie-consent/README.md) after the footer to display the banner and keep the preferences button accessible.
+The site's shared HTML document. It loads `global.css`, the local skip-link styles in [`base-layout.css`](base-layout.css). It also includes [CookieConsent](../../components/ui/cookie-consent/README.md) after the footer to display the banner and keep the preferences button accessible.
 
 The `Font` component from `astro:assets` exposes the `--font-inter` variable configured with the Fontsource provider in `astro.config.mjs`. It preloads the normal Latin style of variable Inter; italics remain available on demand. The `--font-sans` and then `--font-body` tokens apply this font to the site. See [the guide to adding a font](../../../README.md#adding-a-font-with-fontsource).
 

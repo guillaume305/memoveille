@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './post-it.css';
+
+/**
+ * Signature de marque : un rappel présenté comme une note collée.
+ * Le texte manuscrit représente les mots du proche. Pivoter de -3° à 3°.
+ */
+type Props = HTMLAttributes<'div'> & {
+  meta: string;
+  message: string;
+  status?: string;
+  tilt?: number;
+};
+
+const {
+  meta,
+  message,
+  status,
+  tilt = 0,
+  class: className,
+  style,
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  {...attributes}
+  class:list={['post-it', className]}
+  style={[`--post-it-tilt: ${tilt}deg`, style].filter(Boolean).join('; ')}
+>
+  <p class="post-it__meta">{meta}</p>
+  <p class="post-it__message">{message}</p>
+  {status && (
+    <p class="post-it__status">
+      <span class="post-it__dot" aria-hidden="true" />
+      {status}
+    </p>
+  )}
+</div>

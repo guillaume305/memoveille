@@ -51,14 +51,52 @@ export default defineConfig({
   ],
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
-      fallbacks: ['Aptos', 'Segoe UI', 'sans-serif'],
+      provider: fontProviders.local(),
+      name: 'Xmind',
+      cssVariable: '--font-xmind',
+      fallbacks: ['Inter', 'Segoe UI', 'sans-serif'],
       display: 'swap',
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/xmind-variable.woff2'],
+            weight: '100 900',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Newsreader',
+      cssVariable: '--font-newsreader',
+      fallbacks: ['Georgia', 'serif'],
+      display: 'swap',
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/newsreader-latin.woff2'],
+            weight: '400',
+            style: 'normal',
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Caveat',
+      cssVariable: '--font-caveat',
+      fallbacks: ['cursive'],
+      display: 'swap',
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/caveat-latin.woff2'],
+            weight: '400',
+            style: 'normal',
+          },
+        ],
+      },
     },
   ],
 });

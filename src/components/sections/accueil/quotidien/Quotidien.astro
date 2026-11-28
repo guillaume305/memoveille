@@ -1,0 +1,190 @@
+---
+import Photo from '@/components/ui/photo/Photo.astro';
+import Check from '@/assets/icons/check.svg';
+import './quotidien.css';
+
+const today = [
+  {
+    photo: 'pilulier-mains',
+    title: 'Pilules du matin',
+    detail: 'Mme Tremblay · confirmé à 8 h 02',
+    done: true,
+  },
+  {
+    photo: 'aidante-cellulaire',
+    title: 'Rendez-vous Dr Roy',
+    detail: 'Rappel écouté la veille · 18 h',
+    done: true,
+  },
+  {
+    photo: 'repas-mere-fils',
+    title: 'Pilules du soir',
+    detail: 'Prévu à 20 h',
+    done: false,
+  },
+];
+
+const progress = [
+  'Appel à Mme Tremblay…',
+  'Rappel écouté en entier',
+  'Julie avisée par texto',
+];
+
+const cards = [
+  {
+    photo: 'aidante-cellulaire',
+    title: 'Rendez-vous Dr Roy',
+    when: 'La veille · 18 h',
+  },
+  {
+    photo: 'pilulier-mains',
+    title: 'Pilules du matin',
+    when: 'Chaque jour · 8 h',
+  },
+  { photo: 'repas-mere-fils', title: 'Un verre d’eau', when: 'Toutes les 2 h' },
+  {
+    photo: 'homme-cellulaire',
+    title: 'Appeler Julie',
+    when: 'Dimanche · 10 h',
+  },
+  {
+    photo: 'residence-preposee',
+    title: 'Visite à la résidence',
+    when: 'Mardi · 14 h',
+  },
+];
+---
+
+<section
+  id="quotidien"
+  class="section quotidien"
+  aria-labelledby="quotidien-titre"
+>
+  <div class="quotidien__top">
+    <div class="quotidien__text">
+      <p class="eyebrow">Au quotidien</p>
+      <h2 id="quotidien-titre">Chaque rappel est suivi jusqu’au bout.</h2>
+      <p class="lede">
+        MemoVeille appelle, attend la confirmation et vous dit ce qui s’est
+        passé. Si personne ne répond, votre proche est averti. Vous n’avez plus
+        à vérifier.
+      </p>
+      <ul class="quotidien__list" role="list" aria-label="Rappels du jour">
+        {today.map((item) => (
+          <li class="quotidien__row">
+            <Photo
+              name={item.photo}
+              alt=""
+              width={48}
+              class="quotidien__thumb"
+            />
+            <span class="quotidien__row-text">
+              <span class="quotidien__row-title">{item.title}</span>
+              <span class="quotidien__row-detail">{item.detail}</span>
+            </span>
+            <span
+              class="quotidien__check"
+              data-done={item.done ? 'true' : 'false'}
+            >
+              {item.done && <Check width={14} height={14} aria-hidden="true" />}
+              <span class="visually-hidden">
+                {item.done ? 'Confirmé' : 'À venir'}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="tile tile--photo quotidien__media">
+      <Photo
+        name="residence-preposee"
+        alt="Une préposée souriante montre un cellulaire à une dame âgée dans une résidence."
+        width={620}
+        widths={[400, 620, 930, 1240]}
+        sizes="(min-width: 64rem) 620px, 100vw"
+      />
+      <ol
+        class="quotidien__progress glass-card"
+        role="list"
+        aria-label="Rappel en cours"
+      >
+        {progress.map((label, index) => (
+          <li class="quotidien__progress-step" style={`--step: ${index}`}>
+            <span class="quotidien__progress-dot">
+              <Check width={11} height={11} aria-hidden="true" />
+            </span>
+            {label}
+          </li>
+        ))}
+      </ol>
+      <div class="quotidien__person">
+        <span class="quotidien__avatar">
+          <Photo name="avatar-julie" alt="" width={72} />
+          <span class="quotidien__avatar-check">
+            <Check width={12} height={12} aria-hidden="true" />
+          </span>
+        </span>
+        <span class="quotidien__person-name">Julie (fille)</span>
+        <span class="quotidien__person-status">Avisée par texto</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quotidien__carousel">
+    <ul
+      class="reel quotidien__cards"
+      role="list"
+      aria-label="Exemples de rappels"
+      tabindex="0"
+      data-carousel
+    >
+      {cards.map((card) => (
+        <li class="quotidien__card">
+          <Photo
+            name={card.photo}
+            alt=""
+            width={280}
+            widths={[280, 560]}
+            sizes="280px"
+          />
+          <span class="quotidien__card-title">{card.title}</span>
+          <span class="quotidien__card-when">{card.when}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="quotidien__dots" aria-hidden="true" data-carousel-dots>
+      {cards.map((_, index) => (
+        <span data-active={index === 1 ? '' : undefined} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Points de pagination décoratifs, synchronisés avec le défilement horizontal.
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((reel) => {
+    const dots = reel.parentElement?.querySelector('[data-carousel-dots]');
+    if (!dots) return;
+    const items = [...reel.children] as HTMLElement[];
+    const update = () => {
+      const center = reel.scrollLeft + reel.clientWidth / 2;
+      let active = 0;
+      let best = Infinity;
+      items.forEach((item, index) => {
+        const distance = Math.abs(
+          item.offsetLeft + item.offsetWidth / 2 - center,
+        );
+        if (distance < best) {
+          best = distance;
+          active = index;
+        }
+      });
+      [...dots.children].forEach((dot, index) => {
+        dot.toggleAttribute('data-active', index === active);
+      });
+    };
+    reel.addEventListener('scroll', update, { passive: true });
+    update();
+  });
+</script>

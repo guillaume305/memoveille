@@ -1,0 +1,19 @@
+@layer blocks {
+  .photo {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Image pas encore exportée de Figma : aplat neutre de même gabarit. */
+  .photo--pending {
+    background:
+      radial-gradient(
+        circle at 30% 30%,
+        rgb(255 255 255 / 55%),
+        transparent 60%
+      ),
+      linear-gradient(135deg, var(--color-casa-sable), var(--color-casa-pierre));
+  }
+}
