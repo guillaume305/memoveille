@@ -7,11 +7,14 @@ import './defilement.css';
  * Positions finales tirées du cadre Figma « Défilement — tout ce qu'il faut
  * penser » (1440 × 900) : x, y et largeur en % de la scène, rotation finale.
  * fx / fy : point de départ hors champ ; fr : rotation de départ.
+ * d : profondeur de la dérive en parallaxe une fois les objets posés ; positive,
+ * l'objet monte, négative, il descend, pour que la scène s'ouvre autour de la phrase.
  * m* : disposition mobile (quatre objets au-dessus, quatre en dessous).
  */
 const objects = [
   {
     name: 'objet-pilulier',
+    d: 0.9,
     x: 6.7,
     y: 1.4,
     w: 22.6,
@@ -25,6 +28,7 @@ const objects = [
   },
   {
     name: 'objet-pots-pilules',
+    d: 0.4,
     x: 29.9,
     y: -8,
     w: 20,
@@ -38,6 +42,7 @@ const objects = [
   },
   {
     name: 'objet-recu-pharmacie',
+    d: 0.7,
     x: 58,
     y: -3.1,
     w: 27.7,
@@ -51,6 +56,7 @@ const objects = [
   },
   {
     name: 'objet-cellulaire',
+    d: 1,
     x: 79.2,
     y: 6.3,
     w: 19.9,
@@ -64,6 +70,7 @@ const objects = [
   },
   {
     name: 'objet-plaquette',
+    d: 0.5,
     x: 8.7,
     y: 32.8,
     w: 20.5,
@@ -77,6 +84,7 @@ const objects = [
   },
   {
     name: 'objet-dossier-medical',
+    d: -0.8,
     x: 6,
     y: 50,
     w: 24.2,
@@ -90,6 +98,7 @@ const objects = [
   },
   {
     name: 'objet-carte-rendez-vous',
+    d: -0.3,
     x: 37.2,
     y: 68.9,
     w: 21.8,
@@ -103,6 +112,7 @@ const objects = [
   },
   {
     name: 'objet-enveloppe',
+    d: -0.6,
     x: 64.9,
     y: 61.8,
     w: 27.6,
@@ -116,6 +126,7 @@ const objects = [
   },
 ];
 const note = {
+  d: -1,
   x: 79.9,
   y: 62.2,
   r: -2,
@@ -180,29 +191,37 @@ const vars = (o: Record<string, number>) =>
 </section>
 
 <script>
-  // Section collante : le défilement fait entrer les objets et dévoile la
-  // phrase mot par mot. Sans JavaScript ou avec « réduire les animations »,
-  // l'état final s'affiche directement.
+  // Section collante pilotée par GSAP ScrollTrigger : le défilement fait
+  // entrer les objets avec un léger amorti (scrub), dévoile la phrase mot
+  // par mot, puis les objets dérivent selon leur profondeur. Sans JavaScript
+  // ou avec « réduire les animations », l'état final s'affiche directement.
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
   const section = document.querySelector<HTMLElement>('[data-defilement]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (section && !reduce.matches) {
-    section.dataset['animated'] = '';
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const range = rect.height - window.innerHeight;
-      const progress = range > 0 ? -rect.top / (range * 0.8) : 1;
-      section.style.setProperty(
-        '--p',
-        Math.min(1, Math.max(0, progress)).toFixed(3),
-      );
-    };
-    const request = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request);
-    update();
+  if (section) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      section.dataset['animated'] = '';
+      const timeline = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: section,
+          // Les objets commencent à bouger dès que la scène apparaît.
+          start: 'top 70%',
+          end: 'bottom bottom',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+      timeline
+        .fromTo(section, { '--p': 0 }, { '--p': 1, duration: 0.8 })
+        .fromTo(section, { '--q': 0 }, { '--q': 1, duration: 0.2 });
+
+      return () => {
+        delete section.dataset['animated'];
+      };
+    });
   }
 </script>

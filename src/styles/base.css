@@ -91,3 +91,36 @@ pre {
 summary {
   cursor: pointer;
 }
+
+/*
+ * Transitions douces entre les pages (View Transitions entre documents, sans
+ * routeur client). La page sortante s'efface, l'entrante monte légèrement.
+ * Désactivées avec « réduire les animations » : la navigation reste instantanée.
+ * Navigateurs sans prise en charge : navigation normale.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out var(--duration-fast) var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in var(--duration-slow) var(--ease-out) both;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

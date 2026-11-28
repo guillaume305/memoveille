@@ -1,6 +1,7 @@
 @layer blocks {
   .defilement {
     --p: 1;
+    --q: 0;
     position: relative;
     background: var(--color-canvas);
 
@@ -29,7 +30,11 @@
       translate: calc((1 - var(--p)) * var(--fx) * 1vw)
         calc((1 - var(--p)) * var(--fy) * 1vh);
       rotate: calc((var(--r) + (1 - var(--p)) * var(--fr)) * 1deg);
-      will-change: translate, rotate, opacity;
+      scale: calc(0.9 + 0.1 * var(--p));
+
+      /* Dérive en parallaxe une fois posés : ceux du haut montent, ceux du bas descendent. */
+      transform: translateY(calc(var(--q) * var(--d, 0) * -5vh));
+      will-change: translate, rotate, scale, opacity, transform;
 
       & .photo {
         object-fit: contain;
@@ -47,6 +52,7 @@
       font-size: var(--text-h2);
       line-height: 1.1;
       text-align: center;
+      translate: 0 calc((1 - var(--p)) * 1.5rem);
     }
 
     & .defilement__line {
