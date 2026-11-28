@@ -9,7 +9,7 @@ import './appel-action.css';
   aria-labelledby="appel-action-titre"
 >
   <div class="appel-action__inner">
-    <h2 id="appel-action-titre" class="statement">
+    <h2 id="appel-action-titre" class="statement" data-reveal-lines>
       Un premier rappel, ce soir.
     </h2>
     <p class="appel-action__sub">
@@ -19,7 +19,7 @@ import './appel-action.css';
       <LinkButton href="#ecouter" variant="outline-inverse">
         Écouter un rappel
       </LinkButton>
-      <LinkButton href={links.signup} variant="light">
+      <LinkButton href={links.signup} variant="light" data-magnetic>
         Essayer 15 jours gratuits
       </LinkButton>
     </div>

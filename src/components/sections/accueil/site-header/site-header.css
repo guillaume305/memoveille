@@ -135,11 +135,7 @@
       place-items: center;
       inline-size: 3rem;
       block-size: 3rem;
-      border: var(--border-width) solid var(--color-glass-border);
       border-radius: 50%;
-      background: var(--color-glass-light);
-      color: var(--color-text);
-      backdrop-filter: blur(var(--blur-glass));
     }
 
     /* Sans JavaScript, le menu mobile s'affiche dans le flux : on le garde caché sur grand écran. */

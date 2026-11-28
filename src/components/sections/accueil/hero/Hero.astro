@@ -42,19 +42,19 @@ const base = import.meta.env.BASE_URL;
 
   <div class="hero__content">
     <p class="hero__eyebrow">Rappels par appel ou par texto</p>
-    <h1 id="hero-titre" class="hero__title">
+    <h1 id="hero-titre" class="hero__title" data-reveal-lines>
       Pour les petites choses qui comptent, vous avez du relais.
     </h1>
-    <p class="hero__lede">
+    <p class="hero__lede" data-reveal>
       Un appel ou un texto pour rappeler à votre proche ses médicaments, avec
       les mots que vous avez choisis. Et si le rappel reste sans confirmation,
       vous êtes averti.
     </p>
-    <div class="hero__actions">
+    <div class="hero__actions" data-reveal>
       <LinkButton href="#ecouter" variant="glass">
         Écouter un rappel
       </LinkButton>
-      <LinkButton href={links.signup} class="hero__primary">
+      <LinkButton href={links.signup} class="hero__primary" data-magnetic>
         Essayer gratuitement
       </LinkButton>
     </div>
@@ -63,6 +63,7 @@ const base = import.meta.env.BASE_URL;
   <div class="hero__floating" aria-hidden="true">
     <PostIt
       class="hero__note"
+      data-drop
       meta="8 h 00 · Appel"
       message="Maman, tes pilules du matin, dans le pilulier bleu."
       status="Confirmé par Gisèle"
@@ -70,6 +71,7 @@ const base = import.meta.env.BASE_URL;
     />
     <Pastille
       class="hero__pastille"
+      data-reveal
       title="Pilules du matin"
       detail="Gisèle a dit « oui » à 8 h 02"
     />
@@ -77,7 +79,8 @@ const base = import.meta.env.BASE_URL;
 
   <button
     type="button"
-    class="hero__toggle"
+    class="hero__toggle glass"
+    data-tone="dark"
     data-hero-toggle
     hidden
     aria-pressed="false"

@@ -216,11 +216,8 @@
 
     & .quotidien__card-when {
       padding: 0.375rem var(--space-s);
-      border: var(--border-width) solid var(--color-glass-dark-border);
       border-radius: var(--radius-pill);
-      background: var(--color-glass-dark);
       font-size: var(--text-s);
-      backdrop-filter: blur(var(--blur-glass));
     }
 
     & .quotidien__dots {

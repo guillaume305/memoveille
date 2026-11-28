@@ -100,11 +100,7 @@
       place-items: center;
       inline-size: 2.75rem;
       block-size: 2.75rem;
-      border: var(--border-width) solid var(--color-glass-border);
       border-radius: 50%;
-      background: var(--color-glass-dark);
-      color: var(--color-text-inverse);
-      backdrop-filter: blur(var(--blur-glass));
 
       &[hidden] {
         display: none;

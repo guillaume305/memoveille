@@ -82,7 +82,7 @@ const reassurances = [
 <section id="tarifs" class="section tarifs" aria-labelledby="tarifs-titre">
   <div class="section-head tarifs__head">
     <p class="eyebrow">Forfaits</p>
-    <h2 id="tarifs-titre" class="tarifs__title">
+    <h2 id="tarifs-titre" class="tarifs__title" data-reveal-lines>
       On s’occupe du rappel.
       <br /> Vous gardez le lien.
     </h2>
@@ -94,8 +94,12 @@ const reassurances = [
 
   <ul class="tarifs__plans" role="list" tabindex="0" aria-label="Forfaits">
     {plans.map((plan) => (
-      <li class="plan" data-plan={plan.id}>
-        <article class="plan__card" aria-labelledby={`plan-${plan.id}`}>
+      <li class="plan" data-plan={plan.id} data-reveal>
+        <article
+          class="plan__card"
+          aria-labelledby={`plan-${plan.id}`}
+          data-spotlight
+        >
           <div class="plan__top">
             <h3 id={`plan-${plan.id}`} class="plan__name">
               {plan.name}

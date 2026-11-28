@@ -77,6 +77,18 @@
   --duration-fast: 160ms;
   --duration-slow: 600ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Soft spring with a small overshoot, for presses and pops. */
+  --ease-spring: linear(
+    0,
+    0.25 8%,
+    0.72 20%,
+    1.02 34%,
+    1.06 42%,
+    1.03 54%,
+    1 70%,
+    1
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

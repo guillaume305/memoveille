@@ -36,7 +36,9 @@ const wave = [
   aria-labelledby="ecouter-titre"
 >
   <div class="ecouter__head">
-    <h2 id="ecouter-titre">Écoutez ce que votre proche entend.</h2>
+    <h2 id="ecouter-titre" data-reveal-lines>
+      Écoutez ce que votre proche entend.
+    </h2>
     <p>
       Deux vrais appels, enregistrés au téléphone. Vous écrivez le message
       vous-même, avec vos mots.
@@ -47,6 +49,7 @@ const wave = [
     {players.map((player) => (
       <article
         class="lecteur"
+        data-reveal
         data-lecteur
         aria-labelledby={`lecteur-${player.id}`}
       >

@@ -4,6 +4,7 @@ import process from 'node:process';
 import BaseLayout from '@/layouts/base/BaseLayout.astro';
 import FormsDemo from '@/components/sections/forms/demo/FormsDemo.astro';
 import Components from './Components.astro';
+import MotionFixture from './Motion.astro';
 
 export const getStaticPaths = (() => {
   if (process.env['TEST_FIXTURES'] !== '1') return [];
@@ -11,11 +12,12 @@ export const getStaticPaths = (() => {
   return [
     { params: { fixture: 'components' }, props: { fixture: 'components' } },
     { params: { fixture: 'forms' }, props: { fixture: 'forms' } },
+    { params: { fixture: 'motion' }, props: { fixture: 'motion' } },
   ];
 }) satisfies GetStaticPaths;
 
 interface Props {
-  fixture: 'components' | 'forms';
+  fixture: 'components' | 'forms' | 'motion';
 }
 
 const { fixture } = Astro.props;
@@ -23,6 +25,8 @@ const { fixture } = Astro.props;
 
 {fixture === 'components' ? (
   <Components />
+) : fixture === 'motion' ? (
+  <MotionFixture />
 ) : (
   <BaseLayout title="Formulaires accessibles">
     <FormsDemo />

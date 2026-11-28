@@ -6,13 +6,13 @@ import './piliers.css';
 ---
 
 <section id="piliers" class="section piliers" aria-labelledby="piliers-titre">
-  <h2 id="piliers-titre" class="piliers__title">
+  <h2 id="piliers-titre" class="piliers__title" data-reveal-lines>
     Une attention qui se prolonge,
     <br /> même à distance.
   </h2>
 
   <div class="tile-grid">
-    <div class="tile tile--photo piliers__photo">
+    <div class="tile tile--photo piliers__photo" data-reveal>
       <Photo
         name="pilulier-mains"
         alt="Des mains âgées ouvrent un pilulier sur une table de cuisine en bois."
@@ -22,13 +22,15 @@ import './piliers.css';
       />
       <PostIt
         class="piliers__note"
+        data-parallax="0.05"
+        data-drop
         meta="7 h 45 · Texto"
         message="Bon matin maman ! Tes pilules sont dans le pilulier bleu. Bisous, Julie"
         tilt={3}
       />
     </div>
 
-    <article class="tile piliers__tile piliers__tile--olive-deep">
+    <article class="tile piliers__tile piliers__tile--olive-deep" data-reveal>
       <p class="eyebrow">Vos mots</p>
       <div class="piliers__text">
         <h3 class="piliers__heading">
@@ -42,7 +44,7 @@ import './piliers.css';
       </div>
     </article>
 
-    <article class="tile piliers__tile piliers__tile--olive">
+    <article class="tile piliers__tile piliers__tile--olive" data-reveal>
       <Photo
         name="icone-telephone"
         alt=""
@@ -59,7 +61,7 @@ import './piliers.css';
       </div>
     </article>
 
-    <article class="tile tile--photo piliers__photo">
+    <article class="tile tile--photo piliers__photo" data-reveal>
       <Photo
         name="aidante-cellulaire"
         alt="Une femme assise à son bureau consulte son cellulaire en souriant."

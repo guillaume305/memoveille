@@ -63,7 +63,9 @@ const cards = [
   <div class="quotidien__top">
     <div class="quotidien__text">
       <p class="eyebrow">Au quotidien</p>
-      <h2 id="quotidien-titre">Chaque rappel est suivi jusqu’au bout.</h2>
+      <h2 id="quotidien-titre" data-reveal-lines>
+        Chaque rappel est suivi jusqu’au bout.
+      </h2>
       <p class="lede">
         MemoVeille appelle, attend la confirmation et vous dit ce qui s’est
         passé. Si personne ne répond, votre proche est averti. Vous n’avez plus
@@ -71,7 +73,7 @@ const cards = [
       </p>
       <ul class="quotidien__list" role="list" aria-label="Rappels du jour">
         {today.map((item) => (
-          <li class="quotidien__row">
+          <li class="quotidien__row" data-reveal>
             <Photo
               name={item.photo}
               alt=""
@@ -96,7 +98,7 @@ const cards = [
       </ul>
     </div>
 
-    <div class="tile tile--photo quotidien__media">
+    <div class="tile tile--photo quotidien__media" data-reveal>
       <Photo
         name="residence-preposee"
         alt="Une préposée souriante montre un cellulaire à une dame âgée dans une résidence."
@@ -105,7 +107,7 @@ const cards = [
         sizes="(min-width: 64rem) 620px, 100vw"
       />
       <ol
-        class="quotidien__progress glass-card"
+        class="quotidien__progress glass"
         role="list"
         aria-label="Rappel en cours"
       >
@@ -140,7 +142,7 @@ const cards = [
       data-carousel
     >
       {cards.map((card) => (
-        <li class="quotidien__card">
+        <li class="quotidien__card" data-reveal>
           <Photo
             name={card.photo}
             alt=""
@@ -149,7 +151,9 @@ const cards = [
             sizes="280px"
           />
           <span class="quotidien__card-title">{card.title}</span>
-          <span class="quotidien__card-when">{card.when}</span>
+          <span class="quotidien__card-when glass" data-tone="dark">
+            {card.when}
+          </span>
         </li>
       ))}
     </ul>

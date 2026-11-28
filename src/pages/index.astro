@@ -19,6 +19,7 @@ import Tarifs from '@/components/sections/accueil/tarifs/Tarifs.astro';
 import Questions from '@/components/sections/accueil/questions/Questions.astro';
 import AppelAction from '@/components/sections/accueil/appel-action/AppelAction.astro';
 import SiteFooter from '@/components/sections/accueil/site-footer/SiteFooter.astro';
+import { Motion } from '@/components/ui/motion';
 
 const websiteSchema: WebSite | undefined = Astro.site
   ? {
@@ -37,6 +38,7 @@ const websiteSchema: WebSite | undefined = Astro.site
   description={site.description}
 >
   <Fragment slot="head">
+    <Motion />
     {websiteSchema && <JsonLd id="website-schema" data={websiteSchema} />}
   </Fragment>
   <SiteHeader slot="header" />

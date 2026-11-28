@@ -4,6 +4,9 @@
     --button-color: var(--color-on-accent);
     --button-border: transparent;
     --button-radius: var(--radius-pill);
+    --button-sheen: rgb(255 255 255 / 16%);
+    --button-highlight: rgb(255 255 255 / 14%);
+    --button-shadow: 0 1px 2px rgb(0 0 0 / 10%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -12,7 +15,18 @@
     padding: var(--space-4) 1.75rem;
     border: 1.5px solid var(--button-border);
     border-radius: var(--button-radius);
-    background: var(--button-background);
+    background:
+      linear-gradient(
+          110deg,
+          transparent 35%,
+          var(--button-sheen) 50%,
+          transparent 65%
+        )
+        200% 0 / 250% 100% no-repeat,
+      var(--button-background);
+    box-shadow:
+      inset 0 1px 0 var(--button-highlight),
+      var(--button-shadow);
     color: var(--button-color);
     font-family: var(--font-body);
     font-size: var(--text-button);
@@ -22,17 +36,41 @@
     text-decoration: none;
     white-space: nowrap;
     transition:
-      background var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
+      background-color var(--duration-fast) var(--ease-out),
+      background-position var(--duration-slow) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-spring);
+
+    /* Press: a short spring, skipped when motion is reduced (0 ms). */
+    &:active {
+      scale: 0.97;
+    }
   }
 
   @media (hover: hover) {
+    /* Hover: the sheen sweeps across and the button lifts slightly. */
     .button:hover {
-      background: color-mix(
+      --button-shadow: var(--shadow-float);
+      background-color: color-mix(
         in oklch,
         var(--button-background),
         var(--button-color) 12%
       );
+      background-position: -50% 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .button:hover {
+        translate: 0 -1px;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .button {
+      border-color: ButtonText;
     }
   }
 }
@@ -48,10 +86,12 @@
 
   /* Verre : action secondaire posée sur une photo ou une vidéo. */
   .button[data-variant='glass'] {
-    --button-background: var(--color-glass-light);
-    --button-color: var(--color-text);
-    --button-border: var(--color-glass-border);
-    backdrop-filter: blur(var(--blur-glass));
+    --button-background: var(--glass-background);
+    --button-color: var(--glass-color);
+    --button-border: var(--glass-border);
+    --button-sheen: rgb(255 255 255 / 45%);
+    --button-highlight: var(--glass-highlight);
+    backdrop-filter: blur(var(--blur-glass)) saturate(140%);
   }
 
   /* Contour sur fond foncé. */
@@ -70,6 +110,18 @@
   .button[data-variant='quiet'] {
     --button-background: transparent;
     --button-color: var(--color-text);
+    --button-sheen: transparent;
+    --button-highlight: transparent;
+    --button-shadow: none;
+  }
+
+  .button:is(
+    [data-variant='secondary'],
+    [data-variant='outline'],
+    [data-variant='outline-inverse']
+  ) {
+    --button-highlight: transparent;
+    --button-shadow: none;
   }
 
   .button[data-width='full'] {
