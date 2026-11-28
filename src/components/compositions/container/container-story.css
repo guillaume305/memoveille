@@ -1,0 +1,12 @@
+@layer blocks {
+  .container-story {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  @container layout (inline-size > 35rem) {
+    .container-story {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

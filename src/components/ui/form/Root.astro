@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './form.css';
+
+type Props = HTMLAttributes<'form'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<form {...attributes} class:list={['form', 'stack', className]}>
+  <slot />
+</form>

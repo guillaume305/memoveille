@@ -1,0 +1,409 @@
+---
+import BaseLayout from '@/layouts/base/BaseLayout.astro';
+import JsonLd from '@/components/seo/json-ld/JsonLd.astro';
+import { site } from '@/config/site';
+import type { WebSite } from 'schema-dts';
+import {
+  Grid,
+  Stack,
+  Cluster,
+  Sidebar,
+  Switcher,
+  Center,
+} from '@/components/compositions';
+import * as Card from '@/components/ui/card';
+import * as Tabs from '@/components/ui/tabs';
+import * as Dialog from '@/components/ui/dialog';
+import * as Accordion from '@/components/ui/accordion';
+import LinkButton from '@/components/ui/button/LinkButton.astro';
+import ThemeSelect from '@/components/ui/theme/ThemeSelect.astro';
+import '@/styles/pages/showcase.css';
+
+const websiteSchema: WebSite | undefined = Astro.site
+  ? {
+      '@type': 'WebSite',
+      '@id': new URL(`${import.meta.env.BASE_URL}#website`, Astro.site).href,
+      url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+      name: site.name,
+      description: site.description,
+      inLanguage: site.language,
+    }
+  : undefined;
+
+const cardExample = `---
+import * as Card from '@/components/ui/card';
+---
+<Card.Root>
+  <Card.Header><h3>À votre image.</h3></Card.Header>
+  <Card.Body><p>Votre contenu, vos compositions.</p></Card.Body>
+  <Card.Footer><a href="/projet">Découvrir</a></Card.Footer>
+</Card.Root>`;
+const swatches = [
+  { name: 'Canvas', token: '--color-canvas' },
+  { name: 'Surface', token: '--color-surface' },
+  { name: 'Texte', token: '--color-text' },
+  { name: 'Accent', token: '--color-accent' },
+  { name: 'Action', token: '--color-action' },
+];
+const layouts = [
+  {
+    name: 'Stack',
+    Component: Stack,
+    description: 'Un rythme vertical constant.',
+    settings: '--stack-space: 0.35rem',
+  },
+  {
+    name: 'Cluster',
+    Component: Cluster,
+    description: 'Des éléments qui suivent le flux.',
+    settings: '--cluster-space: 0.35rem',
+  },
+  {
+    name: 'Grid',
+    Component: Grid,
+    description: 'Autant de colonnes que possible.',
+    settings: '--grid-min: 2rem; --grid-space: 0.35rem',
+  },
+  {
+    name: 'Sidebar',
+    Component: Sidebar,
+    description: 'Une largeur fixe, une part flexible.',
+    settings: '--sidebar-size: 2.5rem; --sidebar-space: 0.35rem',
+  },
+  {
+    name: 'Switcher',
+    Component: Switcher,
+    description: 'Une rangée devient une colonne.',
+    settings: '--switcher-threshold: 8rem; --switcher-space: 0.35rem',
+  },
+  {
+    name: 'Center',
+    Component: Center,
+    description: 'Une mesure, de l’espace autour.',
+    settings: '--center-max: 4rem; --center-gutter: 1rem',
+  },
+];
+---
+
+<BaseLayout title="Le point de départ">
+  <Fragment slot="head">
+    {websiteSchema && <JsonLd id="website-schema" data={websiteSchema} />}
+  </Fragment>
+  <header slot="header" class="site-header center cluster justify-between">
+    <a
+      href={import.meta.env.BASE_URL}
+      class="brand"
+      aria-label="Atelier, accueil"
+    >
+      <span class="brand__mark" aria-hidden="true">
+        a.
+      </span>{' '}
+      atelier<span class="brand__suffix">/ astro starter</span>
+    </a>
+    <nav aria-label="Navigation principale" class="cluster gap-l">
+      <a href="#fondations">Fondations</a>
+      <a href="#composants">Composants</a>
+      <ThemeSelect />
+    </nav>
+  </header>
+
+  <div class="center">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stack hero__copy">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Astro 7 · CSS
+          natif · Web Components
+        </p>
+        <h1 id="hero-title">
+          De bonnes bases.
+          <br />
+          <span class="text-muted">À vous la suite.</span>
+        </h1>
+        <p class="hero__intro measure">
+          Un atelier pour vos prochains projets. Des styles qui se composent,
+          des composants qui s’assemblent et le Web comme fondation.
+        </p>
+        <div class="cluster">
+          <LinkButton href="#composants">
+            Explorer les composants <span aria-hidden="true">↗</span>
+          </LinkButton>
+          <a class="subtle-link" href="#architecture">
+            Comprendre la structure <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="construction" aria-hidden="true">
+        <div class="construction__caption">COMPOSITION / 001</div>
+        <div class="construction__grid">
+          <div class="construction__tile construction__tile--a">
+            a<span>primitive</span>
+          </div>
+          <div class="construction__tile construction__tile--b">
+            {'{ }'}
+            <span>semantic</span>
+          </div>
+          <div class="construction__tile construction__tile--c">
+            <span class="construction__symbol">↗</span>
+            <span>component</span>
+          </div>
+        </div>
+        <div class="construction__caption cluster justify-between">
+          <span>MOINS DE CONTRAINTES</span>
+          <span>PLUS DE POSSIBILITÉS</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="principles cluster justify-between">
+      <span>
+        <b>01</b> Le contenu d’abord
+      </span>
+      <span>
+        <b>02</b> La cascade comme alliée
+      </span>
+      <span>
+        <b>03</b> L’interaction progressive
+      </span>
+    </div>
+
+    <section
+      id="fondations"
+      class="showcase-section stack"
+      aria-labelledby="foundations-title"
+    >
+      <div class="section-heading cluster justify-between items-start">
+        <div class="stack gap-s">
+          <p class="eyebrow">01 / Fondations</p>
+          <h2 id="foundations-title">Un langage commun.</h2>
+        </div>
+        <p class="text-muted measure">
+          Des valeurs brutes aux intentions, puis aux composants.
+          <br />
+          Changez une intention, faites évoluer tout le système.
+        </p>
+      </div>
+      <div class="token-chain" id="architecture">
+        <div>
+          <span class="token-chain__step">01 / PRIMITIVE</span>
+          <code>--color-lime-200</code>
+          <p>
+            La valeur : <code>oklch(92% 0.16 118)</code>
+          </p>
+        </div>
+        <div>
+          <span class="token-chain__step">02 / SEMANTIC</span>
+          <code>--color-accent</code>
+          <p>L’intention : une couleur d’accent.</p>
+        </div>
+        <div>
+          <span class="token-chain__step">03 / COMPONENT</span>
+          <code>--button-background</code>
+          <p>Le contexte : le fond d’un bouton.</p>
+        </div>
+      </div>
+      <div class="swatches">
+        {swatches.map(({ name, token }) => (
+          <div class="swatch">
+            <div
+              class="swatch__color"
+              style={`--swatch-color: var(${token})`}
+            ></div>
+            <strong>{name}</strong>
+            <code>{token}</code>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section
+      id="compositions"
+      class="showcase-section stack"
+      aria-labelledby="layouts-title"
+    >
+      <div class="section-heading cluster justify-between items-start">
+        <div class="stack gap-s">
+          <p class="eyebrow">02 / Compositions</p>
+          <h2 id="layouts-title">L’espace fait le travail.</h2>
+        </div>
+        <p class="text-muted measure">
+          Inspirées d’Every Layout, les compositions s’adaptent
+          <br />à la place disponible et aux besoins du contenu.
+        </p>
+      </div>
+      <div class="layout-gallery">
+        {layouts.map(({ name, Component, description, settings }) => (
+          <article class="layout-sample stack gap-s">
+            <div class="layout-sample__canvas" aria-hidden="true">
+              <Component class="layout-sample__inner" style={settings}>
+                {Array.from({ length: name === 'Sidebar' ? 2 : 3 }, () => (
+                  <span></span>
+                ))}
+              </Component>
+            </div>
+            <h3>{name}</h3>
+            <p class="text-small text-muted">{description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="text-small text-muted">
+        Aussi inclus : Box, Cover, Frame, Reel et Container. En classes CSS ou
+        en composants Astro.
+      </p>
+    </section>
+
+    <section
+      id="composants"
+      class="showcase-section stack"
+      aria-labelledby="components-title"
+    >
+      <div class="section-heading cluster justify-between items-start">
+        <div class="stack gap-s">
+          <p class="eyebrow">03 / Composants</p>
+          <h2 id="components-title">Composez à votre façon.</h2>
+        </div>
+        <span class="tag">HTML d’abord. JavaScript au besoin.</span>
+      </div>
+      <p>
+        <a href={`${import.meta.env.BASE_URL}formulaires/`}>
+          Explorer les formulaires accessibles
+        </a>
+        : champs natifs, groupes et messages d’erreur.
+      </p>
+      <Tabs.Root id="component-examples" defaultPanel="preview-panel">
+        <Tabs.List label="Exemples de composants">
+          <Tabs.Trigger panel="preview-panel">Aperçu</Tabs.Trigger>
+          <Tabs.Trigger panel="code-panel">Code Astro</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Panel id="preview-panel">
+          <Grid style="--grid-min: 19rem">
+            <Card.Root>
+              <Card.Header>
+                <p class="eyebrow">Card / Compound component</p>
+                <h3>À votre image.</h3>
+              </Card.Header>
+              <Card.Body>
+                <p class="text-muted">
+                  Un en-tête, un contenu, un pied de carte. Chaque partie est
+                  indépendante, l’ensemble reste cohérent.
+                </p>
+              </Card.Body>
+              <Card.Footer>
+                <a href="#architecture">
+                  Explorer les tokens <span aria-hidden="true">↗</span>
+                </a>
+              </Card.Footer>
+            </Card.Root>
+            <Card.Root variant="accent">
+              <Card.Header>
+                <p class="eyebrow">Exception / data-variant</p>
+                <h3>
+                  Une autre intention.
+                  <br />
+                  La même structure.
+                </h3>
+              </Card.Header>
+              <Card.Body>
+                <p>
+                  Une variante change les variables du composant. La composition
+                  et le contenu gardent leur liberté.
+                </p>
+              </Card.Body>
+              <Card.Footer>
+                <span class="font-mono text-small">
+                  &lt;Card.Root variant="accent"&gt;
+                </span>
+              </Card.Footer>
+            </Card.Root>
+          </Grid>
+        </Tabs.Panel>
+        <Tabs.Panel id="code-panel">
+          <h3 class="visually-hidden">Exemple de composition Astro</h3>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Exemple de composition Card en Astro"
+          ><code>{cardExample}</code></pre>
+        </Tabs.Panel>
+      </Tabs.Root>
+
+      <div class="interaction-row sidebar">
+        <div class="stack gap-m">
+          <p class="eyebrow">Web Component / Dialog</p>
+          <h3>
+            Une interaction,
+            <br />à sa juste place.
+          </h3>
+          <p class="text-muted">
+            Une modale native, avec gestion du focus et fermeture par Échap.
+          </p>
+          <Dialog.Root id="example-dialog">
+            <Dialog.Trigger dialog="starter-dialog">
+              Ouvrir la démonstration <span aria-hidden="true">↗</span>
+            </Dialog.Trigger>
+            <Dialog.Content
+              id="starter-dialog"
+              labelledby="starter-dialog-title"
+            >
+              <Stack>
+                <p class="eyebrow">Web Component / Light DOM</p>
+                <Dialog.Title id="starter-dialog-title">
+                  Le navigateur sait déjà faire.
+                </Dialog.Title>
+                <p>
+                  Cette fenêtre utilise l’élément natif{' '}
+                  <code>&lt;dialog&gt;</code>. Le Web Component orchestre
+                  l’ouverture et la fermeture ; le navigateur gère le focus et
+                  la touche Échap.
+                </p>
+                <Dialog.Close>Fermer la fenêtre</Dialog.Close>
+              </Stack>
+            </Dialog.Content>
+          </Dialog.Root>
+        </div>
+        <div class="stack gap-m">
+          <p class="eyebrow">HTML natif / Accordion</p>
+          <Accordion.Root>
+            <Accordion.Item name="principles" open>
+              <Accordion.Trigger>Pourquoi le Light DOM ?</Accordion.Trigger>
+              <Accordion.Content>
+                <p>
+                  Les styles globaux, les utilitaires et les tokens atteignent
+                  les éléments internes. Les composants s’intègrent
+                  naturellement à la cascade CUBE CSS.
+                </p>
+              </Accordion.Content>
+            </Accordion.Item>
+            <Accordion.Item name="principles">
+              <Accordion.Trigger>Et sans JavaScript ?</Accordion.Trigger>
+              <Accordion.Content>
+                <p>
+                  Les cartes et compositions restent identiques. Les accordéons
+                  sont natifs, les panneaux d’onglets sont tous lisibles et le
+                  contenu de la modale apparaît dans la page.
+                </p>
+              </Accordion.Content>
+            </Accordion.Item>
+            <Accordion.Item name="principles">
+              <Accordion.Trigger>
+                Comment personnaliser un projet ?
+              </Accordion.Trigger>
+              <Accordion.Content>
+                <p>
+                  Commencez par les primitives, ajustez les tokens sémantiques,
+                  puis composez vos pages. Ajoutez des tokens de composant
+                  seulement pour les besoins locaux.
+                </p>
+              </Accordion.Content>
+            </Accordion.Item>
+          </Accordion.Root>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer slot="footer" class="site-footer center cluster justify-between">
+    <p>
+      <strong>atelier.</strong> Un point de départ, toutes vos possibilités.
+    </p>
+    <p class="font-mono text-small">Astro + CUBE CSS + Web Components</p>
+  </footer>
+</BaseLayout>

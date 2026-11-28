@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'header'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<header {...attributes} class:list={['stack', 'gap-s', className]}>
+  <slot />
+</header>

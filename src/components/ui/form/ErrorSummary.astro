@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { FieldError } from './types';
+import './form.css';
+
+type Props = Omit<HTMLAttributes<'section'>, 'id' | 'title'> & {
+  id: string;
+  title?: string;
+  headingLevel?: 'h2' | 'h3' | 'h4';
+  errors: readonly FieldError[];
+};
+const {
+  id,
+  title = 'Vérifiez les champs suivants',
+  headingLevel: Heading = 'h2',
+  errors,
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+{errors.length > 0 && (
+  <section
+    tabindex="-1"
+    {...attributes}
+    {id}
+    aria-labelledby={`${id}-title`}
+    class:list={['form-errors', 'stack', className]}
+  >
+    <Heading id={`${id}-title`} class="form-errors__title">
+      {title}
+    </Heading>
+    <ul class="form-errors__list">
+      {errors.map(({ id: controlId, message }) => (
+        <li>
+          <a href={`#${encodeURIComponent(controlId)}`}>{message}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

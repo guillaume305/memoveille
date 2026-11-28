@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './button.css';
+type Props = HTMLAttributes<'button'> & {
+  variant?: 'primary' | 'secondary' | 'quiet';
+};
+const {
+  variant = 'primary',
+  type = 'button',
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<button
+  {...attributes}
+  type={type}
+  class:list={['button', className]}
+  data-variant={variant}
+>
+  <slot />
+</button>

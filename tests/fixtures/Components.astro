@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/base/BaseLayout.astro';
+import { Stack } from '@/components/compositions';
+import * as Tabs from '@/components/ui/tabs';
+import * as Dialog from '@/components/ui/dialog';
+import * as Accordion from '@/components/ui/accordion';
+import ThemeSelect from '@/components/ui/theme/ThemeSelect.astro';
+---
+
+<BaseLayout title="Composants interactifs">
+  <Stack
+    class="center"
+    style="padding-block: var(--space-2xl); --stack-space: var(--space-2xl)"
+  >
+    <h1>Composants interactifs</h1>
+    <ThemeSelect />
+
+    <Tabs.Root id="component-examples" defaultPanel="preview-panel">
+      <Tabs.List label="Exemples de composants">
+        <Tabs.Trigger panel="preview-panel">Aperçu</Tabs.Trigger>
+        <Tabs.Trigger panel="code-panel">Code Astro</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Panel id="preview-panel">
+        <h2>Aperçu</h2>
+        <p>Contenu du premier panneau.</p>
+      </Tabs.Panel>
+      <Tabs.Panel id="code-panel">
+        <h2>Exemple Astro</h2>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Exemple de code Astro"
+        ><code>{'<p>Un exemple de contenu Astro.</p>'}</code></pre>
+      </Tabs.Panel>
+    </Tabs.Root>
+
+    <Dialog.Root id="example-dialog">
+      <Dialog.Trigger dialog="starter-dialog">
+        Ouvrir la démonstration <span aria-hidden="true">↗</span>
+      </Dialog.Trigger>
+      <Dialog.Content id="starter-dialog" labelledby="starter-dialog-title">
+        <Stack>
+          <Dialog.Title id="starter-dialog-title">
+            Fenêtre de démonstration
+          </Dialog.Title>
+          <p>Contenu de la fenêtre.</p>
+          <Dialog.Close>Fermer la fenêtre</Dialog.Close>
+        </Stack>
+      </Dialog.Content>
+    </Dialog.Root>
+
+    <Stack as="section" aria-labelledby="accordion-title">
+      <h2 id="accordion-title">Accordéon</h2>
+      <Accordion.Root>
+        <Accordion.Item name="principles" open>
+          <Accordion.Trigger>Un premier panneau</Accordion.Trigger>
+          <Accordion.Content>
+            <p>Contenu du panneau ouvert.</p>
+          </Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item name="principles">
+          <Accordion.Trigger>Et sans JavaScript ?</Accordion.Trigger>
+          <Accordion.Content>
+            <p>Ce panneau reste utilisable sans JavaScript.</p>
+          </Accordion.Content>
+        </Accordion.Item>
+      </Accordion.Root>
+    </Stack>
+  </Stack>
+</BaseLayout>

@@ -1,0 +1,43 @@
+name: Deployed smoke
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Deployed HTTP(S) URL to check (read-only)'
+        required: true
+        type: string
+      paths:
+        description: 'Comma-separated paths on that origin'
+        default: '/'
+        type: string
+permissions:
+  contents: read
+env:
+  HUSKY: '0'
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment_status.environment_url != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke:remote
+        env:
+          SMOKE_BASE_URL: ${{ inputs.url || github.event.deployment_status.environment_url }}
+          SMOKE_PATHS: ${{ inputs.paths || '/' }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: deployed-smoke-results
+          path: quality-results/smoke/
+          retention-days: 7

@@ -1,0 +1,16 @@
+@layer blocks {
+  .skip-link {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 10;
+    padding: 1rem;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}

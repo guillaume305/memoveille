@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import '../button/button.css';
+type Props = Omit<HTMLAttributes<'a'>, 'href'> & { dialog: string };
+const { dialog, class: className, ...attributes } = Astro.props;
+---
+
+<a
+  {...attributes}
+  href={`#${dialog}`}
+  data-dialog-trigger
+  class:list={['button', className]}
+  data-variant="secondary"
+>
+  <slot />
+</a>

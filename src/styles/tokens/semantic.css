@@ -1,0 +1,68 @@
+/* Intent. Component tokens are defined on their block to retain local inheritance. */
+:root {
+  color-scheme: light dark;
+  --color-canvas: light-dark(var(--color-paper), var(--color-ink));
+  --color-surface: light-dark(var(--color-white), var(--color-stone-900));
+  --color-surface-subtle: light-dark(
+    var(--color-stone-100),
+    var(--color-stone-850)
+  );
+  --color-text: light-dark(var(--color-ink), var(--color-paper));
+  --color-text-muted: light-dark(
+    var(--color-stone-500),
+    var(--color-stone-300)
+  );
+  --color-border: light-dark(var(--color-stone-300), var(--color-stone-700));
+  --color-border-control: light-dark(
+    var(--color-stone-500),
+    var(--color-stone-300)
+  );
+  --color-error: light-dark(var(--color-red-700), var(--color-red-300));
+  --color-accent: var(--color-lime-200);
+  --color-on-accent: var(--color-ink);
+  --color-action: light-dark(var(--color-green-700), var(--color-lime-200));
+  --color-focus: var(--color-action);
+  --space-2xs: var(--space-1);
+  --space-xs: var(--space-2);
+  --space-s: var(--space-3);
+  --space-m: var(--space-4);
+  --space-l: var(--space-6);
+  --space-xl: var(--space-8);
+  --space-2xl: var(--space-12);
+  --space-3xl: var(--space-16);
+  --space-gutter: clamp(var(--space-m), 4vi, var(--space-2xl));
+  --space-section: clamp(var(--space-2xl), 7vi, 6rem);
+  --font-body: var(--font-sans);
+  --font-code: var(--font-mono);
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: clamp(1.125rem, 1rem + 0.4vi, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1vi, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.5vi, 3.5rem);
+  --text-display: clamp(2.75rem, 1.5rem + 5vi, 6rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.1;
+  --measure: 65ch;
+  --content-max: 80rem;
+  --radius-s: var(--radius-1);
+  --radius-m: var(--radius-2);
+  --radius-pill: var(--radius-3);
+  --border-width: 1px;
+  --duration-fast: 160ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}

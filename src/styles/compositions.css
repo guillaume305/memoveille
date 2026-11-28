@@ -1,0 +1,108 @@
+/* Global composition classes, available without Astro components. */
+@layer compositions {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--stack-space, var(--space-l));
+  }
+
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cluster-space, var(--space-m));
+    align-items: var(--cluster-align, center);
+    justify-content: var(--cluster-justify, flex-start);
+  }
+
+  .center {
+    box-sizing: content-box;
+    max-inline-size: var(--center-max, var(--content-max));
+    margin-inline: auto;
+    padding-inline: var(--center-gutter, var(--space-gutter));
+  }
+
+  .box {
+    padding: var(--box-padding, var(--space-l));
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--grid-space, var(--space-l));
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--grid-min, 16rem)), 1fr)
+    );
+  }
+
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sidebar-space, var(--space-xl));
+  }
+
+  .sidebar > :first-child {
+    flex-basis: var(--sidebar-size, 18rem);
+    flex-grow: 1;
+  }
+
+  .sidebar > :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-inline-size: min(100%, var(--sidebar-content-min, 60%));
+  }
+
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--switcher-space, var(--space-l));
+  }
+
+  .switcher > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--switcher-threshold, 42rem) - 100%) * 999);
+    min-inline-size: 0;
+  }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cover-min, 70svh);
+    padding: var(--cover-padding, var(--space-l));
+    gap: var(--space-l);
+  }
+
+  .cover > [data-cover-center] {
+    margin-block: auto;
+  }
+
+  .frame {
+    aspect-ratio: var(--frame-ratio, 16 / 9);
+    overflow: hidden;
+  }
+
+  .frame > :where(img, video) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .reel {
+    display: flex;
+    gap: var(--reel-space, var(--space-l));
+    overflow-x: auto;
+    padding-block-end: var(--space-m);
+    scroll-snap-type: x proximity;
+  }
+
+  .reel > * {
+    flex: 0 0 var(--reel-item-size, 18rem);
+    scroll-snap-align: start;
+  }
+
+  .container {
+    container: layout / inline-size;
+  }
+}

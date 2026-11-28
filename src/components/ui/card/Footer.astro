@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'footer'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<footer {...attributes} class:list={['card__footer', 'cluster', className]}>
+  <slot />
+</footer>

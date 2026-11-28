@@ -1,0 +1,53 @@
+@layer blocks {
+  .accordion {
+    --accordion-padding: var(--space-l);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .accordion > details {
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .accordion > details > summary {
+    padding-block: var(--accordion-padding);
+    font-weight: 600;
+  }
+
+  .accordion > details > summary::marker {
+    color: var(--color-action);
+  }
+
+  .accordion__content {
+    padding-block-end: var(--accordion-padding);
+    max-inline-size: var(--measure);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports selector(::details-content) and
+      (transition-behavior: allow-discrete) {
+      .accordion > details::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        padding-block-end: 0;
+        overflow: clip;
+        opacity: 0;
+        transition-property:
+          grid-template-rows, padding-block-end, opacity, content-visibility;
+        transition-duration: calc(var(--duration-fast) * 2);
+        transition-timing-function: var(--ease-out);
+        transition-behavior: allow-discrete;
+      }
+
+      .accordion > details[open]::details-content {
+        grid-template-rows: 1fr;
+        padding-block-end: var(--accordion-padding);
+        opacity: 1;
+      }
+
+      .accordion > details > .accordion__content {
+        min-block-size: 0;
+        padding-block-end: 0;
+      }
+    }
+  }
+}

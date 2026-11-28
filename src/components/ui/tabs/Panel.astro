@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'section'> & { id: string };
+const { class: className, ...attributes } = Astro.props;
+---
+
+<section {...attributes} data-tab-panel class:list={['tabs__panel', className]}>
+  <slot />
+</section>

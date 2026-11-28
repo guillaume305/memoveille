@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { InputType } from './types';
+import './form.css';
+
+type Props = { id: string } & (
+  | (Omit<HTMLAttributes<'input'>, 'id' | 'type'> & {
+      as?: 'input';
+      type?: InputType | 'checkbox' | 'radio';
+    })
+  | (Omit<HTMLAttributes<'textarea'>, 'id'> & { as: 'textarea' })
+  | (Omit<HTMLAttributes<'select'>, 'id' | 'value'> & { as: 'select' })
+);
+const { as: Tag = 'input', class: className, ...attributes } = Astro.props;
+const value = 'value' in attributes ? attributes.value : undefined;
+const type = 'type' in attributes ? attributes.type : undefined;
+const isChoice = Tag === 'input' && (type === 'checkbox' || type === 'radio');
+if (Tag === 'textarea' && 'value' in attributes) delete attributes.value;
+---
+
+<Tag
+  {...attributes}
+  class:list={[isChoice ? 'form-choice' : 'form-control', className]}
+  data-form-control
+>
+  {Tag === 'textarea' && value != null ? value : <slot />}
+</Tag>

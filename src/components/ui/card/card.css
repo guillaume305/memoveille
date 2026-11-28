@@ -1,0 +1,25 @@
+@layer blocks {
+  .card {
+    --card-background: var(--color-surface);
+    --card-color: var(--color-text);
+    --card-padding: var(--space-xl);
+    --card-radius: var(--radius-m);
+    padding: var(--card-padding);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--card-radius);
+    background: var(--card-background);
+    color: var(--card-color);
+  }
+
+  .card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-m);
+  }
+}
+
+@layer exceptions {
+  .card[data-variant='accent'] {
+    --card-background: var(--color-accent);
+    --card-color: var(--color-on-accent);
+  }
+}

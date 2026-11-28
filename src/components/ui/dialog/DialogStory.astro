@@ -1,0 +1,16 @@
+---
+import * as Dialog from './index';
+---
+
+<Dialog.Root>
+  <Dialog.Trigger dialog="story-dialog">Ouvrir la fenêtre</Dialog.Trigger>
+  <Dialog.Content id="story-dialog" labelledby="story-dialog-title">
+    <div class="stack">
+      <Dialog.Title id="story-dialog-title">
+        Une fenêtre accessible
+      </Dialog.Title>
+      <p>Le navigateur rend le contenu d’arrière-plan inerte.</p>
+      <Dialog.Close>Fermer la fenêtre</Dialog.Close>
+    </div>
+  </Dialog.Content>
+</Dialog.Root>

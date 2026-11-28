@@ -1,0 +1,46 @@
+@layer blocks {
+  .button {
+    --button-background: var(--color-accent);
+    --button-color: var(--color-on-accent);
+    --button-border: transparent;
+    --button-radius: var(--radius-s);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-block-size: 2.75rem;
+    padding: var(--space-s) var(--space-l);
+    border: var(--border-width) solid var(--button-border);
+    border-radius: var(--button-radius);
+    background: var(--button-background);
+    color: var(--button-color);
+    font-size: var(--text-s);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .button:hover {
+      background: color-mix(
+        in oklch,
+        var(--button-background),
+        var(--button-color) 10%
+      );
+    }
+  }
+}
+
+@layer exceptions {
+  .button[data-variant='secondary'] {
+    --button-background: var(--color-surface);
+    --button-color: var(--color-text);
+    --button-border: var(--color-border);
+  }
+
+  .button[data-variant='quiet'] {
+    --button-background: transparent;
+    --button-color: var(--color-text);
+  }
+}

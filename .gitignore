@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.test-dist/
+.astro/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+quality-results/
+storybook-static/
+*storybook.log
+.DS_Store

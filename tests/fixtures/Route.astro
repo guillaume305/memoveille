@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import process from 'node:process';
+import BaseLayout from '@/layouts/base/BaseLayout.astro';
+import FormsDemo from '@/components/sections/forms/demo/FormsDemo.astro';
+import Components from './Components.astro';
+
+export const getStaticPaths = (() => {
+  if (process.env['TEST_FIXTURES'] !== '1') return [];
+
+  return [
+    { params: { fixture: 'components' }, props: { fixture: 'components' } },
+    { params: { fixture: 'forms' }, props: { fixture: 'forms' } },
+  ];
+}) satisfies GetStaticPaths;
+
+interface Props {
+  fixture: 'components' | 'forms';
+}
+
+const { fixture } = Astro.props;
+---
+
+{fixture === 'components' ? (
+  <Components />
+) : (
+  <BaseLayout title="Formulaires accessibles">
+    <FormsDemo />
+  </BaseLayout>
+)}

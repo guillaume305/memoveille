@@ -1,0 +1,36 @@
+---
+import type { FieldProps } from './types';
+import './form.css';
+
+type Props = FieldProps & {
+  required?: boolean | string | null | undefined;
+  choice?: boolean;
+};
+const { id, label, hint, error, required, choice = false } = Astro.props;
+const isRequired = required != null && required !== false;
+---
+
+<div class="form-field stack">
+  <div
+    class:list={['form-field__body', choice ? 'cluster' : 'stack']}
+    data-choice={choice || undefined}
+  >
+    <label class="form-field__label" for={id}>
+      <span>
+        <slot name="label">{label}</slot>
+        {isRequired && <span class="form-field__required"> (obligatoire)</span>}
+      </span>
+    </label>
+    <slot />
+  </div>
+  {hint && (
+    <p class="form-field__hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p class="form-field__error" id={`${id}-error`}>
+      Erreur : {error}
+    </p>
+  )}
+</div>

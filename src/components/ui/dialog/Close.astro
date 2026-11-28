@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Button from '../button/Button.astro';
+type Props = Omit<HTMLAttributes<'button'>, 'type'>;
+---
+
+<Button {...Astro.props} type="button" data-dialog-close hidden>
+  <slot />
+</Button>

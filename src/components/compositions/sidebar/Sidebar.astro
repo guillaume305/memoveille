@@ -1,0 +1,10 @@
+---
+import type { CompositionProps } from '../types';
+
+type Props = CompositionProps;
+const { as: Tag = 'div', class: className, ...attributes } = Astro.props;
+---
+
+<Tag {...attributes} class:list={['sidebar', className]}>
+  <slot />
+</Tag>

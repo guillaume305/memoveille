@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './card.css';
+type Props = HTMLAttributes<'article'> & { variant?: 'default' | 'accent' };
+const { variant = 'default', class: className, ...attributes } = Astro.props;
+---
+
+<article
+  {...attributes}
+  class:list={['card', 'stack', className]}
+  data-variant={variant}
+>
+  <slot />
+</article>

@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(body, h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+:where(ul, ol)[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+:where(img, picture, svg, video, canvas) {
+  display: block;
+  max-inline-size: 100%;
+}
+
+:where(img, video) {
+  block-size: auto;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+}
+
+:where(button, select) {
+  cursor: pointer;
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+/* The hidden contract must survive all display utilities. */
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}

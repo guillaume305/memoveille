@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'summary'>;
+---
+
+<summary {...Astro.props}>
+  <slot />
+</summary>

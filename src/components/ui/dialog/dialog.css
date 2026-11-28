@@ -1,0 +1,29 @@
+@layer blocks {
+  .dialog {
+    display: block;
+  }
+
+  .dialog__content {
+    --dialog-background: var(--color-surface);
+    --dialog-padding: var(--space-xl);
+    --dialog-max: 36rem;
+    max-inline-size: min(var(--dialog-max), calc(100% - 2 * var(--space-m)));
+    max-block-size: calc(100svh - 2 * var(--space-m));
+    overflow: auto;
+    padding: var(--dialog-padding);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background: var(--dialog-background);
+    color: var(--color-text);
+  }
+
+  .dialog__content::backdrop {
+    background: oklch(0% 0 0deg / 65%);
+  }
+
+  .dialog:not([data-enhanced]) > .dialog__content {
+    position: static;
+    margin-block: var(--space-l);
+    margin-inline: 0;
+  }
+}

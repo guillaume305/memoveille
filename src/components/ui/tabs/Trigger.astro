@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = Omit<HTMLAttributes<'a'>, 'target' | 'href' | 'id'> & {
+  panel: string;
+};
+const { panel, class: className, ...attributes } = Astro.props;
+---
+
+<a
+  {...attributes}
+  href={`#${panel}`}
+  id={`${panel}-tab`}
+  data-tab-trigger
+  class:list={['tabs__trigger', className]}
+>
+  <slot />
+</a>

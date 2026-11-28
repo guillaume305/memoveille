@@ -1,0 +1,24 @@
+---
+import * as Card from './index';
+import LinkButton from '../button/LinkButton.astro';
+
+interface Props {
+  variant?: 'default' | 'accent';
+}
+const { variant = 'default' } = Astro.props;
+---
+
+<Card.Root variant={variant}>
+  <Card.Header>
+    <h2>Un projet à découvrir</h2>
+  </Card.Header>
+  <Card.Body>
+    <p>Une carte composée avec un en-tête, un contenu et un pied.</p>
+    <p>Le contenu éditorial conserve son flux naturel.</p>
+  </Card.Body>
+  <Card.Footer>
+    <LinkButton href="#storybook-root" variant="secondary">
+      Découvrir le projet
+    </LinkButton>
+  </Card.Footer>
+</Card.Root>

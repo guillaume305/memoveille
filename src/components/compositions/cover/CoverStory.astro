@@ -1,0 +1,19 @@
+---
+import Cover from './Cover.astro';
+
+interface Props {
+  minHeight?: string;
+}
+const { minHeight = '70svh' } = Astro.props;
+---
+
+<Cover class="box" style={`--cover-min: ${minHeight}`}>
+  <p>Atelier</p>
+  <div data-cover-center class="flow">
+    <h2>Un contenu centré verticalement</h2>
+    <p>
+      L’en-tête et le pied restent aux extrémités lorsque la place le permet.
+    </p>
+  </div>
+  <p>Un pied de couverture</p>
+</Cover>

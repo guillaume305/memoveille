@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { ValidationMatch } from './types';
+import './form.css';
+
+type Props = Omit<HTMLAttributes<'p'>, 'id' | 'hidden'> & {
+  id: string;
+  match: ValidationMatch;
+};
+const { match, class: className, ...attributes } = Astro.props;
+---
+
+<p
+  {...attributes}
+  class:list={['form-field__error', className]}
+  data-form-message={match}
+  hidden
+>
+  Erreur : <slot />
+</p>

@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = Omit<HTMLAttributes<'dialog'>, 'open'> & {
+  id: string;
+  labelledby: string;
+};
+const { labelledby, class: className, ...attributes } = Astro.props;
+---
+
+<!-- Visible inline without JS; the custom element upgrades this to a modal. -->
+<dialog
+  {...attributes}
+  open
+  aria-labelledby={labelledby}
+  data-dialog-content
+  class:list={['dialog__content', className]}
+>
+  <slot />
+</dialog>

@@ -1,0 +1,81 @@
+---
+import * as Form from './index';
+
+interface Props {
+  errors?: boolean;
+  disabled?: boolean;
+}
+const { errors = false, disabled = false } = Astro.props;
+---
+
+<Form.Root aria-label="Demande de contact" style="max-inline-size: 36rem">
+  <Form.ErrorSummary
+    id="story-errors"
+    errors={
+      errors
+        ? [
+            {
+              id: 'story-email',
+              message: 'Courriel : indiquez une adresse valide.',
+            },
+          ]
+        : []
+    }
+  />
+  <Form.Fieldset
+    id="story-contact"
+    legend="Vos coordonnées"
+    disabled={disabled}
+  >
+    <Form.Input
+      id="story-name"
+      name="name"
+      label="Nom"
+      autocomplete="name"
+      required
+    />
+    <Form.Input
+      id="story-email"
+      name="email"
+      type="email"
+      label="Courriel"
+      autocomplete="email"
+      required
+      hint="Exemple : camille@example.com."
+      error={errors ? 'Indiquez une adresse valide.' : undefined}
+    />
+    <Form.Select id="story-subject" name="subject" label="Sujet">
+      <option value="website">Site web</option>
+      <option value="accessibility" selected>
+        Accessibilité
+      </option>
+    </Form.Select>
+    <Form.Textarea
+      id="story-message"
+      name="message"
+      label="Message"
+      hint="Précisez votre besoin."
+      value="Bonjour !"
+    />
+    <Form.Fieldset id="story-response" legend="Mode de réponse">
+      <Form.Radio
+        id="story-response-email"
+        name="response"
+        value="email"
+        label="Par courriel"
+        checked
+      />
+      <Form.Radio
+        id="story-response-phone"
+        name="response"
+        value="phone"
+        label="Par téléphone"
+      />
+    </Form.Fieldset>
+    <Form.Checkbox id="story-copy" name="copy" label="Recevoir une copie">
+      <span slot="label">
+        Recevoir une <strong>copie</strong>
+      </span>
+    </Form.Checkbox>
+  </Form.Fieldset>
+</Form.Root>

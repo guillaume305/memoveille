@@ -1,0 +1,119 @@
+---
+import * as Form from './index';
+import { Button } from '@/components/ui/button';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<Form.Root
+  {id}
+  aria-label="Formulaire avec messages personnalisés"
+  data-form-example
+  style="max-inline-size: 36rem"
+>
+  <Form.Field>
+    <Form.Label for={`${id}-email`} required>
+      Votre courriel
+    </Form.Label>
+    <Form.Control
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      aria-describedby={`${id}-email-hint`}
+      required
+    />
+    <p class="form-field__hint" id={`${id}-email-hint`}>
+      Exemple : camille@example.com.
+    </p>
+    <Form.Message id={`${id}-email-missing`} match="valueMissing">
+      Saisissez votre adresse courriel.
+    </Form.Message>
+    <Form.Message id={`${id}-email-type`} match="typeMismatch">
+      Indiquez une adresse complète, comme camille@example.com.
+    </Form.Message>
+    <Form.Message id={`${id}-email-custom`} match="customError">
+      Cette adresse ne peut pas être utilisée.
+    </Form.Message>
+  </Form.Field>
+  <Form.Field>
+    <Form.Label for={`${id}-code`}>Code de référence</Form.Label>
+    <Form.Control
+      id={`${id}-code`}
+      name="code"
+      pattern="[A-Z]{3}"
+      aria-describedby={`${id}-code-hint`}
+    />
+    <p class="form-field__hint" id={`${id}-code-hint`}>
+      Facultatif. Trois lettres majuscules, par exemple ABC.
+    </p>
+    <Form.Message id={`${id}-code-pattern`} match="patternMismatch">
+      Utilisez trois lettres majuscules.
+    </Form.Message>
+  </Form.Field>
+  <Form.Field>
+    <Form.Label for={`${id}-subject`} required>
+      Votre sujet
+    </Form.Label>
+    <Form.Control as="select" id={`${id}-subject`} name="subject" required>
+      <option value="">Choisir un sujet</option>
+      <option value="website">Site web</option>
+      <option value="accessibility">Accessibilité</option>
+    </Form.Control>
+    <Form.Message id={`${id}-subject-missing`} match="valueMissing">
+      Choisissez un sujet.
+    </Form.Message>
+  </Form.Field>
+  <Form.Field>
+    <Form.Label for={`${id}-message`} required>
+      Votre message
+    </Form.Label>
+    <Form.Control
+      as="textarea"
+      id={`${id}-message`}
+      name="message"
+      rows="4"
+      minlength="10"
+      required
+      aria-describedby={`${id}-message-hint`}
+    />
+    <p class="form-field__hint" id={`${id}-message-hint`}>
+      Au moins 10 caractères.
+    </p>
+    <Form.Message id={`${id}-message-missing`} match="valueMissing">
+      Décrivez votre demande.
+    </Form.Message>
+    <Form.Message id={`${id}-message-short`} match="tooShort">
+      Précisez votre demande en au moins 10 caractères.
+    </Form.Message>
+  </Form.Field>
+  <Form.Field>
+    <div class="form-field__body cluster" data-choice>
+      <Form.Control
+        id={`${id}-agreement`}
+        name="agreement"
+        type="checkbox"
+        value="yes"
+        required
+      />
+      <Form.Label for={`${id}-agreement`} required>
+        J’accepte les conditions
+      </Form.Label>
+    </div>
+    <Form.Message id={`${id}-agreement-missing`} match="valueMissing">
+      Confirmez votre accord.
+    </Form.Message>
+  </Form.Field>
+  <div class="cluster">
+    <Button data-form-validate hidden>
+      Vérifier les champs
+    </Button>
+    <Button type="reset" variant="secondary">
+      Réinitialiser
+    </Button>
+  </div>
+  <p role="status" data-form-result></p>
+</Form.Root>

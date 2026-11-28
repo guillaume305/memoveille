@@ -1,0 +1,9 @@
+/* Later layers win. Utilities deliberately override blocks, exceptions win last. */
+@layer reset, tokens, base, vendor, compositions, blocks, utilities, exceptions;
+
+@import url('./reset.css') layer(reset);
+@import url('./tokens/primitive.css') layer(tokens);
+@import url('./tokens/semantic.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./compositions.css');
+@import url('./utilities.css') layer(utilities);

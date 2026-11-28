@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Field from './FieldLayout.astro';
+import { fieldAccessibility, type FieldProps } from './types';
+
+// HTML select has no value attribute: mark the appropriate option as selected.
+type Props = Omit<HTMLAttributes<'select'>, 'id' | 'value'> & FieldProps;
+const {
+  id,
+  label,
+  hint,
+  error,
+  required,
+  class: className,
+  'aria-describedby': describedBy,
+  'aria-invalid': invalid,
+  ...attributes
+} = Astro.props;
+---
+
+<Field {id} {label} {hint} {error} {required}>
+  <Fragment slot="label">
+    <slot name="label">{label}</slot>
+  </Fragment>
+  <select
+    {...attributes}
+    {...fieldAccessibility({ id, hint, error, describedBy, invalid })}
+    {id}
+    {required}
+    class:list={['form-control', className]}
+  >
+    <slot />
+  </select>
+</Field>

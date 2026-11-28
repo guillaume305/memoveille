@@ -1,0 +1,10 @@
+<!-- Runs before CSS is painted. Keep the storage key in sync with theme.ts. -->
+<script is:inline>
+  try {
+    const theme = localStorage.getItem('ui-theme');
+    if (theme === 'light' || theme === 'dark')
+      document.documentElement.dataset.theme = theme;
+  } catch {
+    // Storage may be unavailable; CSS follows the system preference.
+  }
+</script>

@@ -1,0 +1,25 @@
+---
+import * as Accordion from './index';
+
+interface Props {
+  firstOpen?: boolean;
+  exclusive?: boolean;
+}
+const { firstOpen = false, exclusive = false } = Astro.props;
+const group = exclusive ? 'story-accordion' : undefined;
+---
+
+<Accordion.Root>
+  <Accordion.Item name={group} open={firstOpen}>
+    <Accordion.Trigger>Comment démarrer ?</Accordion.Trigger>
+    <Accordion.Content>
+      <p>Installez les dépendances puis lancez Astro.</p>
+    </Accordion.Content>
+  </Accordion.Item>
+  <Accordion.Item name={group}>
+    <Accordion.Trigger>Comment personnaliser les couleurs ?</Accordion.Trigger>
+    <Accordion.Content>
+      <p>Modifiez les tokens sémantiques.</p>
+    </Accordion.Content>
+  </Accordion.Item>
+</Accordion.Root>

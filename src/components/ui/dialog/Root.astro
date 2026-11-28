@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './dialog.css';
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...attributes } = Astro.props;
+---
+
+<ui-dialog {...attributes} class:list={['dialog', className]}>
+  <slot />
+</ui-dialog>
+<script src="./dialog.ts"></script>

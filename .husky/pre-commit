@@ -1,0 +1,2 @@
+node scripts/run-legacy-hook.mjs pre-commit "$@" || exit $?
+npx --no-install lint-staged

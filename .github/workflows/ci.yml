@@ -1,0 +1,166 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  HUSKY: '0'
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      static: ${{ steps.scope.outputs.static }}
+      unit: ${{ steps.scope.outputs.unit }}
+      site: ${{ steps.scope.outputs.site }}
+      browser: ${{ steps.scope.outputs.browser }}
+      storybook: ${{ steps.scope.outputs.storybook }}
+      seo: ${{ steps.scope.outputs.seo }}
+      security: ${{ steps.scope.outputs.security }}
+      generator: ${{ steps.scope.outputs.generator }}
+      performance: ${{ steps.scope.outputs.performance }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: scope
+        run: node scripts/quality-plan.mjs --ci
+        env:
+          QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  static:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - if: needs.plan.outputs.static == 'true'
+        run: npm run check && npm run lint
+      - if: needs.plan.outputs.unit == 'true'
+        run: npm run test:unit
+      - if: needs.plan.outputs.generator == 'true'
+        run: npm run test:generator && npm run test:hooks
+  site:
+    needs: [plan, static]
+    if: needs.plan.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:site:built
+      - run: npm run test:links:built
+      - if: needs.plan.outputs.performance == 'true'
+        run: npm run test:perf:built
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: site-results
+          path: quality-results/
+          if-no-files-found: ignore
+          retention-days: 7
+  browser:
+    needs: [plan, static]
+    if: needs.plan.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: component-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+  storybook:
+    needs: [plan, static]
+    if: needs.plan.outputs.storybook == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook && npm run build-storybook
+  seo:
+    needs: [plan, static]
+    if: needs.plan.outputs.seo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:seo
+  security:
+    needs: plan
+    if: needs.plan.outputs.security == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:security:all
+  quality:
+    name: Quality gate
+    if: always()
+    needs: [plan, static, site, browser, storybook, seo, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          node -e 'const jobs=JSON.parse(process.env.RESULTS); if(Object.values(jobs).some(j=>!["success","skipped"].includes(j.result))) process.exit(1)'
+        env:
+          RESULTS: ${{ toJSON(needs) }}

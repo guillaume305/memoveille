@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/base/BaseLayout.astro';
+import LinkButton from '@/components/ui/button/LinkButton.astro';
+---
+
+<BaseLayout title="Page introuvable" noindex>
+  <div class="center cover">
+    <div class="stack" data-cover-center>
+      <p class="font-mono">404 / Page introuvable</p>
+      <h1>Reprenons à la base.</h1>
+      <p>Cette page n’existe pas, ou son adresse a changé.</p>
+      <div>
+        <LinkButton href={import.meta.env.BASE_URL}>
+          Retour à l’accueil
+        </LinkButton>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

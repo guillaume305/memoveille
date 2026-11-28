@@ -1,0 +1,23 @@
+---
+import * as Tabs from './index';
+
+interface Props {
+  defaultPanel?: 'overview' | 'details';
+}
+const { defaultPanel = 'overview' } = Astro.props;
+---
+
+<Tabs.Root defaultPanel={`story-tabs-${defaultPanel}`}>
+  <Tabs.List label="Informations produit">
+    <Tabs.Trigger panel="story-tabs-overview">Présentation</Tabs.Trigger>
+    <Tabs.Trigger panel="story-tabs-details">Détails</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Panel id="story-tabs-overview">
+    <h2>Présentation du produit</h2>
+    <p>Le contenu du premier panneau reste disponible sans JavaScript.</p>
+  </Tabs.Panel>
+  <Tabs.Panel id="story-tabs-details">
+    <h2>Détails du produit</h2>
+    <p>Les flèches déplacent le focus ; Entrée ou Espace active un onglet.</p>
+  </Tabs.Panel>
+</Tabs.Root>

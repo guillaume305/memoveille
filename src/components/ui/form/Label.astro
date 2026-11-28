@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './form.css';
+
+type Props = Omit<HTMLAttributes<'label'>, 'for'> & {
+  for: string;
+  required?: boolean;
+};
+const { required = false, class: className, ...attributes } = Astro.props;
+---
+
+<label {...attributes} class:list={['form-field__label', className]}>
+  <slot />
+  {required && <span class="form-field__required"> (obligatoire)</span>}
+</label>

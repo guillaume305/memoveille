@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { fieldAccessibility, type FieldProps } from './types';
+import './form.css';
+
+type Props = Omit<HTMLAttributes<'fieldset'>, 'id'> &
+  Pick<FieldProps, 'id' | 'hint' | 'error'> & {
+    legend: string;
+  };
+const {
+  id,
+  legend,
+  hint,
+  error,
+  class: className,
+  'aria-describedby': describedBy,
+  'aria-invalid': invalid,
+  ...attributes
+} = Astro.props;
+---
+
+<fieldset
+  {...attributes}
+  {...fieldAccessibility({ id, hint, error, describedBy, invalid })}
+  {id}
+  class:list={['form-fieldset', className]}
+>
+  <legend class="form-fieldset__legend">
+    <slot name="legend">{legend}</slot>
+  </legend>
+  <div class="stack">
+    {hint && (
+      <p class="form-field__hint" id={`${id}-hint`}>
+        {hint}
+      </p>
+    )}
+    <slot />
+    {error && (
+      <p class="form-field__error" id={`${id}-error`}>
+        Erreur : {error}
+      </p>
+    )}
+  </div>
+</fieldset>

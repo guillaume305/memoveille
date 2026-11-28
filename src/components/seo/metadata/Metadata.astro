@@ -1,0 +1,69 @@
+---
+import { site } from '@/config/site';
+import { isNoindexPath } from '@/config/seo';
+import { getCanonicalUrl, resolveSeoUrl, type SocialImage } from './metadata';
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  noindex?: boolean;
+  canonical?: string | URL;
+  image?: SocialImage | null;
+  ogType?: 'website' | 'article';
+  locale?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  lang = site.language,
+  noindex = false,
+  canonical: canonicalOverride,
+  image = site.socialImage,
+  ogType = 'website',
+  locale = lang.replaceAll('-', '_'),
+} = Astro.props;
+const excluded =
+  noindex || isNoindexPath(Astro.url.pathname, import.meta.env.BASE_URL);
+const canonical = getCanonicalUrl({
+  pathname: Astro.url.pathname,
+  site: Astro.site,
+  canonical: canonicalOverride,
+  noindex: excluded,
+});
+const imageUrl = image && resolveSeoUrl(image.src, Astro.site)?.href;
+const fullTitle = title === site.name ? title : `${title} — ${site.name}`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{canonical && <link rel="canonical" href={canonical} />}
+{excluded && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={locale} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta
+  name="twitter:card"
+  content={imageUrl ? 'summary_large_image' : 'summary'}
+/>
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+{image && imageUrl && (
+  <>
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={image.alt} />
+    {image.width && (
+      <meta property="og:image:width" content={String(image.width)} />
+    )}
+    {image.height && (
+      <meta property="og:image:height" content={String(image.height)} />
+    )}
+    {image.type && <meta property="og:image:type" content={image.type} />}
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
+  </>
+)}

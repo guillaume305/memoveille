@@ -1,0 +1,12 @@
+---
+import Button from '../button/Button.astro';
+import './cookie-consent.css';
+---
+
+<ui-cookie-consent class="cookie-consent" hidden>
+  <Button variant="quiet" data-cookie-preferences>
+    Gérer les cookies
+  </Button>
+</ui-cookie-consent>
+
+<script src="./cookie-consent.ts"></script>

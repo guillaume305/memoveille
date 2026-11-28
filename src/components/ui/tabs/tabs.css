@@ -1,0 +1,32 @@
+@layer blocks {
+  .tabs {
+    --tabs-active-background: var(--color-surface-subtle);
+  }
+
+  .tabs__list {
+    border-block-end: var(--border-width) solid var(--color-border);
+    padding-block-end: var(--space-s);
+  }
+
+  .tabs__trigger {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: var(--space-xs) var(--space-l);
+    border-radius: var(--radius-s);
+    color: var(--color-text);
+    font-size: var(--text-s);
+    text-decoration: none;
+  }
+
+  .tabs__panel {
+    min-inline-size: 0;
+  }
+}
+
+@layer exceptions {
+  .tabs__trigger[aria-selected='true'] {
+    background: var(--tabs-active-background);
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Field from './FieldLayout.astro';
+import { fieldAccessibility, type FieldProps, type InputType } from './types';
+
+type Props = Omit<HTMLAttributes<'input'>, 'id' | 'type'> &
+  FieldProps & {
+    type?: InputType;
+  };
+const {
+  id,
+  label,
+  hint,
+  error,
+  required,
+  type = 'text',
+  class: className,
+  'aria-describedby': describedBy,
+  'aria-invalid': invalid,
+  ...attributes
+} = Astro.props;
+---
+
+<Field {id} {label} {hint} {error} {required}>
+  <Fragment slot="label">
+    <slot name="label">{label}</slot>
+  </Fragment>
+  <input
+    {...attributes}
+    {...fieldAccessibility({ id, hint, error, describedBy, invalid })}
+    {id}
+    {type}
+    {required}
+    class:list={['form-control', className]}
+  />
+</Field>

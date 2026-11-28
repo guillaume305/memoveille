@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './tabs.css';
+type Props = HTMLAttributes<'div'> & { defaultPanel?: string };
+const { defaultPanel, class: className, ...attributes } = Astro.props;
+---
+
+<ui-tabs
+  {...attributes}
+  class:list={['tabs', 'stack', className]}
+  data-default-panel={defaultPanel}
+>
+  <slot />
+</ui-tabs>
+<script src="./tabs.ts"></script>

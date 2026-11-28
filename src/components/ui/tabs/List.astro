@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'nav'> & { label: string };
+const { label, class: className, ...attributes } = Astro.props;
+---
+
+<nav
+  {...attributes}
+  aria-label={label}
+  data-tab-list
+  class:list={['tabs__list', 'cluster', 'gap-xs', className]}
+>
+  <slot />
+</nav>

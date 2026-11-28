@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Field from './FieldLayout.astro';
+import { fieldAccessibility, type FieldProps } from './types';
+
+type Props = Omit<HTMLAttributes<'textarea'>, 'id'> & FieldProps;
+const {
+  id,
+  label,
+  hint,
+  error,
+  required,
+  value,
+  rows = 5,
+  class: className,
+  'aria-describedby': describedBy,
+  'aria-invalid': invalid,
+  ...attributes
+} = Astro.props;
+---
+
+<Field {id} {label} {hint} {error} {required}>
+  <Fragment slot="label">
+    <slot name="label">{label}</slot>
+  </Fragment>
+  <textarea
+    {...attributes}
+    {...fieldAccessibility({ id, hint, error, describedBy, invalid })}
+    {id}
+    {required}
+    {rows}
+    class:list={['form-control', className]}
+  >{value != null ? value : <slot />}</textarea>
+</Field>

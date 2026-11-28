@@ -1,0 +1,22 @@
+---
+import Container from './Container.astro';
+import './container-story.css';
+
+interface Props {
+  maxWidth?: string;
+}
+const { maxWidth = '60rem' } = Astro.props;
+---
+
+<Container style={`max-inline-size: ${maxWidth}`}>
+  <div class="container-story">
+    <div class="box">
+      <h2>Présentation</h2>
+      <p>Une zone de contenu.</p>
+    </div>
+    <div class="box">
+      <h2>Détails</h2>
+      <p>Deux colonnes au-delà de 35rem, selon la largeur du conteneur.</p>
+    </div>
+  </div>
+</Container>

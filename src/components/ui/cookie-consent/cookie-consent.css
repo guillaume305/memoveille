@@ -1,0 +1,71 @@
+/* Keep third-party rules in their own layer, before local component styles. */
+@import url('vanilla-cookieconsent/dist/cookieconsent.css') layer(vendor);
+
+@layer blocks {
+  .cookie-consent {
+    display: block;
+    padding-block: var(--space-s);
+    text-align: center;
+  }
+
+  /* The library's --cc-* variables are this component's public design tokens. */
+  #cc-main {
+    --cc-font-family: var(--font-body);
+    --cc-bg: var(--color-surface);
+    --cc-primary-color: var(--color-text);
+    --cc-secondary-color: var(--color-text-muted);
+    --cc-modal-border-radius: var(--radius-m);
+    --cc-btn-border-radius: var(--radius-s);
+    --cc-modal-transition-duration: var(--duration-fast);
+    --cc-modal-margin: var(--space-m);
+    --cc-link-color: var(--color-action);
+    --cc-btn-primary-bg: var(--color-accent);
+    --cc-btn-primary-color: var(--color-on-accent);
+    --cc-btn-primary-border-color: var(--color-accent);
+    --cc-btn-primary-hover-bg: color-mix(
+      in oklch,
+      var(--color-accent),
+      var(--color-on-accent) 10%
+    );
+    --cc-btn-primary-hover-color: var(--color-on-accent);
+    --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+    --cc-btn-secondary-bg: var(--color-surface-subtle);
+    --cc-btn-secondary-color: var(--color-text);
+    --cc-btn-secondary-border-color: var(--color-border);
+    --cc-btn-secondary-hover-bg: var(--color-border);
+    --cc-btn-secondary-hover-color: var(--color-text);
+    --cc-btn-secondary-hover-border-color: var(--color-border);
+    --cc-separator-border-color: var(--color-border);
+    --cc-toggle-on-bg: var(--color-action);
+    --cc-toggle-off-bg: var(--color-text-muted);
+    --cc-toggle-on-knob-bg: var(--color-surface);
+    --cc-toggle-off-knob-bg: var(--color-surface);
+    --cc-toggle-enabled-icon-color: var(--color-surface);
+    --cc-toggle-disabled-icon-color: var(--color-surface);
+    --cc-toggle-readonly-bg: var(--color-border);
+    --cc-toggle-readonly-knob-bg: var(--color-surface);
+    --cc-toggle-readonly-knob-icon-color: var(--color-text-muted);
+    --cc-section-category-border: var(--color-border);
+    --cc-cookie-category-block-bg: var(--color-surface-subtle);
+    --cc-cookie-category-block-border: var(--color-border);
+    --cc-cookie-category-block-hover-bg: var(--color-border);
+    --cc-cookie-category-block-hover-border: var(--color-border);
+    --cc-cookie-category-expanded-block-bg: var(--color-surface);
+    --cc-cookie-category-expanded-block-hover-bg: var(--color-surface-subtle);
+    --cc-footer-bg: var(--color-surface-subtle);
+    --cc-footer-color: var(--color-text-muted);
+    --cc-footer-border-color: var(--color-border);
+    --cc-webkit-scrollbar-bg: var(--color-border);
+    --cc-webkit-scrollbar-hover-bg: var(--color-text-muted);
+  }
+
+  #cc-main :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  /* The vendor toggle is 23px tall; WCAG 2.2 requires a 24px target here. */
+  #cc-main .section__toggle {
+    min-block-size: 24px;
+  }
+}
