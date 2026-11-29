@@ -50,8 +50,22 @@ function splitOnScreen(batch: Element[]): {
   return { onScreen, passed };
 }
 
+// Entrances normally cover every element. When the module loads late (slow
+// mobile network) the inline fallback has already shown the page: elements
+// on screen or scrolled past stay as they are, and only those still below
+// the fold get their entrance, so nothing visible disappears.
+let lateStart = false;
+
+function pending(selector: string): HTMLElement[] {
+  const elements = gsap.utils.toArray<HTMLElement>(selector);
+  if (!lateStart) return elements;
+  return elements.filter(
+    (element) => element.getBoundingClientRect().top > window.innerHeight,
+  );
+}
+
 function reveals() {
-  const elements = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+  const elements = pending('[data-reveal]');
   if (elements.length === 0) return;
   // Opacity only, never autoAlpha: hidden content must stay focusable.
   gsap.set(elements, { opacity: 0, y: 24 });
@@ -60,7 +74,9 @@ function reveals() {
     once: true,
     onEnter: (batch) => {
       const { onScreen, passed } = splitOnScreen(batch);
-      gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+      if (passed.length > 0)
+        gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+      if (onScreen.length === 0) return;
       gsap.to(onScreen, {
         opacity: 1,
         y: 0,
@@ -74,7 +90,7 @@ function reveals() {
 }
 
 function revealLines() {
-  gsap.utils.toArray<HTMLElement>('[data-reveal-lines]').forEach((element) => {
+  pending('[data-reveal-lines]').forEach((element) => {
     let entrance: gsap.core.Tween | undefined;
     let played = false;
     SplitText.create(element, {
@@ -108,7 +124,7 @@ function revealLines() {
 function drops() {
   // Notes fall into place: a short slide, a tilt that settles and a spring.
   // yPercent and rotation stay independent from data-parallax, which uses y.
-  const elements = gsap.utils.toArray<HTMLElement>('[data-drop]');
+  const elements = pending('[data-drop]');
   if (elements.length === 0) return;
   gsap.set(elements, { opacity: 0, yPercent: -18, rotation: 7, scale: 0.96 });
   ScrollTrigger.batch(elements, {
@@ -117,7 +133,8 @@ function drops() {
     onEnter: (batch) => {
       const settled = { opacity: 1, yPercent: 0, rotation: 0, scale: 1 };
       const { onScreen, passed } = splitOnScreen(batch);
-      gsap.set(passed, { ...settled, overwrite: true });
+      if (passed.length > 0) gsap.set(passed, { ...settled, overwrite: true });
+      if (onScreen.length === 0) return;
       gsap.to(onScreen, {
         ...settled,
         duration: 1.1,
@@ -131,7 +148,7 @@ function drops() {
 
 function pops() {
   // data-pop="<selector>": the matching children pop in, one after another.
-  gsap.utils.toArray<HTMLElement>('[data-pop]').forEach((container) => {
+  pending('[data-pop]').forEach((container) => {
     const selector = container.dataset['pop'];
     if (!selector) return;
     const children = gsap.utils.toArray<HTMLElement>(selector, container);
@@ -229,17 +246,15 @@ function parallax() {
 }
 
 gsap.matchMedia().add(MOTION_QUERY, () => {
-  // If the inline fallback already revealed the page, skip entrances so
-  // visible content does not disappear and replay.
-  const entrances = root.dataset['motion'] === 'pending';
-  root.dataset['motion'] = entrances ? 'entrances' : 'on';
+  // If the inline fallback already revealed the page, only what is still
+  // below the fold gets an entrance (see pending()).
+  lateStart = root.dataset['motion'] !== 'pending';
+  root.dataset['motion'] = lateStart ? 'on' : 'entrances';
   const stopSmoothScroll = smoothScroll();
-  if (entrances) {
-    reveals();
-    revealLines();
-    drops();
-    pops();
-  }
+  reveals();
+  revealLines();
+  drops();
+  pops();
   parallax();
   const stopMagnetic = magnetic();
   const stopSpotlight = spotlight();
