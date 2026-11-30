@@ -1,0 +1,659 @@
+/* Téléphone de démonstration. Toutes les mesures sont celles de la maquette
+   Figma (coque 414 × 868), multipliées par --u, qui vaut 1 px de maquette à
+   la taille rendue. Les couleurs sont celles du thème. */
+@layer blocks {
+  .telephone {
+    --telephone-coque: var(--color-text);
+    --telephone-appel: linear-gradient(#4a483a, var(--color-text));
+    --telephone-touche: rgb(255 255 255 / 16%);
+    --telephone-pale: rgb(255 255 255 / 72%);
+    container-type: inline-size;
+    inline-size: 19.125rem;
+    font-family: var(--font-body);
+    line-height: 1.3;
+    user-select: none;
+  }
+
+  .telephone__coque {
+    --u: calc(100cqi / 414);
+    position: relative;
+    aspect-ratio: 414 / 868;
+    padding: calc(12 * var(--u));
+    border-radius: calc(64 * var(--u));
+    background: var(--telephone-coque);
+    box-shadow:
+      0 calc(30 * var(--u)) calc(60 * var(--u)) rgb(18 18 18 / 18%),
+      0 calc(8 * var(--u)) calc(16 * var(--u)) rgb(18 18 18 / 12%);
+  }
+
+  .telephone__ile {
+    position: absolute;
+    inset-block-start: calc(24 * var(--u));
+    inset-inline-start: 50%;
+    inline-size: calc(120 * var(--u));
+    block-size: calc(34 * var(--u));
+    border-radius: calc(17 * var(--u));
+    background: #000;
+    translate: -50% 0;
+  }
+
+  .telephone__ecrans {
+    display: grid;
+    block-size: 100%;
+    overflow: hidden;
+    border-radius: calc(52 * var(--u));
+    background: var(--color-canvas);
+  }
+
+  .telephone__ecran {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    min-block-size: 0;
+    overflow: hidden;
+    background: var(--color-canvas);
+    color: var(--color-text);
+    font-size: calc(13 * var(--u));
+    opacity: 0;
+    transition: opacity var(--duration-slow) ease-in-out;
+
+    & svg {
+      flex: none;
+      inline-size: calc(16 * var(--u));
+      block-size: calc(16 * var(--u));
+    }
+  }
+
+  .telephone__ecran--appel {
+    background: var(--telephone-appel);
+    color: var(--color-text-inverse);
+  }
+
+  .telephone__barre {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    block-size: calc(47 * var(--u));
+    padding: calc(14 * var(--u)) calc(28 * var(--u)) 0 calc(32 * var(--u));
+    font-size: calc(16 * var(--u));
+    font-weight: 600;
+  }
+
+  .telephone__indicateurs {
+    display: flex;
+    gap: calc(6 * var(--u));
+    align-items: center;
+
+    & i {
+      inline-size: calc(18 * var(--u));
+      block-size: calc(11 * var(--u));
+      border-radius: calc(2 * var(--u));
+      background: currentcolor;
+    }
+
+    & i:nth-child(2) {
+      inline-size: calc(16 * var(--u));
+      border-radius: calc(3 * var(--u));
+    }
+
+    & i:nth-child(3) {
+      inline-size: calc(26 * var(--u));
+      block-size: calc(12 * var(--u));
+      border-radius: calc(4 * var(--u));
+    }
+  }
+
+  .telephone__surtitre {
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Rédaction : le téléphone de l'aidant. */
+  .ecran-redaction {
+    & .ecran-redaction__entete {
+      display: flex;
+      gap: calc(8 * var(--u));
+      align-items: center;
+      padding: calc(12 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u))
+        calc(16 * var(--u));
+
+      & svg {
+        inline-size: calc(24 * var(--u));
+        block-size: calc(24 * var(--u));
+      }
+    }
+
+    & .ecran-redaction__titre {
+      flex: 1;
+      font-size: calc(18 * var(--u));
+      font-weight: 500;
+    }
+
+    & .ecran-redaction__annuler {
+      color: var(--color-text-muted);
+    }
+
+    & .ecran-redaction__formulaire {
+      display: flex;
+      flex-direction: column;
+      gap: calc(20 * var(--u));
+      padding: calc(8 * var(--u)) calc(20 * var(--u)) 0;
+    }
+
+    & .ecran-redaction__groupe {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    & .ecran-redaction__carte {
+      display: flex;
+      gap: calc(12 * var(--u));
+      align-items: center;
+      padding: calc(14 * var(--u));
+      border: 1px solid var(--color-border);
+      border-radius: calc(16 * var(--u));
+      background: var(--color-surface);
+    }
+
+    & .ecran-redaction__carte--ligne {
+      gap: calc(10 * var(--u));
+      padding: calc(14 * var(--u)) calc(16 * var(--u));
+
+      & svg {
+        inline-size: calc(18 * var(--u));
+        block-size: calc(18 * var(--u));
+      }
+    }
+
+    & .ecran-redaction__initiales {
+      display: grid;
+      place-items: center;
+      inline-size: calc(40 * var(--u));
+      block-size: calc(40 * var(--u));
+      border-radius: 50%;
+      background: var(--color-tint-sand);
+      font-weight: 600;
+    }
+
+    & .ecran-redaction__proche {
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--u));
+
+      & span {
+        color: var(--color-text-muted);
+        font-size: calc(12 * var(--u));
+      }
+    }
+
+    & .ecran-redaction__champ {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      padding: calc(16 * var(--u));
+      border: calc(1.5 * var(--u)) solid var(--color-text);
+      border-radius: calc(16 * var(--u));
+      background: var(--color-surface);
+    }
+
+    & .ecran-redaction__curseur {
+      display: inline-block;
+      inline-size: calc(2 * var(--u));
+      block-size: 1.3em;
+      margin-inline-start: calc(1 * var(--u));
+      background: currentcolor;
+      vertical-align: text-bottom;
+    }
+
+    & .ecran-redaction__aide {
+      color: var(--color-text-muted);
+      font-size: calc(12 * var(--u));
+    }
+
+    & .ecran-redaction__puces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--u));
+    }
+
+    & .ecran-redaction__puce {
+      display: inline-flex;
+      gap: calc(6 * var(--u));
+      align-items: center;
+      padding: calc(9 * var(--u)) calc(14 * var(--u));
+      border: 1px solid var(--color-text);
+      border-radius: var(--radius-pill);
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+      font-weight: 600;
+      transition:
+        background-color var(--duration-fast),
+        color var(--duration-fast);
+    }
+
+    & .ecran-redaction__puce--off {
+      border-color: var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    & .ecran-redaction__bouton {
+      display: block;
+      margin: auto calc(20 * var(--u)) calc(40 * var(--u));
+      padding: calc(16 * var(--u)) calc(28 * var(--u));
+      border-radius: var(--radius-pill);
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+      font-size: calc(17 * var(--u));
+      font-weight: 500;
+    }
+  }
+
+  /* Appel entrant : le téléphone du proche. */
+  .ecran-entrant {
+    & .ecran-entrant__appelant {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      align-items: center;
+      padding-block-start: calc(72 * var(--u));
+    }
+
+    & .ecran-entrant__libelle,
+    & .ecran-entrant__numero {
+      color: var(--telephone-pale);
+    }
+
+    & .ecran-entrant__libelle {
+      font-size: calc(12 * var(--u));
+      letter-spacing: 0.08em;
+    }
+
+    & .ecran-entrant__cercle {
+      display: grid;
+      place-items: center;
+      inline-size: calc(104 * var(--u));
+      block-size: calc(104 * var(--u));
+      border-radius: 50%;
+      background: var(--color-tint-sand);
+      color: var(--color-text);
+
+      & svg {
+        inline-size: calc(44 * var(--u));
+        block-size: calc(44 * var(--u));
+      }
+    }
+
+    & .ecran-entrant__nom {
+      font-family: var(--font-heading);
+      font-size: calc(30 * var(--u));
+      letter-spacing: -0.01em;
+    }
+
+    & .ecran-entrant__boutons {
+      display: flex;
+      justify-content: space-between;
+      margin-block-start: auto;
+      padding: 0 calc(56 * var(--u)) calc(72 * var(--u));
+    }
+
+    & .ecran-entrant__bouton {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      align-items: center;
+      font-size: calc(12 * var(--u));
+
+      & > span {
+        display: grid;
+        place-items: center;
+        inline-size: calc(80 * var(--u));
+        block-size: calc(80 * var(--u));
+        border-radius: 50%;
+        background: var(--color-surface);
+        color: var(--color-text);
+      }
+
+      & svg {
+        inline-size: calc(34 * var(--u));
+        block-size: calc(34 * var(--u));
+      }
+    }
+
+    & .ecran-entrant__bouton--refuser > span {
+      background: var(--color-alert);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  /* En appel : sous-titres et pavé. */
+  .ecran-appel {
+    & .ecran-appel__entete {
+      display: flex;
+      flex-direction: column;
+      gap: calc(4 * var(--u));
+      align-items: center;
+      padding-block-start: calc(40 * var(--u));
+    }
+
+    & .ecran-appel__nom {
+      font-size: calc(18 * var(--u));
+      font-weight: 500;
+    }
+
+    & .ecran-appel__duree {
+      color: var(--telephone-pale);
+      font-size: calc(12 * var(--u));
+      letter-spacing: 0.08em;
+    }
+
+    & .ecran-appel__onde {
+      display: flex;
+      gap: calc(5 * var(--u));
+      align-items: center;
+      block-size: calc(108 * var(--u));
+      padding-block: calc(28 * var(--u)) calc(20 * var(--u));
+
+      & i {
+        inline-size: calc(5 * var(--u));
+        block-size: calc(var(--h) * var(--u));
+        border-radius: calc(3 * var(--u));
+        background: rgb(255 255 255 / 95%);
+        transform-origin: center;
+      }
+
+      & i:nth-child(n + 13) {
+        background: rgb(255 255 255 / 35%);
+      }
+    }
+
+    & .ecran-appel__sous-titres {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      margin-inline: calc(20 * var(--u));
+      padding: calc(20 * var(--u)) calc(22 * var(--u));
+      border: 1px solid var(--color-glass-dark-border);
+      border-radius: calc(24 * var(--u));
+      background: var(--color-glass-dark);
+
+      & .telephone__surtitre {
+        color: var(--telephone-pale);
+      }
+    }
+
+    & .ecran-appel__texte {
+      font-size: calc(21 * var(--u));
+      line-height: 1.5;
+
+      & span {
+        color: rgb(255 255 255 / 60%);
+        transition: color var(--duration-fast);
+      }
+
+      & [data-lu] {
+        color: var(--color-text-inverse);
+      }
+    }
+
+    & .ecran-appel__confirmation {
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+      align-items: center;
+      padding: calc(24 * var(--u)) calc(20 * var(--u)) 0;
+      text-align: center;
+    }
+
+    & .ecran-appel__pave {
+      display: flex;
+      gap: calc(20 * var(--u));
+    }
+
+    & .ecran-appel__touche {
+      display: grid;
+      place-items: center;
+      inline-size: calc(64 * var(--u));
+      block-size: calc(64 * var(--u));
+      border-radius: 50%;
+      background: var(--telephone-touche);
+      font-family: var(--font-heading);
+      font-size: calc(30 * var(--u));
+      transition:
+        background-color var(--duration-fast),
+        color var(--duration-fast);
+    }
+
+    & [data-touche] {
+      background: var(--color-surface);
+      color: var(--color-text);
+    }
+
+    & .ecran-appel__commandes {
+      display: flex;
+      gap: calc(28 * var(--u));
+      align-items: center;
+      justify-content: center;
+      margin-block-start: auto;
+      padding-block-end: calc(56 * var(--u));
+
+      & > span {
+        display: grid;
+        place-items: center;
+        inline-size: calc(60 * var(--u));
+        block-size: calc(60 * var(--u));
+        border-radius: 50%;
+        background: var(--telephone-touche);
+      }
+
+      & svg {
+        inline-size: calc(var(--icone, 26) * var(--u));
+        block-size: calc(var(--icone, 26) * var(--u));
+      }
+    }
+
+    & .ecran-appel__commandes > .ecran-appel__raccrocher {
+      --icone: 30;
+      inline-size: calc(72 * var(--u));
+      block-size: calc(72 * var(--u));
+      background: var(--color-alert);
+    }
+  }
+
+  /* Écran verrouillé de l'aidant, texto reçu. */
+  .ecran-verrou {
+    color: var(--color-text-inverse);
+
+    &::before {
+      position: absolute;
+      z-index: 1;
+      background: rgb(18 18 18 / 42%);
+      content: '';
+      inset: 0;
+    }
+
+    & > :not(.ecran-verrou__fond) {
+      z-index: 2;
+    }
+
+    & .ecran-verrou__fond {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    & .ecran-verrou__heure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-block-start: calc(36 * var(--u));
+
+      & svg {
+        inline-size: calc(22 * var(--u));
+        block-size: calc(22 * var(--u));
+      }
+    }
+
+    & .ecran-verrou__date {
+      font-size: calc(18 * var(--u));
+      font-weight: 500;
+    }
+
+    & .ecran-verrou__horloge {
+      font-family: var(--font-heading);
+      font-size: calc(112 * var(--u));
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+    }
+
+    & .ecran-verrou__notifications {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+      padding: calc(24 * var(--u)) calc(14 * var(--u)) 0;
+    }
+
+    & .ecran-verrou__notification {
+      display: flex;
+      flex-direction: column;
+      gap: calc(4 * var(--u));
+      padding: calc(14 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(24 * var(--u));
+      background: var(--color-glass-light-solid);
+      color: var(--color-text);
+      box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 8%);
+    }
+
+    & .ecran-verrou__notification--ancienne {
+      opacity: 0.8;
+    }
+
+    & .ecran-verrou__app {
+      display: flex;
+      gap: calc(8 * var(--u));
+      align-items: center;
+      color: var(--color-text-muted);
+    }
+
+    & .ecran-verrou__icone {
+      display: grid;
+      place-items: center;
+      inline-size: calc(28 * var(--u));
+      block-size: calc(28 * var(--u));
+      border-radius: calc(8 * var(--u));
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+    }
+
+    & .ecran-verrou__source {
+      flex: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    & .ecran-verrou__quand {
+      font-size: calc(12 * var(--u));
+    }
+  }
+
+  /* Conversation texto, sur le téléphone du proche. */
+  .ecran-conversation {
+    background: var(--color-surface);
+
+    & .ecran-conversation__entete {
+      display: flex;
+      flex-direction: column;
+      gap: calc(6 * var(--u));
+      align-items: center;
+      padding: calc(8 * var(--u)) 0 calc(14 * var(--u));
+      border-block-end: 1px solid var(--color-border);
+    }
+
+    & .ecran-conversation__cercle {
+      display: grid;
+      place-items: center;
+      inline-size: calc(52 * var(--u));
+      block-size: calc(52 * var(--u));
+      border-radius: 50%;
+      background: var(--color-tint-sand);
+      font-family: var(--font-heading);
+      font-size: calc(22 * var(--u));
+    }
+
+    & .ecran-conversation__fil {
+      display: flex;
+      flex-direction: column;
+      gap: calc(10 * var(--u));
+      align-items: flex-start;
+      padding: calc(20 * var(--u)) calc(16 * var(--u)) 0;
+    }
+
+    & .ecran-conversation__date {
+      align-self: stretch;
+      color: var(--color-text-muted);
+      font-size: calc(12 * var(--u));
+      text-align: center;
+    }
+
+    & .ecran-conversation__bulle {
+      max-inline-size: calc(294 * var(--u));
+      padding: calc(12 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(22 * var(--u));
+      background: var(--color-surface-subtle);
+    }
+
+    & .ecran-conversation__bulle--envoyee {
+      align-self: flex-end;
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+    }
+
+    & .ecran-conversation__saisie {
+      display: flex;
+      gap: calc(10 * var(--u));
+      align-items: center;
+      margin-block-start: auto;
+      padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(40 * var(--u));
+    }
+
+    & .ecran-conversation__champ {
+      flex: 1;
+      padding: calc(12 * var(--u)) calc(18 * var(--u));
+      border: 1px solid var(--color-border-control);
+      border-radius: var(--radius-pill);
+      color: var(--color-text-muted);
+    }
+
+    & .ecran-conversation__envoyer {
+      display: grid;
+      place-items: center;
+      inline-size: calc(44 * var(--u));
+      block-size: calc(44 * var(--u));
+      border-radius: 50%;
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+
+      & svg {
+        inline-size: calc(20 * var(--u));
+        block-size: calc(20 * var(--u));
+      }
+    }
+  }
+}
+
+@layer exceptions {
+  .telephone[data-ecran-actif='redaction'] [data-ecran='redaction'],
+  .telephone[data-ecran-actif='appel-entrant'] [data-ecran='appel-entrant'],
+  .telephone[data-ecran-actif='en-appel'] [data-ecran='en-appel'],
+  .telephone[data-ecran-actif='texto-recu'] [data-ecran='texto-recu'],
+  .telephone[data-ecran-actif='conversation'] [data-ecran='conversation'] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,327 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Photo from '@/components/ui/photo/Photo.astro';
+import ArrowClockwise from '@/assets/icons/arrow-clockwise.svg';
+import CalendarBlank from '@/assets/icons/calendar-blank.svg';
+import CaretLeft from '@/assets/icons/caret-left.svg';
+import ChatCircle from '@/assets/icons/chat-circle.svg';
+import Clock from '@/assets/icons/clock.svg';
+import LockSimple from '@/assets/icons/lock-simple.svg';
+import MicrophoneSlash from '@/assets/icons/microphone-slash.svg';
+import PaperPlaneTilt from '@/assets/icons/paper-plane-tilt.svg';
+import Phone from '@/assets/icons/phone.svg';
+import PhoneX from '@/assets/icons/phone-x.svg';
+import SpeakerHigh from '@/assets/icons/speaker-high.svg';
+import './telephone.css';
+
+/**
+ * Maquette de téléphone (Figma « Site / Téléphone », 165:426). L'écran est
+ * dessiné à 390 × 844 dans une coque de 414 × 868 ; toutes les mesures
+ * suivent la largeur rendue (--u = 1 px de maquette), donc la coque se met à
+ * l'échelle avec `inline-size`. Plusieurs écrans peuvent être empilés :
+ * `data-ecran-actif` sur la racine choisit celui qu'on voit.
+ *
+ * Purement illustratif : le téléphone est masqué aux technologies d'assistance,
+ * le texte qui compte est dans la section qui l'accueille.
+ */
+type Ecran =
+  'redaction' | 'appel-entrant' | 'en-appel' | 'texto-recu' | 'conversation';
+
+type Props = HTMLAttributes<'div'> & {
+  ecrans: Ecran[];
+  actif?: Ecran;
+};
+
+const {
+  ecrans,
+  actif = ecrans[0],
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const message =
+  'Bonjour maman, c’est l’heure de tes pilules du matin, dans le pilulier bleu. Je t’embrasse, Julie.';
+const sousTitresLus =
+  'Bonjour Madame Tremblay. Ceci est un rappel de la part de votre fille Julie.';
+const sousTitresAVenir =
+  'Il est 8 heures : c’est le moment de prendre vos pilules du matin, dans le pilulier bleu.';
+const motsLus = sousTitresLus.split(' ');
+const motsAVenir = sousTitresAVenir.split(' ');
+const onde = [
+  10, 18, 30, 22, 40, 56, 34, 48, 26, 60, 38, 20, 44, 30, 16, 26, 12, 20, 10,
+  14, 8, 12,
+];
+const has = (ecran: Ecran) => ecrans.includes(ecran);
+---
+
+<div
+  {...attributes}
+  class:list={['telephone', className]}
+  data-ecran-actif={actif}
+  aria-hidden="true"
+>
+  <div class="telephone__coque" data-telephone-coque>
+    <div class="telephone__ecrans">
+      {has('redaction') && (
+        <div class="telephone__ecran ecran-redaction" data-ecran="redaction">
+          <div class="telephone__barre">
+            <span>7:45</span>
+            <span class="telephone__indicateurs">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div class="ecran-redaction__entete">
+            <CaretLeft />
+            <span class="ecran-redaction__titre">Nouveau rappel</span>
+            <span class="ecran-redaction__annuler">Annuler</span>
+          </div>
+          <div class="ecran-redaction__formulaire">
+            <div class="ecran-redaction__groupe">
+              <span class="telephone__surtitre">Pour qui</span>
+              <span class="ecran-redaction__carte">
+                <span class="ecran-redaction__initiales">MT</span>
+                <span class="ecran-redaction__proche">
+                  <b>Mme Tremblay</b>
+                  <span>Fixe · 450 555-0142</span>
+                </span>
+              </span>
+            </div>
+            <div class="ecran-redaction__groupe">
+              <span class="telephone__surtitre">Le message</span>
+              <span class="ecran-redaction__champ">
+                <span class="ecran-redaction__message" data-frappe>
+                  {[...message].map((lettre) => (
+                    <span>{lettre}</span>
+                  ))}
+                  <span class="ecran-redaction__curseur" />
+                </span>
+                <span class="ecran-redaction__aide">
+                  Votre voix, vos mots. Lu par une voix calme.
+                </span>
+              </span>
+            </div>
+            <div class="ecran-redaction__groupe">
+              <span class="telephone__surtitre">Quand et comment</span>
+              <span class="ecran-redaction__puces">
+                <span class="ecran-redaction__puce" data-puce>
+                  <Clock />8 h 00
+                </span>
+                <span class="ecran-redaction__puce" data-puce>
+                  <CalendarBlank />
+                  Tous les jours
+                </span>
+                <span class="ecran-redaction__puce" data-puce>
+                  <Phone />
+                  Appel
+                </span>
+                <span class="ecran-redaction__puce ecran-redaction__puce--off">
+                  <ChatCircle />
+                  Texto
+                </span>
+              </span>
+            </div>
+            <div class="ecran-redaction__groupe">
+              <span class="telephone__surtitre">Sans réponse</span>
+              <span class="ecran-redaction__carte ecran-redaction__carte--ligne">
+                <ArrowClockwise />2 autres essais, aux 10 minutes, puis texto à
+                vous
+              </span>
+            </div>
+          </div>
+          <span class="ecran-redaction__bouton" data-bouton>
+            Planifier le rappel
+          </span>
+        </div>
+      )}
+
+      {has('appel-entrant') && (
+        <div
+          class="telephone__ecran telephone__ecran--appel ecran-entrant"
+          data-ecran="appel-entrant"
+        >
+          <div class="telephone__barre">
+            <span>8:00</span>
+            <span class="telephone__indicateurs">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div class="ecran-entrant__appelant">
+            <span class="ecran-entrant__libelle">Appel entrant</span>
+            <span class="ecran-entrant__cercle">
+              <Phone />
+            </span>
+            <span class="ecran-entrant__nom">Rappels de Julie</span>
+            <span class="ecran-entrant__numero">514 555-0199</span>
+          </div>
+          <div class="ecran-entrant__boutons">
+            <span class="ecran-entrant__bouton ecran-entrant__bouton--refuser">
+              <span>
+                <PhoneX />
+              </span>
+              Refuser
+            </span>
+            <span class="ecran-entrant__bouton" data-repondre>
+              <span>
+                <Phone />
+              </span>
+              Répondre
+            </span>
+          </div>
+        </div>
+      )}
+
+      {has('en-appel') && (
+        <div
+          class="telephone__ecran telephone__ecran--appel ecran-appel"
+          data-ecran="en-appel"
+        >
+          <div class="telephone__barre">
+            <span>8:00</span>
+            <span class="telephone__indicateurs">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div class="ecran-appel__entete">
+            <span class="ecran-appel__nom">Rappels de Julie</span>
+            <span class="ecran-appel__duree">0:12</span>
+            <span class="ecran-appel__onde">
+              {onde.map((hauteur, index) => (
+                <i style={`--h: ${hauteur}; --i: ${index}`} />
+              ))}
+            </span>
+          </div>
+          <div class="ecran-appel__sous-titres">
+            <span class="telephone__surtitre">Sous-titres</span>
+            <span class="ecran-appel__texte" data-karaoke>
+              {motsLus.map((mot) => (
+                <span data-lu>{mot} </span>
+              ))}
+              {motsAVenir.map((mot) => (
+                <span>{mot} </span>
+              ))}
+            </span>
+          </div>
+          <div class="ecran-appel__confirmation">
+            <span>Appuyez sur 1 pour confirmer, ou dites « oui ».</span>
+            <span class="ecran-appel__pave">
+              <span class="ecran-appel__touche" data-touche>
+                1
+              </span>
+              <span class="ecran-appel__touche">2</span>
+              <span class="ecran-appel__touche">3</span>
+            </span>
+          </div>
+          <div class="ecran-appel__commandes">
+            <span>
+              <SpeakerHigh />
+            </span>
+            <span class="ecran-appel__raccrocher">
+              <PhoneX />
+            </span>
+            <span>
+              <MicrophoneSlash />
+            </span>
+          </div>
+        </div>
+      )}
+
+      {has('texto-recu') && (
+        <div class="telephone__ecran ecran-verrou" data-ecran="texto-recu">
+          <Photo
+            name="repas-mere-fils"
+            alt=""
+            width={420}
+            class="ecran-verrou__fond"
+          />
+          <div class="telephone__barre">
+            <span>8:02</span>
+            <span class="telephone__indicateurs">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div class="ecran-verrou__heure">
+            <LockSimple />
+            <span class="ecran-verrou__date">Jeudi 28 novembre</span>
+            <span class="ecran-verrou__horloge">8:02</span>
+          </div>
+          <div class="ecran-verrou__notifications">
+            <span class="ecran-verrou__notification" data-notification>
+              <span class="ecran-verrou__app">
+                <span class="ecran-verrou__icone">
+                  <ChatCircle />
+                </span>
+                <span class="ecran-verrou__source">Messages</span>
+                <span class="ecran-verrou__quand">maintenant</span>
+              </span>
+              <b>MémoVeille</b>
+              <span>Maman a confirmé ses pilules du matin à 8 h 02.</span>
+            </span>
+            <span class="ecran-verrou__notification ecran-verrou__notification--ancienne">
+              <span class="ecran-verrou__app">
+                <span class="ecran-verrou__icone">
+                  <ChatCircle />
+                </span>
+                <span class="ecran-verrou__source">Messages</span>
+                <span class="ecran-verrou__quand">hier</span>
+              </span>
+              <b>MémoVeille</b>
+              <span>Hier : pilules du soir confirmées à 20 h 01.</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {has('conversation') && (
+        <div
+          class="telephone__ecran ecran-conversation"
+          data-ecran="conversation"
+        >
+          <div class="telephone__barre">
+            <span>8:01</span>
+            <span class="telephone__indicateurs">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div class="ecran-conversation__entete">
+            <span class="ecran-conversation__cercle">J</span>
+            <b>Rappels de Julie</b>
+          </div>
+          <div class="ecran-conversation__fil">
+            <span class="ecran-conversation__date">Aujourd’hui 8 h 00</span>
+            <span class="ecran-conversation__bulle" data-bulle>
+              Bonjour Madame Tremblay. C’est l’heure de vos pilules du matin,
+              dans le pilulier bleu sur le comptoir. Répondez OUI quand c’est
+              fait. Julie
+            </span>
+            <span
+              class="ecran-conversation__bulle ecran-conversation__bulle--envoyee"
+              data-bulle
+            >
+              OUI
+            </span>
+            <span class="ecran-conversation__bulle" data-bulle>
+              Merci ! Julie est prévenue. Bonne journée.
+            </span>
+          </div>
+          <div class="ecran-conversation__saisie">
+            <span class="ecran-conversation__champ">Message</span>
+            <span class="ecran-conversation__envoyer">
+              <PaperPlaneTilt />
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+    <span class="telephone__ile" />
+  </div>
+</div>

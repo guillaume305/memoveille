@@ -17,18 +17,26 @@ const solutions = [
       {
         label: 'Rappels de médicaments',
         icon: 'icone-pilulier',
-        href: '#fonctionnement',
+        href: '#comment-ca-marche',
       },
-      { label: 'Appel ou texto', icon: 'icone-telephone', href: '#piliers' },
+      {
+        label: 'Appel ou texto',
+        icon: 'icone-telephone',
+        href: '#appel-ou-texto',
+      },
       { label: 'Repas et routines', icon: 'icone-tasse', href: '#ecouter' },
     ],
   },
   {
     label: 'Pour vous',
     items: [
-      { label: 'Alertes', icon: 'icone-cellulaire', href: '#quotidien' },
-      { label: 'Rendez-vous', icon: 'icone-calendrier', href: '#quotidien' },
-      { label: 'Vos mots', icon: 'icone-post-it', href: '#piliers' },
+      { label: 'Alertes', icon: 'icone-cellulaire', href: '#de-votre-cote' },
+      {
+        label: 'Rendez-vous',
+        icon: 'icone-calendrier',
+        href: '#de-votre-cote',
+      },
+      { label: 'Vos mots', icon: 'icone-post-it', href: '#appel-ou-texto' },
     ],
   },
   {
@@ -177,7 +185,7 @@ const primary = [
             </details>
             <ul role="list">
               {[
-                { label: 'Comment ça marche', href: '#fonctionnement' },
+                { label: 'Comment ça marche', href: '#comment-ca-marche' },
                 ...primary,
               ].map((link) => (
                 <li>

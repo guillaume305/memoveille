@@ -1,0 +1,100 @@
+---
+import Telephone from '@/components/ui/telephone/Telephone.astro';
+import Pastille from '@/components/ui/pastille/Pastille.astro';
+import UserCircle from '@/assets/icons/user-circle.svg';
+import './demo-telephone.css';
+
+/*
+ * Section A (brief 17, Figma 166:421) : la démo téléphone épinglée. Le
+ * défilement fait avancer les trois étapes ; le téléphone change d'écran et
+ * l'étiquette dit à qui il appartient. Sans script ou avec « réduire les
+ * animations », les trois étapes restent ouvertes et le téléphone montre
+ * l'appel en cours, comme la maquette statique.
+ */
+const etapes = [
+  {
+    titre: 'Vous écrivez le rappel',
+    texte:
+      'Avec vos mots, comme vous le diriez au téléphone. Vous choisissez l’heure, les jours, et appel ou texto.',
+    etiquette: 'Votre téléphone · 7 h 45',
+  },
+  {
+    titre: 'Il reçoit l’appel, à l’heure',
+    texte:
+      'Son téléphone sonne. Une voix calme lit votre message, en français d’ici. Il appuie sur 1 ou dit « oui ».',
+    etiquette: 'Son téléphone · 8 h 00',
+  },
+  {
+    titre: 'Vous êtes rassuré',
+    texte:
+      'Dès qu’il confirme, vous recevez un texto. S’il ne répond pas, on réessaie, puis on vous prévient.',
+    etiquette: 'Votre téléphone · 8 h 02',
+  },
+];
+---
+
+<section
+  id="comment-ca-marche"
+  class="demo"
+  aria-labelledby="demo-titre"
+  data-demo
+>
+  <div class="demo__collant section">
+    <div class="scene-layout demo__layout">
+      <div class="scene-layout__texte">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2 id="demo-titre">
+          Vous l’écrivez une fois. On s’en occupe chaque jour.
+        </h2>
+        <ol class="rails demo__rails" role="list">
+          {etapes.map((etape, index) => (
+            <li class="rails__etape" data-demo-etape={index}>
+              <h3 class="rails__titre">
+                {index + 1}.&nbsp; {etape.titre}
+              </h3>
+              <div class="rails__corps">
+                <div class="rails__texte">
+                  <p>{etape.texte}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="scene demo__scene" aria-hidden="true">
+        {etapes.map((etape, index) => (
+          <p class="scene__etiquette glass" data-demo-etiquette={index}>
+            <UserCircle />
+            {etape.etiquette}
+          </p>
+        ))}
+        <Telephone
+          class="demo__telephone"
+          ecrans={['redaction', 'appel-entrant', 'en-appel', 'texto-recu']}
+          actif="en-appel"
+          data-demo-telephone
+        />
+        <Pastille
+          class="demo__pastille"
+          status="attente"
+          title="Pilules du matin"
+          detail="Appel en cours chez Mme Tremblay"
+          data-demo-pastille="attente"
+        />
+        <Pastille
+          class="demo__pastille"
+          title="Pilules du matin"
+          detail="Confirmé à 8 h 02"
+          data-demo-pastille="confirme"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initDemo } from './demo-telephone';
+
+  initDemo();
+</script>

@@ -1,0 +1,242 @@
+@layer blocks {
+  .appel-ou-texto {
+    & .appel-ou-texto__head {
+      margin-block-end: var(--space-2xl);
+    }
+
+    & .appel-ou-texto__choix {
+      display: flex;
+      gap: var(--space-2xs);
+      inline-size: fit-content;
+      margin-block-end: var(--space-2xl);
+      padding: var(--space-2xs);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-pill);
+      background: var(--color-canvas);
+
+      & button {
+        display: inline-flex;
+        gap: var(--space-xs);
+        align-items: center;
+        min-block-size: 2.75rem;
+        padding: var(--space-s) var(--space-l);
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: var(--text-s);
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background-color var(--duration-fast) var(--ease-out),
+          color var(--duration-fast) var(--ease-out);
+      }
+
+      & button[aria-pressed='true'] {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+      }
+
+      & svg {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+      }
+    }
+
+    & .appel-ou-texto__scenes {
+      display: grid;
+    }
+
+    & .appel-ou-texto__appel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: var(--space-l);
+    }
+
+    & .appel-ou-texto__tuile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-l);
+      min-block-size: clamp(28rem, 22rem + 10vi, 35rem);
+      padding: clamp(1.5rem, 1rem + 1.5vi, 2.5rem);
+      border-radius: var(--radius-card);
+      background: var(--color-tint-sand);
+    }
+
+    & .appel-ou-texto__fixe {
+      inline-size: clamp(12rem, 9rem + 8vi, 18.75rem);
+      block-size: auto;
+      margin-block-start: clamp(1rem, 0.5rem + 1.5vi, 2rem);
+      transform-origin: 50% 90%;
+    }
+
+    & .appel-ou-texto__legende {
+      align-self: stretch;
+      max-inline-size: 27.5rem;
+      color: var(--color-text-on-tint);
+
+      & p + p {
+        margin-block-start: var(--space-xs);
+      }
+    }
+
+    & .appel-ou-texto__legende-titre {
+      color: var(--color-text);
+      font-family: var(--font-heading);
+      font-size: var(--text-h4);
+      line-height: 1.24;
+    }
+
+    & .appel-ou-texto__lecteurs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-l);
+      justify-content: space-between;
+    }
+
+    & .appel-ou-texto__texto {
+      margin-block-start: var(--space-l);
+    }
+
+    & .appel-ou-texto__scene-texto {
+      block-size: clamp(30rem, 24rem + 10vi, 35rem);
+      align-items: end;
+    }
+
+    & .appel-ou-texto__telephone {
+      inline-size: clamp(14rem, 11rem + 6vi, 17.5rem);
+      translate: 0 22%;
+    }
+
+    & .appel-ou-texto__assurances {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-m) var(--space-2xl);
+      justify-content: center;
+      margin-block-start: var(--space-2xl);
+      padding: 0;
+      list-style: none;
+
+      & li {
+        display: flex;
+        gap: 0.625rem;
+        align-items: center;
+      }
+
+      & svg {
+        flex: none;
+      }
+    }
+  }
+
+  .lecteur {
+    --color-focus: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1.2rem + 1vi, 2rem);
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    color: var(--color-text);
+
+    & .lecteur__top {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    & .lecteur__play {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 3.5rem;
+      block-size: 3.5rem;
+      border: 0;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      cursor: pointer;
+    }
+
+    & .lecteur__icon-pause {
+      display: none;
+    }
+
+    &[data-playing] {
+      & .lecteur__icon-pause {
+        display: block;
+      }
+
+      & .lecteur__icon-play {
+        display: none;
+      }
+    }
+
+    & .lecteur__title {
+      font-size: var(--text-h4);
+    }
+
+    & .lecteur__detail {
+      color: var(--color-text-muted);
+      font-size: var(--text-s);
+      line-height: 1.45;
+    }
+
+    & .lecteur__wave {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      block-size: 2.25rem;
+      overflow: hidden;
+
+      & span {
+        --on: clamp(0, (var(--progress) - var(--i)) * 1000, 1);
+        flex: none;
+        inline-size: 0.25rem;
+        block-size: var(--h);
+        border-radius: 2px;
+        background-color: var(--color-border);
+        background-image: linear-gradient(
+          rgb(18 18 18 / calc(var(--on) * 100%)),
+          rgb(18 18 18 / calc(var(--on) * 100%))
+        );
+      }
+    }
+
+    & .lecteur__transcript {
+      line-height: 1.55;
+    }
+  }
+}
+
+@layer exceptions {
+  /* Le fondu croisé ne joue qu'au changement, pas au chargement. */
+  .appel-ou-texto[data-choix-pret] [data-choix-scene] {
+    transition: opacity 300ms ease-in-out;
+  }
+
+  /* Avec le script, une seule scène à la fois, en fondu croisé. */
+  .appel-ou-texto[data-choix-actif] {
+    & .appel-ou-texto__appel,
+    & .appel-ou-texto__texto {
+      grid-area: 1 / 1;
+      margin: 0;
+    }
+
+    & [data-choix-scene]:not([data-actif]) {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  .appel-ou-texto[data-choix-pret][data-choix-actif]
+    [data-choix-scene]:not([data-actif]) {
+    transition:
+      opacity 300ms ease-in-out,
+      visibility 0s 300ms;
+  }
+}

@@ -1,0 +1,41 @@
+@layer blocks {
+  .confiance {
+    padding-block: clamp(3.5rem, 2rem + 6vi, 7rem);
+
+    & .confiance__titre {
+      margin-block-end: var(--space-2xl);
+      font-size: var(--text-h3);
+      line-height: 1.18;
+    }
+
+    & .confiance__liste {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: var(--space-xl);
+      padding: 0;
+      list-style: none;
+    }
+
+    & .confiance__engagement {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+      padding-block-start: var(--space-l);
+      border-block-start: var(--border-width) solid var(--color-border);
+
+      & p {
+        color: var(--color-text-muted);
+        font-size: var(--text-s);
+        line-height: 1.45;
+      }
+    }
+
+    & .confiance__nom {
+      font-family: var(--font-body);
+      font-size: var(--text-m);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+  }
+}

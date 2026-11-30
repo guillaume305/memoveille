@@ -1,36 +1,83 @@
 ---
 import Photo from '@/components/ui/photo/Photo.astro';
+import Pastille from '@/components/ui/pastille/Pastille.astro';
+import UserCircle from '@/assets/icons/user-circle.svg';
 import { links } from '../links';
 import './pour-qui.css';
 
-const audiences = [
+/*
+ * Section F (brief 18, Figma 172:732) : pour qui, en onglets à rails. Une
+ * seule grande photo par public, avec une carte en verre ; plus aucun aplat
+ * de couleur. Les familles restent le premier onglet, ouvert par défaut.
+ * Seul l'onglet Familles est maquetté : les trois autres reprennent les
+ * textes et les chiffres déjà publiés sur le site.
+ */
+const publics = [
   {
-    title: 'Résidences pour aînés',
-    text: 'Un suivi clair pour le personnel.',
-    icon: 'icone-maison',
-    tint: 'olive',
-    href: links.pages.residences,
+    id: 'familles',
+    titre: 'Familles et proches aidants',
+    texte:
+      'Vous gardez un œil sur l’essentiel, même à distance. Tout ce que vous venez de voir est pensé pour vous. Forfait Famille, 10 $ par mois, taxes incluses.',
+    liens: [{ label: 'Voir le forfait Famille', href: '#tarifs' }],
+    photo: 'homme-cellulaire',
+    alt: 'Un homme âgé lit un texto sur son cellulaire, assis dans son salon.',
+    pastille: {
+      title: '1 personne aidée',
+      detail: 'Jusqu’à 60 rappels par mois',
+    },
+    carte: {
+      surtitre: 'Un parent, plusieurs aidants',
+      texte:
+        'Invitez votre frère, votre sœur ou une voisine. Chacun reçoit les alertes qui le concernent.',
+    },
   },
   {
-    title: 'CLSC et soutien à domicile',
-    text: 'Plusieurs intervenants, un seul compte.',
-    icon: 'icone-calendrier',
-    tint: 'rose',
-    href: links.pages.organismes,
+    id: 'residences',
+    titre: 'Résidences pour aînés',
+    texte:
+      'Un suivi clair pour le personnel, pour tous vos résidents. Forfait Résidence, 99 $ par mois, taxes en sus.',
+    liens: [
+      { label: 'Voir le forfait Résidence', href: '#tarifs' },
+      { label: 'En savoir plus', href: links.pages.residences },
+    ],
+    photo: 'residence-preposee',
+    alt: 'Une préposée montre son cellulaire à une résidente, dans le salon d’une résidence pour aînés.',
+    pastille: {
+      title: 'Jusqu’à 25 résidents',
+      detail: 'Jusqu’à 1 500 rappels par mois',
+    },
+    carte: {
+      surtitre: 'Résidences pour aînés',
+      texte: 'Un suivi clair pour le personnel.',
+    },
   },
   {
-    title: 'Pharmacies',
-    text: 'Le pharmacien recommande, MémoVeille appelle.',
-    icon: 'icone-pilulier',
-    tint: 'sky',
-    href: links.pages.pharmacies,
+    id: 'clsc',
+    titre: 'CLSC et soutien à domicile',
+    texte: 'Plusieurs intervenants, un seul compte.',
+    liens: [{ label: 'En savoir plus', href: links.pages.organismes }],
+    photo: 'aidante-cellulaire',
+    alt: 'Une femme lit un message sur son cellulaire, assise devant son ordinateur.',
+    carte: {
+      surtitre: 'CLSC et soutien à domicile',
+      texte: 'Plusieurs intervenants, un seul compte.',
+    },
   },
   {
-    title: 'Employeurs',
-    text: 'Un avantage concret pour vos employés proches aidants.',
-    icon: 'icone-cellulaire',
-    tint: 'sand',
-    href: links.pages.employeurs,
+    id: 'pharmacies',
+    titre: 'Pharmacies et employeurs',
+    texte:
+      'Le pharmacien recommande, MémoVeille appelle. Pour les employeurs, un avantage concret pour vos employés proches aidants.',
+    liens: [
+      { label: 'Pharmacies', href: links.pages.pharmacies },
+      { label: 'Employeurs', href: links.pages.employeurs },
+    ],
+    photo: 'pilulier-mains',
+    alt: 'Une main âgée ouvre un pilulier sur une table de bois, près d’un téléphone fixe.',
+    carte: {
+      surtitre: 'Pharmacies et employeurs',
+      texte: 'Le pharmacien recommande, MémoVeille appelle.',
+    },
   },
 ];
 ---
@@ -39,56 +86,92 @@ const audiences = [
   id="pour-qui"
   class="section pour-qui"
   aria-labelledby="pour-qui-titre"
+  data-pour-qui
 >
-  <div class="section-head">
-    <p class="eyebrow">Pour qui</p>
-    <h2 id="pour-qui-titre" data-reveal-lines>
-      D’abord pour les familles. Aussi pour les équipes qui les accompagnent.
-    </h2>
-  </div>
+  <div class="scene-layout">
+    <div class="scene-layout__texte">
+      <p class="eyebrow">Pour qui</p>
+      <h2 id="pour-qui-titre" data-reveal-lines>
+        D’abord pour les familles. Aussi pour les équipes qui les accompagnent.
+      </h2>
+      <ul class="rails" role="list">
+        {publics.map((item) => (
+          <li class="rails__etape" data-rails-etape>
+            <h3 class="rails__titre">
+              <button
+                type="button"
+                class="rails__bouton"
+                aria-expanded="true"
+                aria-controls={`pour-qui-${item.id}`}
+                data-rails-bouton
+                disabled
+              >
+                {item.titre}
+              </button>
+            </h3>
+            <div class="rails__corps">
+              <div class="rails__texte" id={`pour-qui-${item.id}`}>
+                <p>{item.texte}</p>
+                <p class="pour-qui__liens">
+                  {item.liens.map((lien) => (
+                    <a class="rails__lien" href={lien.href}>
+                      {lien.label}
+                    </a>
+                  ))}
+                </p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
 
-  <div class="pour-qui__grid">
-    <a
-      class="tile tile--photo pour-qui__families"
-      href={links.pages.aidants}
-      data-reveal
-    >
-      <Photo
-        name="homme-cellulaire"
-        alt="Un homme âgé lit un texto sur son cellulaire, assis dans son salon."
-        width={594}
-        widths={[400, 594, 900, 1188]}
-        sizes="(min-width: 64rem) 594px, 100vw"
-      />
-      <span class="pour-qui__glass glass">
-        <span class="eyebrow">Familles et proches aidants</span>
-        <span class="pour-qui__glass-title">
-          Gardez un œil sur l’essentiel, même à distance.
-        </span>
-      </span>
-    </a>
-
-    <ul class="pour-qui__small" role="list">
-      {audiences.map((audience) => (
-        <li data-reveal>
-          <a
-            class="tile pour-qui__tile"
-            data-tint={audience.tint}
-            href={audience.href}
-          >
-            <Photo
-              name={audience.icon}
-              alt=""
-              width={86}
-              class="pour-qui__icon photo--cutout"
-            />
-            <span class="pour-qui__text">
-              <span class="pour-qui__title">{audience.title}</span>
-              <span class="pour-qui__desc">{audience.text}</span>
-            </span>
-          </a>
-        </li>
+    <div class="pour-qui__scenes" data-reveal>
+      {publics.map((item, index) => (
+        <div
+          class="scene pour-qui__scene"
+          data-pour-qui-scene={index}
+          aria-hidden={index === 0 ? undefined : 'true'}
+        >
+          <Photo
+            name={item.photo}
+            alt={item.alt}
+            width={584}
+            widths={[400, 584, 900, 1168]}
+            sizes="(min-width: 64rem) 584px, 100vw"
+          />
+          <p class="scene__etiquette glass" aria-hidden="true">
+            <UserCircle />
+            {item.titre}
+          </p>
+          {item.pastille && (
+            <Pastille {...item.pastille} class="pour-qui__pastille" />
+          )}
+          <div class="pour-qui__carte glass">
+            <p class="eyebrow">{item.carte.surtitre}</p>
+            <p class="pour-qui__carte-texte">{item.carte.texte}</p>
+          </div>
+        </div>
       ))}
-    </ul>
+    </div>
   </div>
 </section>
+
+<script>
+  import { initRails } from '../rails';
+
+  const section = document.querySelector<HTMLElement>('[data-pour-qui]');
+  if (section) {
+    const scenes = [
+      ...section.querySelectorAll<HTMLElement>('[data-pour-qui-scene]'),
+    ];
+    const select = initRails(section, (index) => {
+      scenes.forEach((scene, position) => {
+        scene.toggleAttribute('data-actif', position === index);
+        if (position === index) scene.removeAttribute('aria-hidden');
+        else scene.setAttribute('aria-hidden', 'true');
+      });
+    });
+    select(0);
+  }
+</script>

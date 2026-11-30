@@ -1,0 +1,128 @@
+---
+import './relais.css';
+
+/*
+ * Section C (brief 17, Figma 166:636) : et s'il ne répond pas ? La ligne du
+ * temps se trace et les cartes arrivent une à une à l'entrée dans l'écran
+ * (Figma « Motion · C », 8 s, une seule fois).
+ */
+const etapes = [
+  {
+    heure: '8 h 00',
+    qui: 'Son téléphone',
+    titre: 'Appel du matin',
+    texte: 'Pas de réponse.',
+    point: 'attente',
+  },
+  {
+    heure: '8 h 10',
+    qui: 'Son téléphone',
+    titre: 'Nouvel essai',
+    texte: '« Si vous avez déjà pris vos pilules, ne les reprenez pas. »',
+    point: 'attente',
+  },
+  {
+    heure: '8 h 20',
+    qui: 'Son téléphone',
+    titre: 'Dernier essai',
+    texte: 'Toujours sans réponse.',
+    point: 'alerte',
+  },
+  {
+    heure: '8 h 21',
+    qui: 'Votre téléphone',
+    titre: 'Texto à Julie',
+    texte:
+      'Maman n’a pas confirmé ses pilules du matin. Vous pouvez l’appeler.',
+    point: 'texto',
+  },
+];
+---
+
+<section
+  class="section section--inverse relais"
+  aria-labelledby="relais-titre"
+  data-relais
+>
+  <div class="relais__head" data-relais-entete>
+    <div>
+      <p class="eyebrow">Si personne ne répond</p>
+      <h2 id="relais-titre">
+        Et s’il ne répond pas ? Vous le savez tout de suite.
+      </h2>
+    </div>
+    <p class="relais__lede">
+      MémoVeille réessaie, avec un message adapté, puis vous prévient par texto.
+      Vous n’avez pas à appeler pour vérifier.
+    </p>
+  </div>
+
+  <ol class="relais__ligne" role="list">
+    {etapes.map((etape) => (
+      <li class="relais__etape" data-point={etape.point} data-relais-etape>
+        <p class="relais__heure">
+          <span class="relais__point" aria-hidden="true" />
+          <span>{etape.heure}</span>
+          <span class="relais__trait" aria-hidden="true" data-relais-trait />
+        </p>
+        <div class="relais__carte" data-relais-carte>
+          <p class="eyebrow">{etape.qui}</p>
+          <h3 class="relais__titre">{etape.titre}</h3>
+          <p>{etape.texte}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <p class="relais__note" data-relais-note>
+    Le nombre d’essais et le délai entre eux se règlent pour chaque rappel.
+  </p>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-relais]');
+  if (section) {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      const q = gsap.utils.selector(section);
+      const timeline = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+      });
+      // Repères de la maquette Motion : cartes à 0,8, 2,0, 3,2 et 4,6 s.
+      timeline
+        .from(q('[data-relais-entete]'), { opacity: 0, y: 24, duration: 0.8 })
+        .from(
+          q('[data-relais-trait]'),
+          {
+            scaleX: 0,
+            transformOrigin: 'left center',
+            duration: 1.05,
+            ease: 'none',
+            stagger: 1.2,
+          },
+          0.8,
+        );
+      q('[data-relais-etape]').forEach((etape, index) => {
+        const at = [0.8, 2, 3.2, 4.6][index] ?? 0.8;
+        timeline.from(
+          [
+            etape.querySelector('.relais__heure'),
+            etape.querySelector('[data-relais-carte]'),
+          ],
+          { opacity: 0, y: 20, duration: 0.7, stagger: 0.1 },
+          at,
+        );
+      });
+      const texto = q('[data-point="texto"] [data-relais-carte]');
+      timeline
+        .to(texto, { scale: 1.03, duration: 0.25, ease: 'power2.out' }, 5.4)
+        .to(texto, { scale: 1, duration: 0.5, ease: 'back.out(3)' })
+        .from(q('[data-relais-note]'), { opacity: 0, duration: 0.8 }, 6.2);
+    });
+  }
+</script>

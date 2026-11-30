@@ -46,4 +46,8 @@
   .pastille[data-status='alerte'] {
     --pastille-icon-background: var(--color-alert);
   }
+
+  .pastille[data-status='attente'] {
+    --pastille-icon-background: var(--color-text-on-tint);
+  }
 }
