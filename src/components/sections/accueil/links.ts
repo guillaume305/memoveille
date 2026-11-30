@@ -9,10 +9,6 @@ export const links = {
   es: 'https://memoveille.ca/es/',
   phone: 'tel:+14388156279',
   email: 'mailto:bonjour@memoveille.ca',
-  audio: {
-    medicaments: 'https://memoveille.ca/medias/audio/medicaments.mp3',
-    repas: 'https://memoveille.ca/medias/audio/repas.mp3',
-  },
   pages: {
     medicaments: 'https://memoveille.ca/rappel-medicaments',
     memoire: 'https://memoveille.ca/perte-de-memoire',

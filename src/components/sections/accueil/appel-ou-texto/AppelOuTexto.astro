@@ -7,7 +7,6 @@ import Phone from '@/assets/icons/phone.svg';
 import Play from '@/assets/icons/play.svg';
 import SpeakerHigh from '@/assets/icons/speaker-high.svg';
 import UserCircle from '@/assets/icons/user-circle.svg';
-import { links } from '../links';
 import './appel-ou-texto.css';
 
 /*
@@ -17,22 +16,23 @@ import './appel-ou-texto.css';
  * restent l'une sous l'autre. Les lecteurs gardent l'ancre #ecouter des
  * boutons « Écouter un rappel ».
  */
+const base = import.meta.env.BASE_URL;
 const players = [
   {
     id: 'medicaments',
     title: 'Médicaments du matin',
-    detail: 'Voix de Gabrielle · débit normal · 0:24',
-    src: links.audio.medicaments,
+    detail: 'Voix MémoVeille · 0:09',
+    src: `${base}audio/rappel-medicaments.mp3`,
     transcript:
-      '« Bonjour Madame Tremblay. Ceci est un rappel de la part de votre fille Julie. Il est 8 heures : c’est le moment de prendre vos pilules du matin, dans le pilulier bleu sur le comptoir. »',
+      '« Bonjour Madame Tremblay, c’est MémoVeille. Il est huit heures, c’est le moment de prendre vos pilules du matin. Appuyez sur 1 pour confirmer. »',
   },
   {
     id: 'repas',
     title: 'Heure du dîner',
-    detail: 'Voix de Gabrielle · débit plus lent · 0:28',
-    src: links.audio.repas,
+    detail: 'Voix MémoVeille · 0:18',
+    src: `${base}audio/rappel-repas.mp3`,
     transcript:
-      '« Bonjour Madame Tremblay. C’est l’heure du dîner. Votre repas est dans le frigo, sur la tablette du haut. Trois minutes au micro-ondes. »',
+      '« Bonjour Madame Tremblay. Ceci est un rappel automatisé de la part de votre fille Julie. C’est l’heure du dîner. Votre repas est dans le frigo, sur la tablette du haut. Trois minutes au micro-ondes. Pour confirmer, dites oui, ou appuyez sur une touche. Pour réécouter, dites répéter. »',
   },
 ];
 
