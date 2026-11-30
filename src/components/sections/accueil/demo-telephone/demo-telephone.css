@@ -1,0 +1,199 @@
+@layer blocks {
+  .demo {
+    --demo-scene: clamp(34rem, 26rem + 18vi, 47.5rem);
+    position: relative;
+    background: var(--color-canvas);
+
+    & .demo__scene {
+      block-size: var(--demo-scene);
+    }
+
+    & .demo__telephone {
+      inline-size: calc(var(--demo-scene) * 0.403);
+    }
+
+    & .scene__etiquette,
+    & .demo__pastille {
+      transition:
+        opacity var(--duration-slow) var(--ease-out),
+        translate var(--duration-slow) var(--ease-out);
+    }
+
+    & .scene__etiquette:not([data-demo-etiquette='1']) {
+      opacity: 0;
+    }
+
+    & .demo__pastille {
+      position: absolute;
+      inset-block-end: 3.5rem;
+      inset-inline-start: 1.5rem;
+      z-index: 2;
+    }
+
+    & [data-demo-pastille='confirme'] {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+
+    @media (width < 40rem) {
+      --demo-scene: 32rem;
+
+      & .demo__pastille {
+        inset-block-end: 1.25rem;
+        inset-inline-start: 0.75rem;
+      }
+    }
+  }
+}
+
+@layer exceptions {
+  /* Le script pilote l'étape : l'étiquette et la pastille suivent. */
+  .demo[data-etape] {
+    & .scene__etiquette,
+    & .demo__pastille {
+      opacity: 0;
+    }
+
+    & [data-demo-pastille] {
+      translate: 0 0.75rem;
+    }
+  }
+
+  .demo[data-etape='0'] [data-demo-etiquette='0'],
+  .demo[data-etape='1'] [data-demo-etiquette='1'],
+  .demo[data-etape='2'] [data-demo-etiquette='2'] {
+    opacity: 1;
+  }
+
+  .demo[data-etape='1'] [data-demo-pastille='attente'],
+  .demo[data-etape='2'] [data-demo-pastille='confirme'] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* L'appel entrant fait vibrer la coque, la voix fait danser l'onde. */
+  .demo[data-sonne] [data-telephone-coque] {
+    animation: demo-vibration 0.12s ease-in-out infinite alternate;
+  }
+
+  .demo[data-etape='1'] .ecran-appel__onde i {
+    animation: demo-onde 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.13s);
+  }
+
+  .demo [data-touche][data-appuye] {
+    scale: 0.92;
+    box-shadow: 0 0 0 0.375rem rgb(255 255 255 / 30%);
+  }
+
+  .demo [data-bouton][data-appuye] {
+    scale: 0.97;
+  }
+
+  .demo [data-frappe] > span[data-cache] {
+    display: none;
+  }
+
+  .demo .ecran-redaction__puce[data-cache] {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .demo [data-notification] {
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      translate var(--duration-slow) var(--ease-spring);
+  }
+
+  .demo [data-notification][data-cache] {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+
+  /* Grand écran : la section est une piste de défilement, la scène reste
+     collée à l'écran pendant les trois étapes. */
+  @media (width >= 64rem) {
+    .demo[data-anime] {
+      --demo-scene: min(47.5rem, 100svh - 8.5rem);
+      block-size: 340svh;
+
+      & .demo__collant {
+        position: sticky;
+        inset-block-start: 0;
+        display: grid;
+        align-content: center;
+        min-block-size: 100svh;
+        padding-block: 6rem 1.5rem;
+      }
+    }
+  }
+
+  /* Mobile : la scène se colle sous l'en-tête et les étapes défilent
+     dessous, une à la fois. */
+  @media (width < 64rem) {
+    .demo[data-anime] {
+      --demo-scene: min(28rem, 54svh);
+
+      & .scene-layout__texte {
+        display: contents;
+      }
+
+      & .demo__layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      & .scene-layout__texte > h2 {
+        margin-block-end: var(--space-l);
+      }
+
+      & .demo__telephone {
+        inline-size: calc((var(--demo-scene) - 4rem) * 0.477);
+        margin-block-start: 3rem;
+      }
+
+      & .demo__scene {
+        position: sticky;
+        inset-block-start: 4.5rem;
+        z-index: 1;
+        order: 1;
+        box-shadow: 0 0 0 0.75rem var(--color-canvas);
+      }
+
+      & .demo__rails {
+        order: 2;
+        padding-block-end: 30svh;
+      }
+
+      & .rails__etape {
+        min-block-size: 45svh;
+      }
+
+      & .rails__corps {
+        grid-template-rows: 1fr;
+      }
+    }
+  }
+}
+
+@keyframes demo-vibration {
+  from {
+    rotate: -2deg;
+  }
+
+  to {
+    rotate: 2deg;
+  }
+}
+
+@keyframes demo-onde {
+  from {
+    scale: 1 0.45;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}

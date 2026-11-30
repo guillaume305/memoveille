@@ -70,6 +70,12 @@
       gap: var(--space-s);
     }
 
+    & .hero__reassure {
+      font-size: var(--text-s);
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
     & .hero__primary {
       --button-background: var(--color-inverse);
     }

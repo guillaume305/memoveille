@@ -53,38 +53,6 @@
     text-align: center;
     text-wrap: balance;
   }
-
-  /* Tuile arrondie : photo ou aplat de la palette Casa. */
-  .tile {
-    --tile-background: var(--color-surface);
-    --tile-padding: clamp(1.5rem, 1rem + 2vi, 3rem);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-l);
-    min-block-size: clamp(25rem, 20rem + 12vi, 32.5rem);
-    padding: var(--tile-padding);
-    overflow: hidden;
-    border-radius: var(--radius-card);
-    background: var(--tile-background);
-
-    & > .photo:first-child:not(.photo--cutout) {
-      position: absolute;
-      inset: 0;
-    }
-  }
-
-  .tile--photo {
-    padding: 0;
-  }
-
-  /* Grille 2 × 2 de tuiles (Trois piliers, Pour qui). */
-  .tile-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-    gap: var(--space-s);
-  }
 }
 
 @layer exceptions {
@@ -95,5 +63,186 @@
       rgb(142 142 133 / 28%) 0 55%,
       transparent 70%
     );
+  }
+}
+
+/* Grammaire « scène » des sections A, D et F (briefs 17 et 18) : le texte et
+   les étapes à gauche, une scène sur sable à droite. */
+@layer blocks {
+  .scene-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 32.5rem) minmax(0, 36.5rem);
+    gap: var(--space-2xl) clamp(3rem, 1rem + 5vi, 6rem);
+    align-items: center;
+    justify-content: space-between;
+
+    & .scene-layout__texte {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    & .scene-layout__texte > h2 {
+      margin-block: var(--space-5) var(--space-14);
+      line-height: 1.1;
+    }
+
+    @media (width < 64rem) {
+      grid-template-columns: minmax(0, 1fr);
+
+      & .scene-layout__texte > h2 {
+        margin-block-end: var(--space-xl);
+      }
+    }
+  }
+
+  /* Scène arrondie : aplat sable ou photo, objets posés en absolu. */
+  .scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: clamp(34rem, 26rem + 18vi, 47.5rem);
+    overflow: hidden;
+    border-radius: 2rem;
+    background: var(--color-tint-sand);
+    isolation: isolate;
+
+    & .scene__etiquette {
+      position: absolute;
+      inset-block-start: 1.25rem;
+      inset-inline-start: 50%;
+      z-index: 2;
+      display: inline-flex;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: 0.625rem var(--space-m);
+      border-radius: var(--radius-pill);
+      font-size: var(--text-s);
+      font-weight: 500;
+      white-space: nowrap;
+      translate: -50% 0;
+
+      & svg {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+      }
+    }
+
+    @media (width < 40rem) {
+      border-radius: var(--radius-card);
+    }
+  }
+
+  /* Étapes en onglets « à rails » : un filet vertical par étape, rempli
+     pour l'étape active. Sans script, toutes les étapes restent ouvertes. */
+  .rails {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    padding: 0;
+    list-style: none;
+
+    & .rails__etape {
+      --fill: 0;
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      padding-block: 1.25rem;
+      padding-inline-start: 1.625rem;
+
+      &::before,
+      &::after {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: 2px;
+        background: var(--color-border);
+        content: '';
+      }
+
+      &::after {
+        background: var(--color-text);
+        transform: scaleY(var(--fill));
+        transform-origin: top;
+      }
+    }
+
+    & .rails__titre {
+      font-size: var(--text-h4);
+      line-height: 1.24;
+      letter-spacing: -0.005em;
+      transition: color var(--duration-slow) var(--ease-out);
+    }
+
+    & .rails__bouton {
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    & .rails__corps {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows var(--duration-slow) var(--ease-out);
+    }
+
+    & .rails__texte {
+      min-block-size: 0;
+      overflow: hidden;
+
+      & > :first-child {
+        padding-block-start: 0.625rem;
+      }
+    }
+
+    & .rails__lien {
+      display: inline-block;
+      margin-block-start: var(--space-xs);
+      color: inherit;
+      font-weight: 500;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+@layer exceptions {
+  /* Une étape est choisie (par le défilement ou un clic) : les autres se
+     replient et passent en gris. */
+  [data-etape] .rails__etape:not([data-actif]) {
+    & .rails__titre {
+      color: var(--color-text-muted);
+    }
+
+    & .rails__corps {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  [data-etape] .rails__etape[data-actif] {
+    --fill: 1;
+  }
+}
+
+@layer exceptions {
+  /* Étapes au clic (D, F) : le filet se remplit, et le contenu replié sort
+     de l'ordre de tabulation comme du lecteur d'écran. */
+  [data-rails-clic] .rails__etape::after {
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  [data-rails-clic][data-etape] .rails__etape:not([data-actif]) .rails__texte {
+    visibility: hidden;
+    transition: visibility 0s var(--duration-slow);
   }
 }

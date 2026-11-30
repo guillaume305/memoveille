@@ -1,0 +1,135 @@
+@layer blocks {
+  .relais {
+    --relais-pale: rgb(255 255 255 / 72%);
+
+    & .eyebrow {
+      color: var(--relais-pale);
+    }
+
+    & .relais__head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-l) clamp(2rem, 1rem + 4vi, 5rem);
+      align-items: flex-end;
+      margin-block-end: var(--space-3xl);
+
+      & h2 {
+        max-inline-size: 38.75rem;
+        margin-block-start: var(--space-5);
+        line-height: 1.1;
+      }
+    }
+
+    & .relais__lede {
+      max-inline-size: 28.75rem;
+      color: var(--relais-pale);
+      font-size: var(--text-l);
+      line-height: 1.5;
+    }
+
+    & .relais__ligne {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-l);
+      padding: 0;
+      list-style: none;
+    }
+
+    & .relais__etape {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+
+    & .relais__heure {
+      display: flex;
+      gap: 0.625rem;
+      align-items: center;
+      font-size: var(--text-m);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    & .relais__point {
+      flex: none;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      border-radius: 50%;
+      background: var(--color-text-muted);
+    }
+
+    & .relais__trait {
+      flex: 1;
+      block-size: 1px;
+      background: rgb(255 255 255 / 35%);
+    }
+
+    & .relais__carte {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.625rem;
+      min-block-size: 13.75rem;
+      padding: var(--space-l);
+      border: var(--border-width) solid var(--color-glass-dark-border);
+      border-radius: var(--radius-card);
+      background: var(--color-glass-dark);
+      color: var(--relais-pale);
+      line-height: 1.55;
+    }
+
+    & .relais__titre {
+      color: var(--color-text-inverse);
+      font-size: var(--text-h4);
+      line-height: 1.24;
+    }
+
+    & .relais__note {
+      margin-block-start: var(--space-3xl);
+      color: var(--relais-pale);
+      font-size: var(--text-s);
+    }
+
+    /* Mobile et tablette : la ligne du temps devient verticale. */
+    @media (width < 64rem) {
+      & .relais__ligne {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-l);
+      }
+
+      & .relais__trait {
+        display: none;
+      }
+
+      & .relais__carte {
+        min-block-size: 0;
+      }
+    }
+  }
+}
+
+@layer exceptions {
+  .relais__etape[data-point='alerte'] .relais__point {
+    background: var(--color-alert);
+  }
+
+  .relais__etape[data-point='texto'] {
+    & .relais__point {
+      background: var(--color-text-inverse);
+    }
+
+    & .relais__carte {
+      border-color: transparent;
+      background: var(--color-surface);
+      color: var(--color-text);
+
+      & .eyebrow {
+        color: var(--color-text-muted);
+      }
+
+      & .relais__titre {
+        color: var(--color-text);
+      }
+    }
+  }
+}

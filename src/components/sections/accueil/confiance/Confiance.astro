@@ -1,0 +1,51 @@
+---
+import ChatCircleText from '@/assets/icons/chat-circle-text.svg';
+import HandHeart from '@/assets/icons/hand-heart.svg';
+import MapPin from '@/assets/icons/map-pin.svg';
+import ShieldCheck from '@/assets/icons/shield-check.svg';
+import './confiance.css';
+
+/*
+ * Section G (brief 18, Figma 173:716) : votre confiance d'abord, placée
+ * juste après les tarifs. ⚠️ Chaque engagement doit rester vrai : à valider
+ * avec l'équipe avant la mise en ligne.
+ */
+const engagements = [
+  {
+    icon: MapPin,
+    titre: 'Hébergé au Québec',
+    texte: 'Vos données restent sur des serveurs au Québec.',
+  },
+  {
+    icon: ShieldCheck,
+    titre: 'Conforme à la Loi 25',
+    texte: 'Vous consultez ou effacez vos données en tout temps.',
+  },
+  {
+    icon: ChatCircleText,
+    titre: 'Vos mots restent à vous',
+    texte:
+      'Vos messages servent seulement à vos rappels. Jamais à de la publicité.',
+  },
+  {
+    icon: HandHeart,
+    titre: 'Sans engagement',
+    texte: 'Annulez en tout temps, sans frais ni appel à faire.',
+  },
+];
+---
+
+<section class="section confiance" aria-labelledby="confiance-titre">
+  <h2 id="confiance-titre" class="confiance__titre">
+    Votre confiance d’abord.
+  </h2>
+  <ul class="confiance__liste" role="list">
+    {engagements.map(({ icon: Icon, titre, texte }) => (
+      <li class="confiance__engagement" data-reveal>
+        <Icon width={28} height={28} aria-hidden="true" />
+        <h3 class="confiance__nom">{titre}</h3>
+        <p>{texte}</p>
+      </li>
+    ))}
+  </ul>
+</section>

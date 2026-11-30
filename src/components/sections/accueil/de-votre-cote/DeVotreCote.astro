@@ -1,0 +1,179 @@
+---
+import Pastille from '@/components/ui/pastille/Pastille.astro';
+import UserCircle from '@/assets/icons/user-circle.svg';
+import './de-votre-cote.css';
+
+/*
+ * Section D (brief 18, Figma 171:667) : de votre côté. Même grammaire que la
+ * démo : étapes à gauche, scène sur sable à droite. La semaine de Maman
+ * arrive jour par jour à l'entrée dans l'écran (Figma « Motion · D »).
+ */
+const etapes = [
+  {
+    titre: 'Chaque rappel a son statut',
+    texte: 'Confirmé, écouté ou sans réponse, à l’heure près.',
+  },
+  {
+    titre: 'Toute la famille voit la même chose',
+    texte:
+      'Votre frère et votre sœur reçoivent les mêmes alertes. Personne n’a à faire le tour au téléphone pour savoir si Maman a pris ses pilules.',
+  },
+  {
+    titre: 'Vous changez un rappel en deux minutes',
+    texte:
+      'Une pilule de plus, un rendez-vous ajouté. Le prochain appel en tient compte.',
+  },
+];
+
+const semaine = [
+  { title: 'Lundi · pilules du matin', detail: 'Confirmé à 8 h 02' },
+  { title: 'Mardi · pilules du matin', detail: 'Confirmé à 8 h 01' },
+  {
+    title: 'Mercredi · pilules du matin',
+    detail: 'Sans réponse à 8 h 20 · Julie et Marc avertis',
+    status: 'alerte' as const,
+  },
+  {
+    title: 'Jeudi · rendez-vous Dr Roy',
+    detail: 'Écouté à 9 h 00 · rappel du rendez-vous',
+  },
+  { title: 'Vendredi · pilules du matin', detail: 'Confirmé à 8 h 04' },
+];
+---
+
+<section
+  id="de-votre-cote"
+  class="section de-votre-cote"
+  aria-labelledby="de-votre-cote-titre"
+  data-de-votre-cote
+>
+  <div class="scene-layout">
+    <div class="scene-layout__texte">
+      <p class="eyebrow">De votre côté</p>
+      <h2 id="de-votre-cote-titre" data-reveal-lines>
+        Toute la semaine, d’un coup d’œil.
+      </h2>
+      <ol class="rails" role="list">
+        {etapes.map((etape, index) => (
+          <li class="rails__etape" data-rails-etape>
+            <h3 class="rails__titre">
+              <button
+                type="button"
+                class="rails__bouton"
+                aria-expanded="true"
+                aria-controls={`de-votre-cote-etape-${index}`}
+                data-rails-bouton
+                disabled
+              >
+                {index + 1}.&nbsp; {etape.titre}
+              </button>
+            </h3>
+            <div class="rails__corps">
+              <div class="rails__texte" id={`de-votre-cote-etape-${index}`}>
+                <p>{etape.texte}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="scene de-votre-cote__scene">
+      <p class="scene__etiquette glass" aria-hidden="true">
+        <UserCircle />
+        Votre tableau de bord · dimanche
+      </p>
+      <div class="de-votre-cote__tableau glass" data-tableau>
+        <p class="de-votre-cote__entete">
+          <span class="de-votre-cote__titre">Cette semaine · Maman</span>
+          <span class="de-votre-cote__dates">23 – 29 nov.</span>
+        </p>
+        <ul class="de-votre-cote__jours" role="list">
+          {semaine.map((jour) => (
+            <li
+              data-jour
+              data-alerte={jour.status === 'alerte' ? '' : undefined}
+            >
+              <Pastille {...jour} class="de-votre-cote__pastille" />
+            </li>
+          ))}
+          <li data-jour data-dimanche>
+            <Pastille
+              status="attente"
+              title="Dimanche · pilules du soir"
+              detail="Prévu à 20 h 00"
+              class="de-votre-cote__pastille de-votre-cote__dimanche"
+            />
+            <Pastille
+              status="attente"
+              title="Dimanche · pilules du soir et vitamine D"
+              detail="Modifié à l’instant · prévu à 20 h 00"
+              class="de-votre-cote__pastille de-votre-cote__dimanche"
+              data-modifie
+            />
+          </li>
+        </ul>
+      </div>
+      <Pastille
+        class="de-votre-cote__marc"
+        title="Marc a vu l’alerte"
+        detail="Mercredi, 8 h 24 · il a appelé Maman"
+        data-marc
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { initRails } from '../rails';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-de-votre-cote]');
+  if (section) {
+    const select = initRails(section);
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: reduce)', () => select(1));
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const q = gsap.utils.selector(section);
+      // Figma « Motion · D » (7 s, une fois) : le panneau, les jours un par
+      // un, mercredi bat deux fois, puis Marc réagit et le rail se remplit.
+      const timeline = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        scrollTrigger: { trigger: section, start: 'top 65%', once: true },
+      });
+      timeline
+        .from(q('[data-tableau]'), { opacity: 0, y: 32, duration: 0.8 })
+        .from(
+          q('[data-jour]'),
+          { opacity: 0, y: 16, duration: 0.5, stagger: 0.35 },
+          0.4,
+        )
+        .to(
+          q('[data-alerte] .pastille__icon'),
+          {
+            scale: 1.25,
+            duration: 0.18,
+            repeat: 3,
+            yoyo: true,
+            ease: 'power1.inOut',
+          },
+          2.6,
+        )
+        .call(() => select(1), undefined, 3.4)
+        .from(
+          q('[data-marc]'),
+          {
+            opacity: 0,
+            y: 40,
+            duration: 0.7,
+            ease: 'back.out(1.6)',
+            clearProps: 'opacity,transform',
+          },
+          3.6,
+        );
+    });
+  }
+</script>

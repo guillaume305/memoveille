@@ -12,22 +12,25 @@ const plans = [
   {
     id: 'famille',
     name: 'Famille',
+    badge: 'Pour les familles',
     price: '10 $',
     period: '/ mois',
-    tax: 'Taxes incluses · 8,70 $ + taxes',
+    tax: 'Taxes incluses (8,70 $ avant taxes)',
     audience: 'Pour une personne aidée, gérée par sa famille.',
     highlight: '15 jours gratuits, jusqu’à 20 rappels',
     perks: [
-      '1 personne aidée',
-      'Jusqu’à 60 rappels par mois',
-      'Appel ou texto, au choix',
+      '1 proche aidé',
+      'Jusqu’à 60 rappels par mois, soit 2 par jour',
+      'Appel ou texto, avec vos mots',
+      'Une alerte pour vous si le rappel n’est pas confirmé',
+      'Jusqu’à 3 aidants dans la famille',
     ],
     cta: {
       label: 'Essayer 15 jours gratuits',
       href: links.signupFamily,
-      variant: 'outline' as const,
+      variant: 'light' as const,
     },
-    note: 'Sans engagement · annulez en tout temps',
+    note: 'Carte demandée, rien n’est prélevé avant le 16e jour',
   },
   {
     id: 'residence',
@@ -47,9 +50,9 @@ const plans = [
     cta: {
       label: 'Essayer 15 jours gratuits',
       href: links.signupResidence,
-      variant: 'light' as const,
+      variant: 'outline' as const,
     },
-    note: 'Sans engagement · annulez en tout temps',
+    note: 'Carte demandée, rien n’est prélevé avant le 16e jour',
   },
   {
     id: 'etablissement',
@@ -64,7 +67,7 @@ const plans = [
       'Consentement et règles du CRTC',
     ],
     cta: {
-      label: 'Nous écrire',
+      label: 'Demander une soumission',
       href: links.email,
       variant: 'outline' as const,
     },
@@ -87,8 +90,8 @@ const reassurances = [
       <br /> Vous gardez le lien.
     </h2>
     <p class="tarifs__sub">
-      15 jours gratuits, jusqu’à 20 rappels. Pas sûr du bon forfait ?
-      <a href="#questions">Comparer les forfaits</a>
+      15 jours gratuits, jusqu’à 20 rappels. Vous hésitez ? Appelez-nous au{' '}
+      <a href={links.phone}>438&nbsp;815-6279</a>.
     </p>
   </div>
 

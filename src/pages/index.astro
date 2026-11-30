@@ -7,15 +7,15 @@ import '@/components/sections/accueil/accueil.css';
 import SiteHeader from '@/components/sections/accueil/site-header/SiteHeader.astro';
 import Hero from '@/components/sections/accueil/hero/Hero.astro';
 import Defilement from '@/components/sections/accueil/defilement/Defilement.astro';
-import Piliers from '@/components/sections/accueil/piliers/Piliers.astro';
+import DemoTelephone from '@/components/sections/accueil/demo-telephone/DemoTelephone.astro';
+import AppelOuTexto from '@/components/sections/accueil/appel-ou-texto/AppelOuTexto.astro';
+import Relais from '@/components/sections/accueil/relais/Relais.astro';
 import PhraseVignettes from '@/components/sections/accueil/phrase-vignettes/PhraseVignettes.astro';
-import Fonctionnement from '@/components/sections/accueil/fonctionnement/Fonctionnement.astro';
-import Quotidien from '@/components/sections/accueil/quotidien/Quotidien.astro';
-import Respiration from '@/components/sections/accueil/respiration/Respiration.astro';
-import Ecouter from '@/components/sections/accueil/ecouter/Ecouter.astro';
-import BandePhoto from '@/components/sections/accueil/bande-photo/BandePhoto.astro';
+import DeVotreCote from '@/components/sections/accueil/de-votre-cote/DeVotreCote.astro';
+import Temoignages from '@/components/sections/accueil/temoignages/Temoignages.astro';
 import PourQui from '@/components/sections/accueil/pour-qui/PourQui.astro';
 import Tarifs from '@/components/sections/accueil/tarifs/Tarifs.astro';
+import Confiance from '@/components/sections/accueil/confiance/Confiance.astro';
 import Questions from '@/components/sections/accueil/questions/Questions.astro';
 import AppelAction from '@/components/sections/accueil/appel-action/AppelAction.astro';
 import SiteFooter from '@/components/sections/accueil/site-footer/SiteFooter.astro';
@@ -44,21 +44,15 @@ const websiteSchema: WebSite | undefined = Astro.site
   <SiteHeader slot="header" />
   <Hero />
   <Defilement />
-  <Piliers />
+  <DemoTelephone />
+  <AppelOuTexto />
+  <Relais />
   <PhraseVignettes />
-  <Fonctionnement />
-  <Quotidien />
-  <Respiration id="respiration-voix">
-    Une voix calme, des mots à vous.
-  </Respiration>
-  <Ecouter />
-  <BandePhoto />
+  <DeVotreCote />
+  <Temoignages />
   <PourQui />
-  <Respiration id="respiration-temps">
-    Moins de choses à retenir.
-    <br /> Plus de temps ensemble.
-  </Respiration>
   <Tarifs />
+  <Confiance />
   <Questions />
   <AppelAction />
   <SiteFooter slot="footer" />

@@ -6,14 +6,14 @@ Pour remplacer une image, déposez-la ici sous le même nom, puis relancez `npm 
 
 ## Photos (format JPG, 2× la taille affichée)
 
-| Nom                  | Utilisée dans                                          |
-| -------------------- | ------------------------------------------------------ |
-| `pilulier-mains`     | Piliers, Phrase à vignettes, Fonctionnement, Quotidien |
-| `aidante-cellulaire` | Piliers, Quotidien                                     |
-| `repas-mere-fils`    | Phrase à vignettes, Bande photo, Quotidien             |
-| `residence-preposee` | Quotidien                                              |
-| `homme-cellulaire`   | Phrase à vignettes, Quotidien, Pour qui                |
-| `avatar-julie`       | Quotidien (carte de Julie)                             |
+| Nom                  | Utilisée dans                                                        |
+| -------------------- | -------------------------------------------------------------------- |
+| `pilulier-mains`     | Phrase à vignettes, Pour qui (Pharmacies et employeurs)              |
+| `aidante-cellulaire` | Pour qui (CLSC et soutien à domicile)                                |
+| `repas-mere-fils`    | Phrase à vignettes, Témoignages, écran verrouillé de la démo         |
+| `residence-preposee` | Pour qui (Résidences)                                                |
+| `homme-cellulaire`   | Phrase à vignettes, Pour qui (Familles)                              |
+| `avatar-julie`       | Plus utilisée sur l’accueil depuis le brief 18 (ancien Au quotidien) |
 
 ## Objets détourés (PNG transparent), section Défilement
 
