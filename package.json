@@ -71,8 +71,8 @@
     "@storybook/addon-vitest": "^10.6.6",
     "@storybook/builder-vite": "^10.6.6",
     "@types/node": "^24.13.6",
-    "@vitest/browser": "^4.1.11",
-    "@vitest/browser-playwright": "^4.1.11",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
     "chrome-launcher": "^1.2.1",
     "eslint": "^10.11.0",
     "eslint-config-prettier": "^10.1.8",
@@ -91,7 +91,7 @@
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.1",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "storybook": {
